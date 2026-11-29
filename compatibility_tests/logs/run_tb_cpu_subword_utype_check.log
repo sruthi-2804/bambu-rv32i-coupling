@@ -1,0 +1,45 @@
+==== subword / U-type suite checks ====
+PASS: x2 = 00000001  (LB offset 0: 0x01 -> 1)
+PASS: x3 = 0000007f  (LB offset 1: 0x7F -> 127)
+PASS: x4 = ffffffff  (LB offset 2: 0xFF sign-extends to -1)
+PASS: x5 = ffffff80  (LB offset 3: 0x80 sign-extends to -128)
+PASS: x6 = 00000001  (LBU offset 0 zero-extends)
+PASS: x7 = 0000007f  (LBU offset 1 zero-extends)
+PASS: x8 = 000000ff  (LBU offset 2: 0xFF stays 0xFF)
+PASS: x9 = 00000080  (LBU offset 3: 0x80 stays 0x80)
+PASS: x10 = 00007f01  (LH lower half: 0x7F01 positive)
+PASS: x11 = ffff80ff  (LH upper half: 0x80FF sign-extends)
+PASS: x12 = 00007f01  (LHU lower half zero-extends)
+PASS: x13 = 000080ff  (LHU upper half: 0x80FF stays 0x80FF)
+PASS: x14 = 80ff7f01  (LW still reads the full word)
+PASS: dmem[0] = 80ff7f01  (SW pattern word intact (no SB/SH leakage))
+PASS: x17 = a5a5a511  (SB lane 0: bytes 1-3 preserved)
+PASS: x18 = a5a52211  (SB lane 1: bytes 0,2,3 preserved)
+PASS: x19 = a5332211  (SB lane 2: bytes 0,1,3 preserved)
+PASS: x20 = 44332211  (SB lane 3: bytes 0-2 preserved)
+PASS: dmem[1] = 44332211  (dmem word after four SBs)
+PASS: x23 = 77771234  (SH lower half: upper half preserved)
+PASS: x24 = 12341234  (SH upper half: lower half preserved)
+PASS: dmem[2] = 12341234  (dmem word after two SHs)
+PASS: x25 = fffff000  (LUI rd = imm20 << 12 exactly (all-ones imm))
+PASS: x26 = 000000a4  (AUIPC uses the AUIPC's own pipeline PC (164))
+PASS: x27 = 000010a8  (AUIPC rd = instr PC 168 + (1 << 12))
+PASS: x28 = ffffffff  (LB for hazard test)
+PASS: x29 = 00000000  (load-use stall + forward after LB (-1 + 1))
+PASS: x30 = 00000081  (SUB with forwarded subword-load operand)
+PASS: x0 = 00000000  (write to x0 ignored)
+PASS: x21 = 0000013c  (ADD right after AUIPC uses forwarded AUIPC rd)
+PASS: dmem[3] = 44332211  (SW data forwarded from immediately preceding LW)
+PASS: x16 = 44332211  (LW before dependent SW)
+PASS: x31 = 000000e4  (JALR base register)
+PASS: x1 = 000000e0  (JALR link = pc + 4 (forwarded target))
+PASS: x22 = 00001234  (wrong-path instrs after JALR and LB-BEQ flushed)
+PASS: x15 = 0000004d  (JALR landed at forwarded rs1 target)
+PASS: all 10 committed stores had correct byte_enable + positioned data
+PASS: no stale mem_size/load_unsigned/alu_a_sel, control_flush never X
+==== subword/U-type suite result: 38 checks, 0 errors ====
+CPU_SUBWORD_TB: ALL PASS
+- tb_cpu_subword_utype_check.sv:302: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 2us; walltime 0.001 s; speed 2.680 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

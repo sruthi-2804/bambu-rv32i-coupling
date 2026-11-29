@@ -1,0 +1,60 @@
+SVA: riscv_cpu_sva bound at tb_perf_counter_check.dut.sva_inst
+==== test 1: counters are zero under reset ====
+PASS: cycle_count is 0 while reset is asserted (0)
+PASS: instret_count is 0 while reset is asserted (0)
+PASS: stall_count is 0 while reset is asserted (0)
+PASS: flush_count is 0 while reset is asserted (0)
+==== test 2: cycle_count tracks every non-reset clock edge ====
+PASS: cycles on which any counter diverged from the independent shadow model (0)
+==== tests 3 and 4: bubbles and wrong-path entries do not retire ====
+PASS: edges on which instret_count advanced while MEM/WB held a bubble (0)
+PASS: wrong-path instruction at pc 20 never retired
+PASS: wrong-path instruction at pc 36 never retired
+PASS: wrong-path instruction at pc 40 never retired
+PASS: wrong-path instruction at pc 52 never retired
+PASS: wrong-path instruction at pc 56 never retired
+PASS: x20 = 00000000  (branch-shadow poison never wrote its register)
+PASS: x21 = 00000000  (JAL-shadow poison never wrote its register)
+PASS: x22 = 00000000  (JAL-shadow poison never wrote its register)
+PASS: x23 = 00000000  (JALR-shadow poison never wrote its register)
+PASS: x24 = 00000000  (JALR-shadow poison never wrote its register)
+==== tests 5 and 6: stores and branches retire without a register write ====
+PASS: SW retired exactly once with mem_wb_reg_write low (1)
+PASS: not-taken branch retired exactly once with mem_wb_reg_write low (1)
+PASS: taken branch retired exactly once with mem_wb_reg_write low (1)
+PASS: SW appears once in the retirement histogram (1)
+PASS: not-taken branch appears once in the histogram (1)
+PASS: taken branch appears once in the histogram (1)
+==== test 7: the one-cycle load-use hazard costs exactly one stall cycle ====
+PASS: stall_count over the measurement window (one LW/ADDI pair) (1)
+==== tests 8, 9 and 10: flush accounting ====
+PASS: flush_count over the window (taken BEQ + JAL + JALR) (3)
+PASS: flush events attributed to the taken branch at pc 16 (1)
+PASS: flush events attributed to the JAL at pc 32 (1)
+PASS: flush events attributed to the JALR at pc 48 (1)
+PASS: flush events with no attributable cause (proves the drain pad closed the sentinel's shadow) (0)
+PASS: the not-taken branch at pc 12 contributed no flush event
+==== retirement and cycle accounting over the window ====
+PASS: instret_count at the sentinel commit (11)
+PASS: cycle_count at the sentinel commit (4 fill + 11 retired + 1 stall + 3x2 flush) (22)
+==== architectural results unchanged by instrumentation ====
+PASS: x1 = 00000005  (ADDI x1)
+PASS: x2 = 00000005  (ADDI x2)
+PASS: x3 = 00000005  (LW x3 read back the stored value)
+PASS: x4 = 00000006  (ADDI x4 consumed the loaded value after the stall)
+PASS: x5 = 00000024  (JAL link = pc+4 (32+4))
+PASS: x7 = 00000034  (JALR link = pc+4 (48+4))
+PASS: x31 = 0000007b  (sentinel executed)
+PASS: dmem[1] = 00000005 (the store took effect)
+==== test 1 (again): reset clears the counters from a running state ====
+PASS: counters are non-zero before the second reset (cycle_count = 22)
+PASS: cycle_count returned to 0 on reset (0)
+PASS: instret_count returned to 0 on reset (0)
+PASS: stall_count returned to 0 on reset (0)
+PASS: flush_count returned to 0 on reset (0)
+==== perf counter sanity result: 44 checks, 0 errors ====
+PERF_COUNTER_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/perf/tb_perf_counter_check.sv:385: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 240ns; walltime 0.000 s; speed 433.026 us/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

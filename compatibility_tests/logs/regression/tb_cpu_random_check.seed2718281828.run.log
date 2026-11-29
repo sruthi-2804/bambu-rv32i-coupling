@@ -1,0 +1,38 @@
+SVA: riscv_cpu_sva bound at tb_cpu_random_check.dut.sva_inst
+== randomized run: base_seed=2718281828 ==
+phase 1 done: cumulative programs=40 instrs=800 fails=0
+phase 2 done: cumulative programs=80 instrs=1800 fails=0
+phase 3 done: cumulative programs=120 instrs=2800 fails=0
+phase 4 done: cumulative programs=160 instrs=4000 fails=0
+phase 5 done: cumulative programs=200 instrs=4657 fails=0
+phase 6 done: cumulative programs=240 instrs=5059 fails=0
+phase 7 done: cumulative programs=300 instrs=6265 fails=0
+phase 8 done: cumulative programs=360 instrs=10263 fails=0
+==== random/reference summary ====
+programs run      : 360
+instructions run  : 10263 (reference-retired)
+failures          : 0
+generator skips   : 0
+generated mix     : aluR=1311 aluI=1620 shift=1211 cmp=850 U=672 load=1577 store=1026 br=542 jal=394 jalr=280 loaduse-pairs=518
+control flow      : taken-branches=935 total-flushing-transfers=1143
+backward branches : generated-loops=479 programs-with-loops=118 architectural-backward-taken=808
+==== DUT performance-counter aggregate ====
+snapshots taken    : 360 of 360 programs (missing=0)
+DUT cycle_count    : 14398
+DUT instret_count  : 10263
+DUT aggregate CPI  : 1.4029 (14398 cycles / 10263 retired)
+DUT stall_count    : 631
+DUT flush_count    : 1392 (raw, includes one park flush per program)
+park flushes in win: 249
+DUT program flushes: 1143 (raw minus park)
+REF retired instrs : 10263
+REF flush transfers: 1143
+DUT flush by type  : jal=125 jalr=83 taken-br=935  (sum=1143)
+REF flush by type  : jal=125 jalr=83 taken-br=935  (sum=1143)
+cycle identity     : cycles=14398  4*progs+retired+stalls=12334  residual=2064  => effective redirects=1032
+trailing transfers : 1143 (program flushes) - 1032 (effective) = 111 ; programs with no park flush in window = 111
+CPU_RANDOM_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:848: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 713us; walltime 0.091 s; speed 7.876 ms/s
+- Verilator: cpu 0.091 s on 1 threads; alloced 31 MB

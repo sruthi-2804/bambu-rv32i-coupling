@@ -1,0 +1,11 @@
+tb_branch_unit_check               PASS
+tb_control_unit_check              PASS
+tb_data_memory_subword_check       PASS
+tb_cpu_alu_hazard_check            PASS
+tb_cpu_branch_check                PASS
+tb_cpu_jal_check                   PASS
+tb_cpu_jalr_hazard_check           PASS
+tb_cpu_loop_check                  PASS
+tb_cpu_subword_utype_check         PASS
+tb_perf_counter_check              PASS
+tb_cpu_cpi_bench                   PASS

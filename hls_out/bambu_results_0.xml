@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<bambu_results bambu_args="/tmp/.mount_bambuXK0uhG/usr/bin/bambu -I../src --top-fname=dot_product --clock-period=10 --generate-tb=../src/main.c --simulate --simulator=VERILATOR -v2 --no-clean ../src/dot_product.c " bambu_version="Version: PandA 2024.10 - Revision c2ba6936ca2ed63137095fea0b630a1c66e20e63-main" timestamp="2026-11-08T20:13:21" benchmark_name="dot_product_0">
+  <CYCLES value="11"/>
+  <HLS_execution_time value="3.21000000000000000003"/>
+</bambu_results>

@@ -1,0 +1,4 @@
+cycles=62 spad=16 dmem=2 launch=1 commit=1 reads=8 hold=15
+x10=1 x13=1 lw77=1 store240=1 errors=0
+FULL DESIGN CHECK PASS
+tb_netlist_compare.sv:101: $finish called at 640000 (1ps)

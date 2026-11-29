@@ -1,0 +1,3 @@
+read_verilog -sv scratch_probe.sv
+synth -top scratch_probe -nofsm
+stat

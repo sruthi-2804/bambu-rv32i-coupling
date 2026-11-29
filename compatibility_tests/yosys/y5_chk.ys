@@ -1,0 +1,4 @@
+read_verilog -sv ../src/riscv_cpu.sv
+hierarchy -top riscv_cpu
+proc
+select -list w:*cycle_count* w:*instret_count* w:*stall_count* w:*flush_count*

@@ -1,0 +1,184 @@
+
+17. Printing statistics.
+
+=== alu ===
+
+   Number of wires:                419
+   Number of wire bits:           2128
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1673
+     $_AND_                        567
+     $_MUX_                        404
+     $_NOT_                         83
+     $_OR_                         458
+     $_XOR_                        161
+
+=== branch_unit ===
+
+   Number of wires:                107
+   Number of wire bits:            428
+   Number of public wires:           5
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                307
+     $_AND_                        104
+     $_MUX_                          2
+     $_NOT_                         45
+     $_OR_                          89
+     $_XOR_                         67
+
+=== control_unit ===
+
+   Number of wires:                137
+   Number of wire bits:            398
+   Number of public wires:          16
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                212
+     $_AND_                         29
+     $_MUX_                         31
+     $_NOT_                         32
+     $_OR_                         120
+
+=== data_memory ===
+
+   Number of wires:               4205
+   Number of wire bits:          37312
+   Number of public wires:         265
+   Number of public wire bits:    8328
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              35482
+     $_AND_                       1328
+     $_DFFE_PP_                   8192
+     $_DFF_P_                     8336
+     $_MUX_                      16594
+     $_NOT_                          8
+     $_OR_                        1024
+
+=== immediate_generator ===
+
+   Number of wires:                 83
+   Number of wire bits:            373
+   Number of public wires:           3
+   Number of public wire bits:      67
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                224
+     $_AND_                         76
+     $_MUX_                         32
+     $_NOT_                          8
+     $_OR_                         108
+
+=== instruction_memory ===
+
+   Number of wires:                 15
+   Number of wire bits:            408
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                162
+     $_MUX_                        160
+     $_NOT_                          2
+
+=== program_counter ===
+
+   Number of wires:                  4
+   Number of wire bits:             66
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_SDFF_PP0_                    32
+
+=== register_file ===
+
+   Number of wires:                325
+   Number of wire bits:           5664
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5489
+     $_AND_                         91
+     $_DFFE_PP_                   1024
+     $_DFF_P_                     1093
+     $_MUX_                       3212
+     $_NOT_                          7
+     $_OR_                          52
+     $_XOR_                         10
+
+=== riscv_cpu ===
+
+   Number of wires:                542
+   Number of wire bits:           3505
+   Number of public wires:          92
+   Number of public wire bits:    1136
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2642
+     $_AND_                        651
+     $_DFFE_PP0P_                   65
+     $_DFF_PP0_                    377
+     $_DFF_PP1_                      2
+     $_MUX_                        944
+     $_NOT_                         44
+     $_OR_                         338
+     $_XOR_                        213
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     data_memory                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+=== design hierarchy ===
+
+   riscv_cpu                         1
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     data_memory                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+   Number of wires:               5837
+   Number of wire bits:          50282
+   Number of public wires:         434
+   Number of public wire bits:   11038
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              46215
+     $_AND_                       2846
+     $_DFFE_PP0P_                   65
+     $_DFFE_PP_                   9216
+     $_DFF_PP0_                    377
+     $_DFF_PP1_                      2
+     $_DFF_P_                     9429
+     $_MUX_                      21379
+     $_NOT_                        229
+     $_OR_                        2189
+     $_SDFF_PP0_                    32
+     $_XOR_                        451
+

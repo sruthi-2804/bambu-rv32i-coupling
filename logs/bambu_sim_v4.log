@@ -1,0 +1,834 @@
+ ==  Bambu executed with: /tmp/.mount_bambuxQ1Uut/usr/bin/bambu -I../src --top-fname=dot_product --clock-period=10 --generate-tb=../src/main.c --simulate --simulator=VERILATOR -v4 --no-clean ../src/dot_product.c 
+
+
+********************************************************************************
+                    ____                  _
+                   | __ )  __ _ _ __ ___ | |_   _   _
+                   |  _ \ / _` | '_ ` _ \| '_ \| | | |
+                   | |_) | (_| | | | | | | |_) | |_| |
+                   |____/ \__,_|_| |_| |_|_.__/ \__,_|
+
+********************************************************************************
+                         High-Level Synthesis Tool
+
+                         Politecnico di Milano - DEIB
+                          System Architectures Group
+********************************************************************************
+                Copyright (C) 2004-2024 Politecnico di Milano
+ Version: PandA 2024.10 - Revision c2ba6936ca2ed63137095fea0b630a1c66e20e63-main
+
+Parameters parsed in 0.00 seconds
+
+  Starting execution of Technology::LoadBuiltinTechnology
+  Ended execution of Technology::LoadBuiltinTechnology:+ in 0.00 seconds
+  Starting execution of Technology::LoadDefaultTechnology
+Library Name     : STD_FU
+  Total cells    : 3
+  - combinational: 0
+  - others: 3
+
+Library Name     : STD_FU
+  Total cells    : 10
+  - combinational: 0
+  - others: 10
+
+Library Name     : STD_FU
+  Total cells    : 33
+  - combinational: 0
+  - others: 33
+
+Library Name     : STD_FU
+  Total cells    : 8
+  - combinational: 0
+  - others: 8
+
+Library Name     : STD_FU
+  Total cells    : 56
+  - combinational: 0
+  - others: 56
+
+Library Name     : STD_FU
+  Total cells    : 1
+  - combinational: 0
+  - others: 1
+
+Library Name     : CS_COMPONENT
+  Total cells    : 16
+  - combinational: 0
+  - others: 16
+
+Library Name     : STD_FU
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD_FU
+  Total cells    : 0
+  - combinational: 0
+  - others: 0
+
+Library Name     : STD_FU
+  Total cells    : 3
+  - combinational: 0
+  - others: 3
+
+Library Name     : STD_FU
+  Total cells    : 21
+  - combinational: 0
+  - others: 21
+
+Library Name     : STD
+  Total cells    : 20
+  - combinational: 0
+  - others: 20
+
+Library Name     : STD_COMMON
+  Total cells    : 66
+  - combinational: 0
+  - others: 66
+
+Library Name     : STD_FU
+  Total cells    : 10
+  - combinational: 0
+  - others: 10
+
+Library Name     : STD_PC
+  Total cells    : 16
+  - combinational: 0
+  - others: 16
+
+Library Name     : STD_SOFT_FLOAT
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD
+  Total cells    : 98
+  - combinational: 0
+  - others: 98
+
+Library Name     : STD_FU
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD_FU
+  Total cells    : 9
+  - combinational: 0
+  - others: 9
+
+Library Name     : WBWrapper
+  Total cells    : 12
+  - combinational: 0
+  - others: 12
+
+Library Name     : STD_FU
+  Total cells    : 23
+  - combinational: 0
+  - others: 23
+
+Library Name     : STD_DATAFLOW
+  Total cells    : 1
+  - combinational: 0
+  - others: 1
+
+  Ended execution of Technology::LoadDefaultTechnology:+ in 0.10 seconds
+  Starting execution of Technology::LoadDeviceTechnology
+Available devices:
+ - 5CSEMA5F31C6
+ - 5SGXEA7N2F45C1
+ - EP2C70F896C6
+ - EP2C70F896C6-R
+ - EP4SGX530KH40C2
+ - LFE335EA8FN484C
+ - LFE5U85F8BG756C
+ - LFE5UM85F8BG756C
+ - asap7-BC
+ - asap7-TC
+ - asap7-WC
+ - nangate45
+ - nx1h140tsp
+ - nx1h35S
+ - nx2h540tsc
+ - xc4vlx100-10ff1513
+ - xc5vlx110t-1ff1136
+ - xc5vlx330t-2ff1738
+ - xc5vlx50-3ff1153
+ - xc6vlx240t-1ff1156
+ - xc7a100t-1csg324-VVD
+ - xc7vx330t-1ffg1157
+ - xc7vx485t-2ffg1761-VVD
+ - xc7vx690t-3ffg1930-VVD
+ - xc7z020-1clg484
+ - xc7z020-1clg484-VVD
+ - xc7z020-1clg484-YOSYS-VVD
+ - xc7z045-2ffg900-VVD
+ - xcku060-3ffva1156-VVD
+ - xcu280-2Lfsvh2892-VVD
+ - xcu55c-2Lfsvh2892-VVD
+Library Name     : STD_FU
+  Total cells    : 3931
+  - combinational: 0
+  - others: 3931
+
+  Ended execution of Technology::LoadDeviceTechnology:+ in 0.11 seconds
+  Starting execution of Technology::LoadTechnology
+  Ended execution of Technology::LoadTechnology in 0.00 seconds
+  Starting execution of Frontend::CreateTreeManager
+  Ended execution of Frontend::CreateTreeManager:+ in 2.96 seconds
+  Starting execution of Frontend::CallGraphComputation
+  Ended execution of Frontend::CallGraphComputation:+ in 0.00 seconds
+/tmp/.mount_bambuxQ1Uut/clang+llvm-16.0.0-x86_64-linux-gnu-ubuntu-18.04/lib/clang/16/include
+/usr/local/include
+/usr/include/x86_64-linux-gnu
+/usr/include
+
+
+  Starting execution of Frontend::StringCstFix
+  Ended execution of Frontend::StringCstFix:+ in 0.00 seconds
+  Starting execution of Frontend::CallExprFix::dot_product
+  Ended execution of Frontend::CallExprFix::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::BlockFix::dot_product
+  Ended execution of Frontend::BlockFix::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::FixStructsPassedByValue::dot_product
+  Ended execution of Frontend::FixStructsPassedByValue::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::HWCallInjection::dot_product
+  Ended execution of Frontend::HWCallInjection::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::CallGraphBuiltinCall::dot_product
+  Ended execution of Frontend::CallGraphBuiltinCall::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::RebuildInitialization::dot_product
+  Ended execution of Frontend::RebuildInitialization::dot_product:+ in 0.01 seconds
+  Starting execution of Frontend::SwitchFix::dot_product
+  Ended execution of Frontend::SwitchFix::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::RemoveClobberGA::dot_product
+  Ended execution of Frontend::RemoveClobberGA::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::FixVdef::dot_product
+  Ended execution of Frontend::FixVdef::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::IrLowering::dot_product
+  Ended execution of Frontend::IrLowering::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::RebuildInitialization2::dot_product
+  Ended execution of Frontend::RebuildInitialization2::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::UseCounting::dot_product
+  Ended execution of Frontend::UseCounting::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::DataflowCGExt::dot_product
+  Ended execution of Frontend::DataflowCGExt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::ExtractGimpleCondOp::dot_product
+  Ended execution of Frontend::ExtractGimpleCondOp::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::UnComparisonLowering::dot_product
+  Ended execution of Frontend::UnComparisonLowering::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::CheckSystemType::dot_product
+  Ended execution of Frontend::CheckSystemType::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::ComputeImplicitCalls::dot_product
+  Ended execution of Frontend::ComputeImplicitCalls::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::FunctionCallTypeCleanup::dot_product
+  Ended execution of Frontend::FunctionCallTypeCleanup::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::ParmDeclTakenAddressFix::dot_product
+  Ended execution of Frontend::ParmDeclTakenAddressFix::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::Parm2SSA::dot_product
+  Ended execution of Frontend::Parm2SSA::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::InterfaceInfer
+    Analyzing function dot_product
+      Parameter @428533 a
+      Interface specification:
+        Parameter : a
+        Protocol  : default
+        Direction : IN
+        Bundle    : a
+        Bitwidth  : 32
+        Alignment : 4
+      Parameter @428534 b
+      Interface specification:
+        Parameter : b
+        Protocol  : default
+        Direction : IN
+        Bundle    : b
+        Bitwidth  : 32
+        Alignment : 4
+    Analyzed function dot_product
+  Ended execution of Frontend::InterfaceInfer:= in 0.00 seconds
+  Starting execution of Frontend::HDLVarDeclFix::dot_product
+  Ended execution of Frontend::HDLVarDeclFix::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::DetermineMemoryAccesses::dot_product
+  Ended execution of Frontend::DetermineMemoryAccesses::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::eSSA::dot_product
+  Ended execution of Frontend::eSSA::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::Tree2Fun::dot_product
+  Ended execution of Frontend::Tree2Fun::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SoftFloatCgExt::dot_product
+  Ended execution of Frontend::SoftFloatCgExt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::BitValue::dot_product
+  Ended execution of Frontend::BitValue::dot_product:+ in 0.01 seconds
+  Starting execution of Frontend::BitValueIPA
+  Ended execution of Frontend::BitValueIPA:= in 0.00 seconds
+  Starting execution of Frontend::BitValueOpt::dot_product
+  Ended execution of Frontend::BitValueOpt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::RangeAnalysis
+  Ended execution of Frontend::RangeAnalysis:= in 0.00 seconds
+  Starting execution of Frontend::BitValueRange::dot_product
+  Ended execution of Frontend::BitValueRange::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::ShortCircuitTAF::dot_product
+  Ended execution of Frontend::ShortCircuitTAF::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::MultiWayIf::dot_product
+  Ended execution of Frontend::MultiWayIf::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::PhiOpt::dot_product
+  Ended execution of Frontend::PhiOpt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::DeadCodeElimination::dot_product
+  Ended execution of Frontend::DeadCodeElimination::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::DeadCodeEliminationIPA
+  Ended execution of Frontend::DeadCodeEliminationIPA:= in 0.00 seconds
+  Starting execution of Frontend::PredicateStatements::dot_product
+  Ended execution of Frontend::PredicateStatements::dot_product:= in 0.01 seconds
+  Starting execution of Frontend::SimpleCodeMotion::dot_product
+  Ended execution of Frontend::SimpleCodeMotion::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::CSE::dot_product
+  Ended execution of Frontend::CSE::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SoftIntCGExt
+  Ended execution of Frontend::SoftIntCGExt:= in 0.00 seconds
+  Starting execution of Frontend::MultExprFracturing
+  Ended execution of Frontend::MultExprFracturing:= in 0.00 seconds
+  Starting execution of Frontend::CompleteCallGraph
+  Ended execution of Frontend::CompleteCallGraph in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(BlockFix)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(BlockFix) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(CallExprFix)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(CallExprFix) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(CheckSystemType)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(CheckSystemType) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(CSE)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(CSE) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(DeadCodeElimination)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(DeadCodeElimination) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(DetermineMemoryAccesses)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(DetermineMemoryAccesses) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(FixStructsPassedByValue)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(FixStructsPassedByValue) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(FunctionCallTypeCleanup)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(FunctionCallTypeCleanup) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(FixVdef)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(FixVdef) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(MultiWayIf)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(MultiWayIf) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(Parm2SSA)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(Parm2SSA) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(PhiOpt)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(PhiOpt) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(PredicateStatements)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(PredicateStatements) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(RebuildInitialization)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(RebuildInitialization) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(RebuildInitialization2)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(RebuildInitialization2) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(RemoveClobberGA)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(RemoveClobberGA) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(ShortCircuitTAF)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(ShortCircuitTAF) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(SimpleCodeMotion)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(SimpleCodeMotion) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(SoftFloatCgExt)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(SoftFloatCgExt) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(SwitchFix)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(SwitchFix) in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(Tree2Fun)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(Tree2Fun) in 0.00 seconds
+  Starting execution of Frontend::ExtractPatterns::dot_product
+  Ended execution of Frontend::ExtractPatterns::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(ExtractPatterns)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(ExtractPatterns) in 0.00 seconds
+  Starting execution of Frontend::FanoutOpt::dot_product
+  Ended execution of Frontend::FanoutOpt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(FanoutOpt)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(FanoutOpt) in 0.00 seconds
+  Starting execution of Frontend::LutTransformation::dot_product
+  Ended execution of Frontend::LutTransformation::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(LutTransformation)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(LutTransformation) in 0.00 seconds
+  Starting execution of Frontend::SplitReturn::dot_product
+  Ended execution of Frontend::SplitReturn::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(SplitReturn)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(SplitReturn) in 0.00 seconds
+  Starting execution of Frontend::CompleteBBGraph::dot_product
+  Ended execution of Frontend::CompleteBBGraph::dot_product in 0.00 seconds
+  Starting execution of Frontend::FunctionCallOpt::dot_product
+  Ended execution of Frontend::FunctionCallOpt::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(FunctionCallOpt)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(FunctionCallOpt) in 0.00 seconds
+  Starting execution of Frontend::BasicBlocksCfgComputation::dot_product
+  Ended execution of Frontend::BasicBlocksCfgComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::DomPostDomComputation::dot_product
+  Ended execution of Frontend::DomPostDomComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::LoopsComputation::dot_product
+  Ended execution of Frontend::LoopsComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::BBFeedbackEdgesIdentification::dot_product
+  Ended execution of Frontend::BBFeedbackEdgesIdentification::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::BBOrderComputation::dot_product
+  Ended execution of Frontend::BBOrderComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::AddBbEcfgdges::dot_product
+  Ended execution of Frontend::AddBbEcfgdges::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::BBControlDependenceComputation::dot_product
+  Ended execution of Frontend::BBControlDependenceComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::BBReachabilityComputation::dot_product
+  Ended execution of Frontend::BBReachabilityComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::LoopsAnalysisBambu::dot_product
+  Ended execution of Frontend::LoopsAnalysisBambu::dot_product:= in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(LoopsAnalysisBambu)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(LoopsAnalysisBambu) in 0.00 seconds
+  Starting execution of Frontend::BuildVirtualPhi::dot_product
+  Ended execution of Frontend::BuildVirtualPhi::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(MultipleEntryIfReduction)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(MultipleEntryIfReduction) in 0.00 seconds
+  Starting execution of Frontend::NiSsaLiveness::dot_product
+  Ended execution of Frontend::NiSsaLiveness::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(NiSsaLiveness)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(NiSsaLiveness) in 0.00 seconds
+  Starting execution of Frontend::OperationsCfgComputation::dot_product
+  Ended execution of Frontend::OperationsCfgComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::OpFeedbackEdgesIdentification::dot_product
+  Ended execution of Frontend::OpFeedbackEdgesIdentification::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::OpOrderComputation::dot_product
+  Ended execution of Frontend::OpOrderComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::OpControlDependenceComputation::dot_product
+  Ended execution of Frontend::OpControlDependenceComputation::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(OpControlDependenceComputation)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(OpControlDependenceComputation) in 0.00 seconds
+  Starting execution of Frontend::OpReachabilityComputation::dot_product
+  Ended execution of Frontend::OpReachabilityComputation::dot_product in 0.00 seconds
+  Starting execution of Frontend::AddArtificialCallFlowEdges::dot_product
+  Ended execution of Frontend::AddArtificialCallFlowEdges::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(AddArtificialCallFlowEdges)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(AddArtificialCallFlowEdges) in 0.00 seconds
+  Starting execution of Frontend::AddOpExitFlowEdges::dot_product
+  Ended execution of Frontend::AddOpExitFlowEdges::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(AddOpExitFlowEdges)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(AddOpExitFlowEdges) in 0.00 seconds
+  Starting execution of Frontend::VarAnalysis::dot_product
+  Ended execution of Frontend::VarAnalysis::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::ScalarSsaDataFlowAnalysis::dot_product
+  Ended execution of Frontend::ScalarSsaDataFlowAnalysis::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(ScalarSsaDataFlowAnalysis)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(ScalarSsaDataFlowAnalysis) in 0.00 seconds
+  Starting execution of Frontend::VirtualAggregateDataFlowAnalysis::dot_product
+  Ended execution of Frontend::VirtualAggregateDataFlowAnalysis::dot_product:+ in 0.00 seconds
+  Starting execution of Frontend::SymbolicApplicationFrontendFlowStep(VirtualAggregateDataFlowAnalysis)
+  Ended execution of Frontend::SymbolicApplicationFrontendFlowStep(VirtualAggregateDataFlowAnalysis) in 0.00 seconds
+  Starting execution of Frontend::BambuFrontendFlow
+  Ended execution of Frontend::BambuFrontendFlow in 0.00 seconds
+  Starting execution of HLS::InitializeHLS::dot_product
+  Ended execution of HLS::InitializeHLS::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::DominatorFunctionAllocation
+    Functions to be synthesized:
+      dot_product
+  Ended execution of HLS::DominatorFunctionAllocation:+ in 0.00 seconds
+  Starting execution of HLS::DominatorMemoryAllocation(ALL_BRAM-NN)
+  
+    Memory allocation information:
+    Sparse memory alignment set to 1024 bytes
+Warning: This function uses unknown addresses: dot_product
+      BRAM bitsize: 16
+      Spec may not exploit DATA bus width
+      Spec accesses data having an address unknown at compile time
+      Internal data is not externally accessible
+      DATA bus bitsize: 32
+      ADDRESS bus bitsize: 32
+      SIZE bus bitsize: 6
+      Internally allocated memory (no private memories): 0
+      Internally allocated memory: 0
+  
+  Ended execution of HLS::DominatorMemoryAllocation(ALL_BRAM-NN):+ in 0.00 seconds
+  Starting execution of HLS::DominatorAllocation
+  Ended execution of HLS::DominatorAllocation in 0.00 seconds
+  Starting execution of HLS::HLSFunctionBitValue::dot_product
+  Ended execution of HLS::HLSFunctionBitValue::dot_product:= in 0.00 seconds
+  Starting execution of HLS::Allocation::dot_product
+    Module allocation information for function dot_product:
+      Number of complex operations: 24
+      Number of complex operations: 24
+  Ended execution of HLS::Allocation::dot_product:+ in 0.04 seconds
+  Starting execution of HLS::ParametricListBased(DynamicMobility)::dot_product
+    Scheduling Information of function dot_product:
+      Number of control steps: 13
+      Operation ENTRY(ENTRY) scheduled at control step (0-0) on functional unit entry_FU_0
+      Operation dot_product_428532_428552(LOAD) scheduled at control step (1-2) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428553(LOAD) scheduled at control step (1-2) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428554(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_6
+      Operation dot_product_428532_428556(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_6
+      Operation dot_product_428532_428558(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_7
+      Operation dot_product_428532_428560(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_7
+      Operation dot_product_428532_428562(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_8
+      Operation dot_product_428532_428564(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_8
+      Operation dot_product_428532_428566(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_9
+      Operation dot_product_428532_428568(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_9
+      Operation dot_product_428532_428570(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_10
+      Operation dot_product_428532_428572(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_10
+      Operation dot_product_428532_428574(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_11
+      Operation dot_product_428532_428576(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_11
+      Operation dot_product_428532_428578(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_12
+      Operation dot_product_428532_428580(pointer_plus_expr) scheduled at control step (1-1) on functional unit ui_pointer_plus_expr_FU_32_0_32_12
+      Operation dot_product_428532_428555(LOAD) scheduled at control step (2-3) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428557(LOAD) scheduled at control step (2-3) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428559(LOAD) scheduled at control step (3-4) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428561(LOAD) scheduled at control step (3-4) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428583(mult_expr) scheduled at control step (3-3) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428563(LOAD) scheduled at control step (4-5) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428565(LOAD) scheduled at control step (4-5) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428588(mult_expr) scheduled at control step (4-4) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428567(LOAD) scheduled at control step (5-6) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428569(LOAD) scheduled at control step (5-6) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428582(mult_expr) scheduled at control step (5-5) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428571(LOAD) scheduled at control step (6-7) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428573(LOAD) scheduled at control step (6-7) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428585(mult_expr) scheduled at control step (6-6) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428575(LOAD) scheduled at control step (7-8) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428577(LOAD) scheduled at control step (7-8) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428586(mult_expr) scheduled at control step (7-7) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428579(LOAD) scheduled at control step (8-9) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428581(LOAD) scheduled at control step (8-9) on functional unit BMEMORY_CTRLN_3
+      Operation dot_product_428532_428584(mult_expr) scheduled at control step (8-8) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428587(mult_expr) scheduled at control step (9-9) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428591(plus_expr) scheduled at control step (9-9) on functional unit ui_plus_expr_FU_32_32_32_5
+      Operation dot_product_428532_428594(ternary_plus_expr) scheduled at control step (9-9) on functional unit ui_ternary_plus_expr_FU_32_32_32_32_13
+      Operation dot_product_428532_428589(mult_expr) scheduled at control step (10-10) on functional unit ui_mult_expr_FU_32_32_32_0_4
+      Operation dot_product_428532_428593(plus_expr) scheduled at control step (11-11) on functional unit ui_plus_expr_FU_32_32_32_5
+      Operation dot_product_428532_428595(ternary_plus_expr) scheduled at control step (11-11) on functional unit ui_ternary_plus_expr_FU_32_32_32_32_13
+      Operation dot_product_428532_428596(plus_expr) scheduled at control step (11-11) on functional unit ui_plus_expr_FU_32_32_32_5
+      Operation dot_product_428532_428597(gimple_return) scheduled at control step (11-11) on functional unit gimple_return_FU_2
+      Operation EXIT(EXIT) scheduled at control step (12-12) on functional unit exit_FU_1
+      Minimum slack: 1.5110000000000039
+      Estimated max frequency (MHz): 117.79950524207804
+  Ended execution of HLS::ParametricListBased(DynamicMobility)::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::BBStgCreator::dot_product
+    Number of function call sites = 0
+    State Transition Graph Information of function dot_product:
+      Number of operations: 46
+      Number of basic blocks: 3
+      Number of states: 11
+      Is a DAG: T
+      Minimum number of cycles: 11
+      Maximum number of cycles 11
+      Done port is registered
+  Ended execution of HLS::BBStgCreator::dot_product:+ in 0.01 seconds
+  Starting execution of HLS::SchedChaining::dot_product
+  Ended execution of HLS::SchedChaining::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::EasyModuleBinding::dot_product
+    Easy binding information for function dot_product:
+      ENTRY(ENTRY) bound to entry_FU(0)
+      EXIT(EXIT) bound to exit_FU(0)
+      dot_product_428532_428597(@428597 return (unsigned int)  _10123_[47]) bound to gimple_return_FU(0)
+      Bound operations:3/46
+  Ended execution of HLS::EasyModuleBinding::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::FsmNiSsaLiveness::dot_product
+  Ended execution of HLS::FsmNiSsaLiveness::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::ValuesSchemeStorageValueInsertion::dot_product
+    Storage Value Information of function dot_product:
+      Number of storage values inserted: 39
+  Ended execution of HLS::ValuesSchemeStorageValueInsertion::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::CdfcModuleBinding(WEIGHTED_TS)::dot_product
+    Slack computed in 0.00 seconds
+    Weight computation completed in 0.00 seconds
+    False-loop computation completed in 0.00 seconds
+    dot_product_428532_428552(@428552 if(1_Bool) (unsigned int)  _10079_[3] = *( *)  a_10124) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428555(@428555 if(1_Bool) (unsigned int)  _10082_[6] = *( *)  _10081_[5]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428559(@428559 if(1_Bool) (unsigned int)  _10086_[10] = *( *)  _10085_[9]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428563(@428563 if(1_Bool) (unsigned int)  _10090_[14] = *( *)  _10089_[13]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428567(@428567 if(1_Bool) (unsigned int)  _10094_[18] = *( *)  _10093_[17]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428571(@428571 if(1_Bool) (unsigned int)  _10098_[22] = *( *)  _10097_[21]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428575(@428575 if(1_Bool) (unsigned int)  _10102_[26] = *( *)  _10101_[25]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428579(@428579 if(1_Bool) (unsigned int)  _10106_[30] = *( *)  _10105_[29]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428553(@428553 if(1_Bool) (unsigned int)  _10080_[4] = *( *)  b_10125_[1]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428557(@428557 if(1_Bool) (unsigned int)  _10084_[8] = *( *)  _10083_[7]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428561(@428561 if(1_Bool) (unsigned int)  _10088_[12] = *( *)  _10087_[11]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428565(@428565 if(1_Bool) (unsigned int)  _10092_[16] = *( *)  _10091_[15]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428569(@428569 if(1_Bool) (unsigned int)  _10096_[20] = *( *)  _10095_[19]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428573(@428573 if(1_Bool) (unsigned int)  _10100_[24] = *( *)  _10099_[23]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428577(@428577 if(1_Bool) (unsigned int)  _10104_[28] = *( *)  _10103_[27]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428581(@428581 if(1_Bool) (unsigned int)  _10108_[32] = *( *)  _10107_[31]) bound to BMEMORY_CTRLN_3(1)
+    cdfc mux estimation 14 -- Number of cliques covering the graph: 2 dot_product_BMEMORY_CTRLN_3 with 16 vertices
+    Iteration 0 completed in 0.00 seconds
+    total_resource_area=604, total_DSPs=24, total_area_muxes=138
+    Register binding information for function dot_product:
+      Register allocation algorithm obtains a sub-optimal result: 25 registers(LB:14)
+      Storage Value: 0 for variable _10081 stored into register reg_0
+      Storage Value: 1 for variable _10083 stored into register reg_1
+      Storage Value: 2 for variable _10085 stored into register reg_2
+      Storage Value: 3 for variable _10087 stored into register reg_3
+      Storage Value: 4 for variable _10089 stored into register reg_4
+      Storage Value: 5 for variable _10091 stored into register reg_5
+      Storage Value: 6 for variable _10093 stored into register reg_6
+      Storage Value: 7 for variable _10095 stored into register reg_7
+      Storage Value: 8 for variable _10097 stored into register reg_8
+      Storage Value: 9 for variable _10099 stored into register reg_9
+      Storage Value: 10 for variable _10101 stored into register reg_10
+      Storage Value: 11 for variable _10103 stored into register reg_11
+      Storage Value: 12 for variable _10105 stored into register reg_12
+      Storage Value: 13 for variable _10107 stored into register reg_13
+      Storage Value: 14 for variable _10079 stored into register reg_14
+      Storage Value: 15 for variable _10080 stored into register reg_15
+      Storage Value: 16 for variable _10082 stored into register reg_14
+      Storage Value: 17 for variable _10084 stored into register reg_15
+      Storage Value: 18 for variable _10110 stored into register reg_16
+      Storage Value: 19 for variable _10086 stored into register reg_14
+      Storage Value: 20 for variable _10088 stored into register reg_15
+      Storage Value: 21 for variable _10115 stored into register reg_17
+      Storage Value: 22 for variable _10090 stored into register reg_14
+      Storage Value: 23 for variable _10092 stored into register reg_15
+      Storage Value: 24 for variable _10109 stored into register reg_18
+      Storage Value: 25 for variable _10094 stored into register reg_14
+      Storage Value: 26 for variable _10096 stored into register reg_15
+      Storage Value: 27 for variable _10112 stored into register reg_19
+      Storage Value: 28 for variable _10098 stored into register reg_14
+      Storage Value: 29 for variable _10100 stored into register reg_15
+      Storage Value: 30 for variable _10113 stored into register reg_20
+      Storage Value: 31 for variable _10102 stored into register reg_14
+      Storage Value: 32 for variable _10104 stored into register reg_15
+      Storage Value: 33 for variable _10111 stored into register reg_21
+      Storage Value: 34 for variable _10106 stored into register reg_14
+      Storage Value: 35 for variable _10108 stored into register reg_15
+      Storage Value: 36 for variable _10114 stored into register reg_22
+      Storage Value: 37 for variable _10121 stored into register reg_23
+      Storage Value: 38 for variable _10116 stored into register reg_24
+    dot_product_428532_428552(@428552 if(1_Bool) (unsigned int)  _10079_[3] = *( *)  a_10124) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428555(@428555 if(1_Bool) (unsigned int)  _10082_[6] = *( *)  _10081_[5]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428559(@428559 if(1_Bool) (unsigned int)  _10086_[10] = *( *)  _10085_[9]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428563(@428563 if(1_Bool) (unsigned int)  _10090_[14] = *( *)  _10089_[13]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428567(@428567 if(1_Bool) (unsigned int)  _10094_[18] = *( *)  _10093_[17]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428571(@428571 if(1_Bool) (unsigned int)  _10098_[22] = *( *)  _10097_[21]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428575(@428575 if(1_Bool) (unsigned int)  _10102_[26] = *( *)  _10101_[25]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428579(@428579 if(1_Bool) (unsigned int)  _10106_[30] = *( *)  _10105_[29]) bound to BMEMORY_CTRLN_3(0)
+    dot_product_428532_428553(@428553 if(1_Bool) (unsigned int)  _10080_[4] = *( *)  b_10125_[1]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428557(@428557 if(1_Bool) (unsigned int)  _10084_[8] = *( *)  _10083_[7]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428561(@428561 if(1_Bool) (unsigned int)  _10088_[12] = *( *)  _10087_[11]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428565(@428565 if(1_Bool) (unsigned int)  _10092_[16] = *( *)  _10091_[15]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428569(@428569 if(1_Bool) (unsigned int)  _10096_[20] = *( *)  _10095_[19]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428573(@428573 if(1_Bool) (unsigned int)  _10100_[24] = *( *)  _10099_[23]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428577(@428577 if(1_Bool) (unsigned int)  _10104_[28] = *( *)  _10103_[27]) bound to BMEMORY_CTRLN_3(1)
+    dot_product_428532_428581(@428581 if(1_Bool) (unsigned int)  _10108_[32] = *( *)  _10107_[31]) bound to BMEMORY_CTRLN_3(1)
+    cdfc mux estimation 14 -- Number of cliques covering the graph: 2 dot_product_BMEMORY_CTRLN_3 with 16 vertices
+    Iteration 1 completed in 0.00 seconds
+    total_resource_area=604, total_DSPs=24, total_area_muxes=138
+    Clique covering computation completed in 0.00 seconds
+    Module binding information for function dot_product:
+      Number of modules instantiated: 32
+      Number of performance conflicts: 1
+      Estimated resources area (no Muxes and address logic): 604
+      Estimated area of MUX21: 138
+      Total estimated area: 742
+      Estimated number of DSPs: 24
+  Ended execution of HLS::CdfcModuleBinding(WEIGHTED_TS)::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::WeightedCliqueRegisterBinding(WEIGHTED_TS)::dot_product
+    Register binding information for function dot_product:
+      Register allocation algorithm obtains a sub-optimal result: 25 registers(LB:14)
+      Storage Value: 0 for variable _10081 stored into register reg_0
+      Storage Value: 1 for variable _10083 stored into register reg_1
+      Storage Value: 2 for variable _10085 stored into register reg_2
+      Storage Value: 3 for variable _10087 stored into register reg_3
+      Storage Value: 4 for variable _10089 stored into register reg_4
+      Storage Value: 5 for variable _10091 stored into register reg_5
+      Storage Value: 6 for variable _10093 stored into register reg_6
+      Storage Value: 7 for variable _10095 stored into register reg_7
+      Storage Value: 8 for variable _10097 stored into register reg_8
+      Storage Value: 9 for variable _10099 stored into register reg_9
+      Storage Value: 10 for variable _10101 stored into register reg_10
+      Storage Value: 11 for variable _10103 stored into register reg_11
+      Storage Value: 12 for variable _10105 stored into register reg_12
+      Storage Value: 13 for variable _10107 stored into register reg_13
+      Storage Value: 14 for variable _10079 stored into register reg_14
+      Storage Value: 15 for variable _10080 stored into register reg_15
+      Storage Value: 16 for variable _10082 stored into register reg_14
+      Storage Value: 17 for variable _10084 stored into register reg_15
+      Storage Value: 18 for variable _10110 stored into register reg_16
+      Storage Value: 19 for variable _10086 stored into register reg_14
+      Storage Value: 20 for variable _10088 stored into register reg_15
+      Storage Value: 21 for variable _10115 stored into register reg_17
+      Storage Value: 22 for variable _10090 stored into register reg_14
+      Storage Value: 23 for variable _10092 stored into register reg_15
+      Storage Value: 24 for variable _10109 stored into register reg_18
+      Storage Value: 25 for variable _10094 stored into register reg_14
+      Storage Value: 26 for variable _10096 stored into register reg_15
+      Storage Value: 27 for variable _10112 stored into register reg_19
+      Storage Value: 28 for variable _10098 stored into register reg_14
+      Storage Value: 29 for variable _10100 stored into register reg_15
+      Storage Value: 30 for variable _10113 stored into register reg_20
+      Storage Value: 31 for variable _10102 stored into register reg_14
+      Storage Value: 32 for variable _10104 stored into register reg_15
+      Storage Value: 33 for variable _10111 stored into register reg_21
+      Storage Value: 34 for variable _10106 stored into register reg_14
+      Storage Value: 35 for variable _10108 stored into register reg_15
+      Storage Value: 36 for variable _10114 stored into register reg_22
+      Storage Value: 37 for variable _10121 stored into register reg_23
+      Storage Value: 38 for variable _10116 stored into register reg_24
+  Ended execution of HLS::WeightedCliqueRegisterBinding(WEIGHTED_TS)::dot_product:+ in 0.01 seconds
+  Starting execution of HLS::PortSwapping::dot_product
+  Ended execution of HLS::PortSwapping::dot_product:= in 0.00 seconds
+  Starting execution of HLS::MuxInterconnectionBinding::dot_product
+    Connection Binding Information for function dot_product:
+      Number of allocated multiplexers (2-to-1 equivalent): 14
+      Total number of bit-level multiplexers: 448
+      Source: BMEMORY_CTRLN_3_i0 Target: reg_14(0)  connected by: DIRECT_CONNECTION
+      Source: BMEMORY_CTRLN_3_i1 Target: reg_15(0)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_0100000 Target: BMEMORY_CTRLN_3_i0(2)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_0100000 Target: BMEMORY_CTRLN_3_i1(2)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1 Target: BMEMORY_CTRLN_3_i0(3)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1 Target: BMEMORY_CTRLN_3_i1(3)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_100 Target: ui_pointer_plus_expr_FU_32_0_32_6_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_100 Target: ui_pointer_plus_expr_FU_32_0_32_6_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1000 Target: ui_pointer_plus_expr_FU_32_0_32_7_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1000 Target: ui_pointer_plus_expr_FU_32_0_32_7_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_10000 Target: ui_pointer_plus_expr_FU_32_0_32_9_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_10000 Target: ui_pointer_plus_expr_FU_32_0_32_9_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_10100 Target: ui_pointer_plus_expr_FU_32_0_32_10_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_10100 Target: ui_pointer_plus_expr_FU_32_0_32_10_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1100 Target: ui_pointer_plus_expr_FU_32_0_32_8_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_1100 Target: ui_pointer_plus_expr_FU_32_0_32_8_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_11000 Target: ui_pointer_plus_expr_FU_32_0_32_11_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_11000 Target: ui_pointer_plus_expr_FU_32_0_32_11_i1(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_11100 Target: ui_pointer_plus_expr_FU_32_0_32_12_i0(1)  connected by: DIRECT_CONNECTION
+      Source: CONSTANT_11100 Target: ui_pointer_plus_expr_FU_32_0_32_12_i1(1)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_3(F)
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_10_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_11_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_12_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_6_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_7_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_8_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_a Target: ui_pointer_plus_expr_FU_32_0_32_9_i0(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_3(F)
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_10_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_11_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_12_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_6_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_7_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_8_i1(0)  connected by: DIRECT_CONNECTION
+      Source: IN_PORT_b Target: ui_pointer_plus_expr_FU_32_0_32_9_i1(0)  connected by: DIRECT_CONNECTION
+      Source: reg_0 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_3(T)
+      Source: reg_1 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_3(T)
+      Source: reg_10 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_2(F)
+      Source: reg_11 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_2(F)
+      Source: reg_12 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_2(T)
+      Source: reg_13 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_2(T)
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i0(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i1(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i2(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i3(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i4(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i5(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i6(1)  connected by: DIRECT_CONNECTION
+      Source: reg_14 Target: ui_mult_expr_FU_32_32_32_0_4_i7(1)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i0(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i1(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i2(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i3(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i4(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i5(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i6(0)  connected by: DIRECT_CONNECTION
+      Source: reg_15 Target: ui_mult_expr_FU_32_32_32_0_4_i7(0)  connected by: DIRECT_CONNECTION
+      Source: reg_16 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i0(1)  connected by: DIRECT_CONNECTION
+      Source: reg_17 Target: ui_plus_expr_FU_32_32_32_5_i1(0)  connected by: DIRECT_CONNECTION
+      Source: reg_18 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i0(0)  connected by: DIRECT_CONNECTION
+      Source: reg_19 Target: ui_plus_expr_FU_32_32_32_5_i0(1)  connected by: DIRECT_CONNECTION
+      Source: reg_2 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_1(F)
+      Source: reg_20 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i1(0)  connected by: DIRECT_CONNECTION
+      Source: reg_21 Target: ui_plus_expr_FU_32_32_32_5_i0(0)  connected by: DIRECT_CONNECTION
+      Source: reg_22 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i1(1)  connected by: DIRECT_CONNECTION
+      Source: reg_23 Target: ui_plus_expr_FU_32_32_32_5_i2(0)  connected by: DIRECT_CONNECTION
+      Source: reg_24 Target: ui_plus_expr_FU_32_32_32_5_i1(1)  connected by: DIRECT_CONNECTION
+      Source: reg_3 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_1(F)
+      Source: reg_4 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_1(T)
+      Source: reg_5 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_1(T)
+      Source: reg_6 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_0(F)
+      Source: reg_7 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_0(F)
+      Source: reg_8 Target: BMEMORY_CTRLN_3_i0(1)  connected by: MUX_TREE [3] => MUX_0_BMEMORY_CTRLN_3_i0_1_0_0(T)
+      Source: reg_9 Target: BMEMORY_CTRLN_3_i1(1)  connected by: MUX_TREE [3] => MUX_3_BMEMORY_CTRLN_3_i1_1_0_0(T)
+      Source: ui_mult_expr_FU_32_32_32_0_4_i0 Target: reg_18(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i1 Target: reg_16(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i2 Target: reg_21(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i3 Target: reg_19(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i4 Target: reg_20(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i5 Target: reg_22(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i6 Target: reg_17(0)  connected by: DIRECT_CONNECTION
+      Source: ui_mult_expr_FU_32_32_32_0_4_i7 Target: reg_24(0)  connected by: DIRECT_CONNECTION
+      Source: ui_plus_expr_FU_32_32_32_5_i0 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i0(2)  connected by: DIRECT_CONNECTION
+      Source: ui_plus_expr_FU_32_32_32_5_i1 Target: ui_ternary_plus_expr_FU_32_32_32_32_13_i1(2)  connected by: DIRECT_CONNECTION
+      Source: ui_plus_expr_FU_32_32_32_5_i2 Target: gimple_return_FU_2_i0(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_10_i0 Target: reg_8(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_10_i1 Target: reg_9(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_11_i0 Target: reg_10(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_11_i1 Target: reg_11(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_12_i0 Target: reg_12(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_12_i1 Target: reg_13(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_6_i0 Target: reg_0(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_6_i1 Target: reg_1(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_7_i0 Target: reg_2(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_7_i1 Target: reg_3(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_8_i0 Target: reg_4(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_8_i1 Target: reg_5(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_9_i0 Target: reg_6(0)  connected by: DIRECT_CONNECTION
+      Source: ui_pointer_plus_expr_FU_32_0_32_9_i1 Target: reg_7(0)  connected by: DIRECT_CONNECTION
+      Source: ui_ternary_plus_expr_FU_32_32_32_32_13_i0 Target: reg_23(0)  connected by: DIRECT_CONNECTION
+      Source: ui_ternary_plus_expr_FU_32_32_32_32_13_i1 Target: ui_plus_expr_FU_32_32_32_5_i2(1)  connected by: DIRECT_CONNECTION
+  Ended execution of HLS::MuxInterconnectionBinding::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::VirtualDesignFlow::dot_product
+  Ended execution of HLS::VirtualDesignFlow::dot_product in 0.00 seconds
+  Starting execution of HLS::ClassicDatapathCreator::dot_product
+    Total number of flip-flops in function dot_product: 800
+  Ended execution of HLS::ClassicDatapathCreator::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::FsmControllerCreator::dot_product
+  Ended execution of HLS::FsmControllerCreator::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::TopEntityCreation::dot_product
+  Ended execution of HLS::TopEntityCreation::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::AddLibrary()::dot_product
+  Ended execution of HLS::AddLibrary()::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::MinimalInterfaceGeneration::dot_product
+  Ended execution of HLS::MinimalInterfaceGeneration::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::AddLibrary(Interfaced)::dot_product
+  Ended execution of HLS::AddLibrary(Interfaced)::dot_product:+ in 0.00 seconds
+  Starting execution of HLS::StandardHLSFlow::dot_product
+  Ended execution of HLS::StandardHLSFlow::dot_product in 0.00 seconds
+  Starting execution of HLS::HLSFlow::dot_product
+  Ended execution of HLS::HLSFlow::dot_product in 0.00 seconds
+  Starting execution of CBackend::MDPIWrapper
+  Ended execution of CBackend::MDPIWrapper:+ in 0.00 seconds
+  Starting execution of HLS::GenerateHdl
+  Ended execution of HLS::GenerateHdl:+ in 0.01 seconds
+  Starting execution of HLS::GenerateSynthesisScripts
+  Ended execution of HLS::GenerateSynthesisScripts:+ in 0.00 seconds
+  Starting execution of HLS::TestVectorParser
+  Ended execution of HLS::TestVectorParser:+ in 0.00 seconds
+  Starting execution of CBackend::HighLevelSynthesis
+    C-based testbench generation for function dot_product
+    Prepared testbench
+  Ended execution of CBackend::HighLevelSynthesis:+ in 0.00 seconds
+  Starting execution of HLS::TestbenchGeneration
+  Ended execution of HLS::TestbenchGeneration:+ in 0.01 seconds
+  Starting execution of HLS::GenerateSimulationScript
+  Ended execution of HLS::GenerateSimulationScript:+ in 0.00 seconds
+  Starting execution of HLS::WriteHLSSummary
+    Summary of resources:
+       - BMEMORY_CTRLN: 1
+       - MUX_GATE: 14
+       - UUdata_converter_FU: 1
+       - constant_value: 9
+       - register_SE: 19
+       - register_STD: 6
+       - ui_mult_expr_FU: 8
+       - ui_plus_expr_FU: 3
+       - ui_pointer_plus_expr_FU: 14
+       - ui_ternary_plus_expr_FU: 2
+  Ended execution of HLS::WriteHLSSummary:= in 0.00 seconds
+  Starting execution of HLS::SimulationEvaluation
+Compiling libmdpi.so
+Compiling dot_product.c
+Compiling mdpi_driver.cpp
+/tmp/.mount_bambuxQ1Uut/usr/bin/clang-16: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
+Compiling mdpi_wrapper.cpp
+make: *** [/tmp/.mount_bambuxQ1Uut/usr/share/panda/libmdpi/Makefile.mk:153: HLS_output/beh_sim/libmdpi.so] Error 127
+make: *** Waiting for unfinished jobs....
+/tmp/.mount_bambuxQ1Uut/usr/bin/clang-16: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
+make: *** [/tmp/.mount_bambuxQ1Uut/usr/share/panda/libmdpi/Makefile.mk:159: HLS_output/simulation/build/obj/dot_product.c.o] Error 127
+/tmp/.mount_bambuxQ1Uut/usr/bin/clang-16: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
+make: *** [/tmp/.mount_bambuxQ1Uut/usr/share/panda/libmdpi/Makefile.mk:183: HLS_output/simulation/build/mdpi/mdpi_driver.cpp.o] Error 127
+/tmp/.mount_bambuxQ1Uut/usr/bin/clang-16: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
+make: *** [/tmp/.mount_bambuxQ1Uut/usr/share/panda/libmdpi/Makefile.mk:178: HLS_output/simulation/build/mdpi/mdpi_wrapper.cpp.o] Error 127
+Warning: Returned error code!
+error -> The simulation does not end correctly
+
+Please report bugs to <panda-info@polimi.it>
+

@@ -1,0 +1,15 @@
+PASS: word[0] = ffffffff  (SW-style full-word write)
+PASS: word[0] = ffffffaa  (SB lane 0: other 3 bytes preserved)
+PASS: word[0] = ffffbbaa  (SB lane 1: other 3 bytes preserved)
+PASS: word[0] = ffccbbaa  (SB lane 2: other 3 bytes preserved)
+PASS: word[0] = ddccbbaa  (SB lane 3: other 3 bytes preserved)
+PASS: word[1] = 1122abcd  (SH lower half: upper half preserved)
+PASS: word[1] = ef01abcd  (SH upper half: lower half preserved)
+PASS: word[2] = 00000000  (byte_enable=0000 writes nothing)
+PASS: read_data forced to 0 when mem_read=0
+==== data_memory subword result: 9 checks, 0 errors ====
+DMEM_SUBWORD_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/regression/tb_data_memory_subword_check.sv:111: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 205ns; walltime 0.000 s; speed 484.565 us/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

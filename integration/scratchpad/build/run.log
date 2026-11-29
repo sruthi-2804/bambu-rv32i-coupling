@@ -1,0 +1,30 @@
+==== scratchpad written ====
+==== latency / simultaneous access ====
+PASS: ch0 returned a[0]=2 one cycle after request (got 2)
+PASS: ch1 returned b[0]=8 one cycle after request (got 8)
+PASS: ch0 a[7]=16 (got 16)
+PASS: ch1 b[7]=1  (got 1)
+PASS: both channels serviced in the SAME cycle, different addresses
+PASS: both channels read the SAME address simultaneously (8 / 8)
+==== idle behaviour (rd_en low) ====
+PASS: outputs HOLD last value when enable is low (12 / 12) - not zeroed
+==== full readback sweep ====
+PASS: a[0] = 2
+PASS: b[0] = 8
+PASS: a[1] = 4
+PASS: b[1] = 7
+PASS: a[2] = 6
+PASS: b[2] = 6
+PASS: a[3] = 8
+PASS: b[3] = 5
+PASS: a[4] = 10
+PASS: b[4] = 4
+PASS: a[5] = 12
+PASS: b[5] = 3
+PASS: a[6] = 14
+PASS: b[6] = 2
+PASS: a[7] = 16
+PASS: b[7] = 1
+==== scratchpad unit tb: 23 checks, 0 errors ====
+SCRATCHPAD_TB: ALL PASS
+tb_scratchpad.sv:120: $finish called at 480000 (1ps)

@@ -1,0 +1,167 @@
+
+15. Printing statistics.
+
+=== alu ===
+
+   Number of wires:                 27
+   Number of wire bits:            433
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 24
+     $add                            1
+     $and                            1
+     $eq                             9
+     $logic_not                      2
+     $lt                             2
+     $mux                            2
+     $or                             1
+     $pmux                           1
+     $shl                            1
+     $shr                            1
+     $sshr                           1
+     $sub                            1
+     $xor                            1
+
+=== branch_unit ===
+
+   Number of wires:                 18
+   Number of wire bits:             82
+   Number of public wires:           5
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     $eq                             6
+     $ge                             2
+     $logic_not                      1
+     $lt                             2
+     $mux                            1
+     $ne                             1
+     $pmux                           1
+
+=== control_unit ===
+
+   Number of wires:                 68
+   Number of wire bits:            136
+   Number of public wires:          16
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $eq                            17
+     $logic_not                      2
+     $mux                           25
+     $pmux                          12
+     $reduce_or                     12
+
+=== data_memory ===
+
+   Number of wires:                 47
+   Number of wire bits:           1064
+   Number of public wires:           9
+   Number of public wire bits:     136
+   Number of memories:               1
+   Number of memory bits:         8192
+   Number of processes:              0
+   Number of cells:                299
+     $memrd                          1
+     $memwr_v2                     260
+     $mux                           38
+
+=== immediate_generator ===
+
+   Number of wires:                  8
+   Number of wire bits:             72
+   Number of public wires:           3
+   Number of public wire bits:      67
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     $eq                             4
+     $logic_not                      1
+     $pmux                           1
+
+=== instruction_memory ===
+
+   Number of wires:                  3
+   Number of wire bits:             96
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               1
+   Number of memory bits:         8192
+   Number of processes:              0
+   Number of cells:                281
+     $meminit_v2                   280
+     $memrd                          1
+
+=== program_counter ===
+
+   Number of wires:                  4
+   Number of wire bits:             66
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     $sdff                           1
+
+=== register_file ===
+
+   Number of wires:                 28
+   Number of wire bits:            420
+   Number of public wires:           9
+   Number of public wire bits:     114
+   Number of memories:               1
+   Number of memory bits:         1024
+   Number of processes:              0
+   Number of cells:                 54
+     $eq                             2
+     $logic_and                      3
+     $logic_not                      2
+     $memrd                          2
+     $memwr_v2                      33
+     $mux                           11
+     $reduce_bool                    1
+
+=== riscv_cpu ===
+
+   Number of wires:                  3
+   Number of wire bits:             34
+   Number of public wires:           3
+   Number of public wire bits:      34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== riscv_cpu_synth_top ===
+
+   Number of wires:                 12
+   Number of wire bits:             47
+   Number of public wires:          12
+   Number of public wire bits:      47
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== design hierarchy ===
+
+   riscv_cpu_synth_top               1
+
+   Number of wires:                 12
+   Number of wire bits:             47
+   Number of public wires:          12
+   Number of public wire bits:      47
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+

@@ -1,0 +1,67 @@
+==== control_unit decode-safety checks ====
+PASS: R-type ADD/SUB slot, funct7=1111111           no side effects
+PASS: R-type ADD/SUB slot, funct7=0000001           no side effects
+PASS: R-type SLL, illegal funct7=0100000            no side effects
+PASS: R-type SLT, illegal funct7=0000001            no side effects
+PASS: R-type SLTU, illegal funct7=1000000           no side effects
+PASS: R-type XOR, illegal funct7=0100000            no side effects
+PASS: R-type SRL/SRA, illegal funct7                no side effects
+PASS: R-type OR, illegal funct7=0100000             no side effects
+PASS: R-type AND, illegal funct7=0000010            no side effects
+PASS: BRANCH invalid funct3=010                     no side effects
+PASS: BRANCH invalid funct3=011                     no side effects
+PASS: LB decodes                                    decode correct
+PASS: LH decodes                                    decode correct
+PASS: LBU decodes                                   decode correct
+PASS: LHU decodes                                   decode correct
+PASS: LOAD illegal funct3=011                       no side effects
+PASS: LOAD illegal funct3=111                       no side effects
+PASS: SB decodes                                    decode correct
+PASS: SH decodes                                    decode correct
+PASS: STORE illegal funct3=111                      no side effects
+PASS: LUI decodes                                   decode correct
+PASS: LUI f3/f7 = imm bits                          decode correct
+PASS: AUIPC decodes                                 decode correct
+PASS: AUIPC f3/f7 = imm bits                        decode correct
+PASS: JALR invalid funct3=001                       no side effects
+PASS: JALR invalid funct3=111                       no side effects
+PASS: SLLI decodes                                  decode correct
+PASS: SRLI decodes                                  decode correct
+PASS: SRAI decodes                                  decode correct
+PASS: SLLI illegal funct7=0100000                   no side effects
+PASS: SLLI illegal funct7=1111111                   no side effects
+PASS: SRLI/SRAI illegal funct7=1010101              no side effects
+PASS: LB   size=BYTE signed                         aux controls correct
+PASS: LBU  size=BYTE unsigned                       aux controls correct
+PASS: LH   size=HALF signed                         aux controls correct
+PASS: LHU  size=HALF unsigned                       aux controls correct
+PASS: LW   size=WORD                                aux controls correct
+PASS: SB   size=BYTE                                aux controls correct
+PASS: SH   size=HALF                                aux controls correct
+PASS: SW   size=WORD                                aux controls correct
+PASS: LUI  operand A = zero                         aux controls correct
+PASS: AUIPC operand A = PC                          aux controls correct
+PASS: ADD  operand A = rs1                          aux controls correct
+PASS: garbage opcode 1111111                        no side effects
+PASS: garbage opcode 0000000                        no side effects
+PASS: garbage opcode 1010101                        no side effects
+PASS: ADD decodes                                   decode correct
+PASS: SUB decodes                                   decode correct
+PASS: ADDI decodes                                  decode correct
+PASS: LW decodes                                    decode correct
+PASS: SW decodes                                    decode correct
+PASS: BEQ decodes                                   decode correct
+PASS: BNE decodes                                   decode correct
+PASS: BLT decodes                                   decode correct
+PASS: BGE decodes                                   decode correct
+PASS: BLTU decodes                                  decode correct
+PASS: BGEU decodes                                  decode correct
+PASS: JAL decodes                                   decode correct
+PASS: JALR decodes                                  decode correct
+PASS: JAL selects J-type immediate
+==== control_unit result: 60 checks, 0 errors ====
+CONTROL_UNIT_TB: ALL PASS
+- tb_control_unit_check.sv:200: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 60ns; walltime 0.000 s; speed 136.996 us/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

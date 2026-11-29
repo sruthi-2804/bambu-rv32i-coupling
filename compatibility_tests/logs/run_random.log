@@ -1,0 +1,37 @@
+== randomized run: base_seed=20260919 ==
+phase 1 done: cumulative programs=40 instrs=800 fails=0
+phase 2 done: cumulative programs=80 instrs=1800 fails=0
+phase 3 done: cumulative programs=120 instrs=2800 fails=0
+phase 4 done: cumulative programs=160 instrs=4000 fails=0
+phase 5 done: cumulative programs=200 instrs=4566 fails=0
+phase 6 done: cumulative programs=240 instrs=5011 fails=0
+phase 7 done: cumulative programs=300 instrs=6100 fails=0
+phase 8 done: cumulative programs=360 instrs=10134 fails=0
+==== random/reference summary ====
+programs run      : 360
+instructions run  : 10134 (reference-retired)
+failures          : 0
+generator skips   : 0
+generated mix     : aluR=1369 aluI=1616 shift=1300 cmp=861 U=686 load=1469 store=988 br=520 jal=326 jalr=278 loaduse-pairs=496
+control flow      : taken-branches=912 total-flushing-transfers=1107
+backward branches : generated-loops=503 programs-with-loops=119 architectural-backward-taken=806
+==== DUT performance-counter aggregate ====
+snapshots taken    : 360 of 360 programs (missing=0)
+DUT cycle_count    : 14160
+DUT instret_count  : 10134
+DUT aggregate CPI  : 1.3973 (14160 cycles / 10134 retired)
+DUT stall_count    : 594
+DUT flush_count    : 1356 (raw, includes one park flush per program)
+park flushes in win: 249
+DUT program flushes: 1107 (raw minus park)
+REF retired instrs : 10134
+REF flush transfers: 1107
+DUT flush by type  : jal=114 jalr=81 taken-br=912  (sum=1107)
+REF flush by type  : jal=114 jalr=81 taken-br=912  (sum=1107)
+cycle identity     : cycles=14160  4*progs+retired+stalls=12168  residual=1992  => effective redirects=996
+trailing transfers : 1107 (program flushes) - 996 (effective) = 111 ; programs with no park flush in window = 111
+CPU_RANDOM_TB: ALL PASS
+- tb_cpu_random_check.sv:848: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 708us; walltime 0.100 s; speed 7.182 ms/s
+- Verilator: cpu 0.099 s on 1 threads; alloced 30 MB

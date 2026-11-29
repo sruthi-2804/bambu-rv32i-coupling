@@ -1,0 +1,102 @@
+VCD info: dumpfile cpu_bambu_step6.vcd opened for output.
+
+=== Scenario 1: back-to-back DOTACC ===
+PASS [1] sentinel reached = 1
+PASS [1] launch count = 2
+PASS [1] commit count = 2
+PASS [1] paired read cycles = 16
+PASS [1] scratchpad stores = 16
+PASS [1] CPU/accelerator port collisions = 0
+PASS [1] writeback conflicts = 0
+PASS [1] PC hold violations = 0
+PASS [1] A element = 1
+PASS [1] B element = 2
+PASS [1] A element = 2
+PASS [1] B element = 3
+PASS [1] A element = 3
+PASS [1] B element = 4
+PASS [1] A element = 4
+PASS [1] B element = 5
+PASS [1] A element = 5
+PASS [1] B element = 6
+PASS [1] A element = 6
+PASS [1] B element = 7
+PASS [1] A element = 7
+PASS [1] B element = 8
+PASS [1] A element = 8
+PASS [1] B element = 9
+PASS [1] x10 = 240
+PASS [1] x11 = 240
+PASS [1] x12 = 245
+
+=== Scenario 2: branch flush ===
+PASS [2] sentinel reached = 1
+PASS [2] launch count = 1
+PASS [2] commit count = 1
+PASS [2] paired read cycles = 8
+PASS [2] scratchpad stores = 16
+PASS [2] CPU/accelerator port collisions = 0
+PASS [2] writeback conflicts = 0
+PASS [2] PC hold violations = 0
+PASS [2] A element = 1
+PASS [2] B element = 2
+PASS [2] A element = 2
+PASS [2] B element = 3
+PASS [2] A element = 3
+PASS [2] B element = 4
+PASS [2] A element = 4
+PASS [2] B element = 5
+PASS [2] A element = 5
+PASS [2] B element = 6
+PASS [2] A element = 6
+PASS [2] B element = 7
+PASS [2] A element = 7
+PASS [2] B element = 8
+PASS [2] A element = 8
+PASS [2] B element = 9
+PASS [2] x15 = 0
+PASS [2] x16 = 240
+PASS [2] x17 = 241
+
+=== Scenario 3: LW -> DOTACC dependency ===
+PASS [3] sentinel reached = 1
+PASS [3] launch count = 1
+PASS [3] commit count = 1
+PASS [3] paired read cycles = 8
+PASS [3] scratchpad stores = 16
+PASS [3] CPU/accelerator port collisions = 0
+PASS [3] writeback conflicts = 0
+PASS [3] PC hold violations = 0
+PASS [3] A element = 1
+PASS [3] B element = 2
+PASS [3] A element = 2
+PASS [3] B element = 3
+PASS [3] A element = 3
+PASS [3] B element = 4
+PASS [3] A element = 4
+PASS [3] B element = 5
+PASS [3] A element = 5
+PASS [3] B element = 6
+PASS [3] A element = 6
+PASS [3] B element = 7
+PASS [3] A element = 7
+PASS [3] B element = 8
+PASS [3] A element = 8
+PASS [3] B element = 9
+PASS [3] x5 = 64
+PASS [3] x6 = 96
+PASS [3] x18 = 240
+PASS [3] x19 = 247
+
+=== Scenario 4: reset abort and recovery ===
+PASS [4] ccelerator launched before reset = 1
+PASS [4] no pre-reset commit = 0
+PASS [4] sentinel reached = 1
+PASS [4] no post-reset stale launch = 0
+PASS [4] no post-reset stale commit = 0
+PASS [4] x20 = 0
+PASS [4] x21 = 17
+
+STEP 6 directed checks=89 errors=0
+STEP 6 DIRECTED SYSTEM VERIFICATION: ALL PASS
+tb_cpu_bambu_step6.sv:229: $finish called at 2560000 (1ps)

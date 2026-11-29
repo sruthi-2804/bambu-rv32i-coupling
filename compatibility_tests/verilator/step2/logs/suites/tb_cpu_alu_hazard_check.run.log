@@ -1,0 +1,48 @@
+SVA: riscv_cpu_sva bound at tb_cpu_alu_hazard_check.dut.sva_inst
+==== ALU / forwarding-priority / consecutive-branch checks ====
+PASS: x1 = 00000064  (ADDI positive)
+PASS: x2 = fffffff9  (ADDI negative sign-extends)
+PASS: x3 = 0000005d  (ADD with EX/MEM + MEM/WB forwarded operands)
+PASS: x4 = 0000006b  (SUB with distance-3 regfile-bypass operand)
+PASS: x5 = 00000060  (AND)
+PASS: x6 = fffffffd  (OR)
+PASS: x7 = ffffff9d  (XOR)
+PASS: x8 = 000000f9  (ANDI)
+PASS: x9 = 00000767  (ORI)
+PASS: x10 = 00000006  (XORI with -1 (bitwise NOT))
+PASS: x12 = ffffffc8  (SLL by register amount)
+PASS: x13 = 1fffffff  (SRL is logical (zero fill))
+PASS: x14 = ffffffff  (SRA is arithmetic (sign fill))
+PASS: x15 = 00000640  (SLLI)
+PASS: x16 = 0000000f  (SRLI by 28)
+PASS: x17 = ffffffff  (SRAI by 28)
+PASS: x18 = 00000001  (SLT signed: -7 < 100)
+PASS: x19 = 00000000  (SLT signed: 100 < -7 is false)
+PASS: x20 = 00000000  (SLTU unsigned: 0xFFFFFFF9 < 100 is false)
+PASS: x21 = 00000001  (SLTU unsigned: 100 < 0xFFFFFFF9)
+PASS: x22 = 00000001  (SLTI signed: -7 < -6)
+PASS: x23 = 00000001  (SLTIU: 100 < 101)
+PASS: x24 = 00000021  (back-to-back writes to same rd)
+PASS: x25 = 00000021  (EX/MEM priority beats MEM/WB (33, not 11))
+PASS: x26 = 00000000  (x0 excluded from forwarding (not 77+77))
+PASS: x27 = 00000001  (target after two consecutive taken branches)
+PASS: x28 = 00000000  (both branch shadows flushed (no 99, no 55))
+PASS: bubbles carry no live controls; control_flush never X
+==== case 1: backward conditional branch / counted loop ====
+PASS: x29 = 00000005  (loop ran exactly 5 iterations (backward BNE, negative B-immediate))
+PASS: x30 = 0000000f  (loop accumulator 5 x 3 proves the body executed 5 times)
+PASS: x11 = 00000001  (branch shadow retired once, not 5x (wrong path suppressed))
+==== case 4: load-use stall is exactly one cycle ====
+PASS: x31 = 00000016  (load-use consumer got the loaded value (15 + 7))
+PASS: load-use stall events in this program (1)
+PASS: stalls whose duration was not exactly 1 cycle (0)
+PASS: PC-freeze violations during the stall cycle (0)
+PASS: IF/ID-freeze violations during the stall cycle (0)
+PASS: ID/EX-bubble violations during the stall cycle (0)
+PASS: failures to resume the cycle after the stall (0)
+==== alu/hazard suite result: 38 checks, 0 errors ====
+CPU_ALU_HAZARD_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/regression/tb_cpu_alu_hazard_check.sv:312: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 2us; walltime 0.001 s; speed 2.965 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

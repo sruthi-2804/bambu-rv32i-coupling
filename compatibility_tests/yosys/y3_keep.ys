@@ -1,0 +1,3 @@
+read_verilog -sv ../src/alu.sv ../src/branch.sv ../src/control_unit.sv ../src/data_memory.sv ../src/immediate.sv ../src/instruction_memory.sv ../src/program_counter.sv ../src/register_file.sv ../src/riscv_cpu.sv ../src_test/keep_top.sv
+synth -top riscv_cpu_yosys_top
+stat

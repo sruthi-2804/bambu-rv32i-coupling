@@ -1,0 +1,24 @@
+SVA: riscv_cpu_sva bound at tb_cpu_branch_check.dut.sva_inst
+==== full-CPU branch suite checks ====
+PASS: x1 = 00000005  (ADDI x1,x0,5)
+PASS: x2 = 00000003  (ADDI x2,x0,3)
+PASS: x20 = 00000000  (BNE taken: wrong-path ADDI x20,99 flushed)
+PASS: x21 = 00000015  (BNE not-taken: fall-through executes)
+PASS: x8 = ffffffff  (ADDI x8,x0,-1)
+PASS: x9 = 00000001  (ADDI x9,x0,1)
+PASS: x22 = 00000000  (BLT signed taken: wrong path flushed)
+PASS: x23 = 00000017  (BGE signed not-taken: fall-through executes)
+PASS: x24 = 00000018  (BLTU unsigned not-taken: fall-through executes)
+PASS: x25 = 00000000  (BGEU unsigned taken: wrong path flushed)
+PASS: x10 = 00000007  (ADDI x10,x0,7)
+PASS: x11 = 00000008  (ADD x11,x10,x9 via forwarding)
+PASS: x26 = 00000000  (BNE on forwarded x11 taken: wrong path flushed)
+PASS: x27 = 0000001b  (branch target after forwarded BNE executes)
+PASS: x28 = 00000000  (BGE signed taken w/ negative operand: flushed)
+PASS: x29 = 0000001d  (branch target after signed BGE executes)
+==== cpu branch suite result: 16 checks, 0 errors ====
+CPU_BRANCH_TB: ALL PASS
+- tb_cpu_branch_check.sv:78: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 1us; walltime 0.000 s; speed 2.126 ms/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

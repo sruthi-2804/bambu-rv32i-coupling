@@ -1,0 +1,1475 @@
+Step 1: Synthesizing controller
+
+-- Running command `
+    read_verilog -sv integration/cpu/accel_blocking_controller.sv
+    synth -top accel_blocking_controller -nofsm
+    write_verilog -noattr integration/cpu/netlist_validation/controller_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: integration/cpu/accel_blocking_controller.sv
+Parsing SystemVerilog input from `integration/cpu/accel_blocking_controller.sv' to AST representation.
+Generating RTLIL representation for module `\accel_blocking_controller'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$8 in module accel_blocking_controller.
+Marked 4 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$6 in module accel_blocking_controller.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:50$1 in module accel_blocking_controller.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 5 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+     1/6: $2\cpu_bubble[0:0]
+     2/6: $2\cpu_hold[0:0]
+     3/6: $1\cpu_bubble[0:0]
+     4/6: $1\cpu_hold[0:0]
+     5/6: $1\commit_valid[0:0]
+     6/6: $1\accel_start[0:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+     1/4: $4\next_state[2:0]
+     2/4: $3\next_state[2:0]
+     3/4: $2\next_state[2:0]
+     4/4: $1\next_state[2:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+     1/3: $0\state[2:0]
+     2/3: $0\saved_result[31:0]
+     3/3: $0\saved_rd[4:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\accel_blocking_controller.\cpu_hold' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\cpu_bubble' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\accel_start' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\commit_valid' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\next_state' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\accel_blocking_controller.\state' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$88' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_rd' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$89' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_result' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$90' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Found and cleaned up 4 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~8 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 1 unused cells and 31 unused wires.
+<suppressed ~2 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module accel_blocking_controller...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$17.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$27.
+    dead port 2/2 on $mux $procmux$75.
+Removed 5 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+    New ctrl vector for $pmux cell $procmux$38: { $eq$integration/cpu/accel_blocking_controller.sv:60$2_Y $auto$opt_reduce.cc:134:opt_pmux$92 }
+    New ctrl vector for $pmux cell $procmux$30: { $eq$integration/cpu/accel_blocking_controller.sv:60$2_Y $auto$opt_reduce.cc:134:opt_pmux$94 }
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 2 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$90 ($adff) from module accel_blocking_controller (D = \accel_result, Q = \saved_result).
+Adding EN signal on $procdff$89 ($adff) from module accel_blocking_controller (D = \custom_rd, Q = \saved_rd).
+Adding EN signal on $procdff$88 ($adff) from module accel_blocking_controller (D = \next_state, Q = \state).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell accel_blocking_controller.$eq$integration/cpu/accel_blocking_controller.sv:64$4 ($eq).
+Removed top 1 bits (of 3) from port B of cell accel_blocking_controller.$procmux$33_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell accel_blocking_controller.$procmux$34_CMP0 ($eq).
+
+2.9. Executing PEEPOPT pass (run peephole optimizers).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module accel_blocking_controller:
+  created 0 $alu and 0 $macc cells.
+
+2.12. Executing SHARE pass (SAT-based resource sharing).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.13.9. Finished OPT passes. (There is nothing left to do.)
+
+2.14. Executing MEMORY pass.
+
+2.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~6 debug messages>
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.16.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.16.5. Finished fast OPT passes.
+
+2.17. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.18.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.18.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.18.6. Executing OPT_SHARE pass.
+
+2.18.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.18.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.18.10. Finished OPT passes. (There is nothing left to do.)
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~137 debug messages>
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~42 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+2.20.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 72 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.5. Finished fast OPT passes.
+
+2.21. Executing ABC pass (technology mapping using ABC).
+
+2.21.1. Extracting gate netlist of module `\accel_blocking_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 43 gates and 50 wires to a netlist network with 6 inputs and 10 outputs.
+
+2.21.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:            ANDNOT cells:       17
+ABC RESULTS:        internal signals:       34
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 45 unused wires.
+<suppressed ~1 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing HIERARCHY pass (managing design hierarchy).
+
+2.23.1. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+
+2.23.2. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+Removed 0 unused modules.
+
+2.24. Printing statistics.
+
+=== accel_blocking_controller ===
+
+   Number of wires:                 46
+   Number of wire bits:            158
+   Number of public wires:          18
+   Number of public wire bits:     129
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 75
+     $_ANDNOT_                      17
+     $_AND_                          2
+     $_DFFE_PP0P_                   40
+     $_NAND_                         1
+     $_NOR_                          2
+     $_NOT_                          1
+     $_ORNOT_                        2
+     $_OR_                          10
+
+2.25. Executing CHECK pass (checking for obvious problems).
+Checking module accel_blocking_controller...
+Found and reported 0 problems.
+
+3. Executing Verilog backend.
+
+3.1. Executing BMUXMAP pass.
+
+3.2. Executing DEMUXMAP pass.
+Dumping module `\accel_blocking_controller'.
+Step 2: Checking RTL against netlist
+
+-- Running command `
+    read_verilog -sv integration/cpu/accel_blocking_controller.sv
+    proc
+    opt
+    rename accel_blocking_controller gold
+
+    read_verilog integration/cpu/netlist_validation/controller_netlist.v
+    rename accel_blocking_controller gate
+    proc
+    opt
+    proc
+    opt
+
+    equiv_make -blacklist integration/cpu/netlist_validation/ignore_signals.txt gold gate equiv
+    hierarchy -top equiv
+    async2sync
+    opt
+    equiv_simple -seq 5
+    equiv_induct -seq 20
+    equiv_status -assert
+' --
+
+1. Executing Verilog-2005 frontend: integration/cpu/accel_blocking_controller.sv
+Parsing SystemVerilog input from `integration/cpu/accel_blocking_controller.sv' to AST representation.
+Generating RTLIL representation for module `\accel_blocking_controller'.
+Successfully finished Verilog frontend.
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$8 in module accel_blocking_controller.
+Marked 4 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$6 in module accel_blocking_controller.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:50$1 in module accel_blocking_controller.
+Removed a total of 0 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 5 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+     1/6: $2\cpu_bubble[0:0]
+     2/6: $2\cpu_hold[0:0]
+     3/6: $1\cpu_bubble[0:0]
+     4/6: $1\cpu_hold[0:0]
+     5/6: $1\commit_valid[0:0]
+     6/6: $1\accel_start[0:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+     1/4: $4\next_state[2:0]
+     2/4: $3\next_state[2:0]
+     3/4: $2\next_state[2:0]
+     4/4: $1\next_state[2:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+     1/3: $0\state[2:0]
+     2/3: $0\saved_result[31:0]
+     3/3: $0\saved_rd[4:0]
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\accel_blocking_controller.\cpu_hold' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\cpu_bubble' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\accel_start' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\commit_valid' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\next_state' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\accel_blocking_controller.\state' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$88' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_rd' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$89' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_result' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$90' with positive edge clock and positive level reset.
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Found and cleaned up 4 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Cleaned up 8 empty switches.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~8 debug messages>
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$75.
+    dead port 2/2 on $mux $procmux$27.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$17.
+    dead port 2/2 on $mux $procmux$56.
+Removed 5 multiplexer ports.
+<suppressed ~7 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+    New ctrl vector for $pmux cell $procmux$38: { $procmux$83_CMP $auto$opt_reduce.cc:134:opt_pmux$92 }
+    New ctrl vector for $pmux cell $procmux$30: { $procmux$83_CMP $auto$opt_reduce.cc:134:opt_pmux$94 }
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 2 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$89 ($adff) from module accel_blocking_controller (D = \custom_rd, Q = \saved_rd).
+Adding EN signal on $procdff$90 ($adff) from module accel_blocking_controller (D = \accel_result, Q = \saved_result).
+Adding EN signal on $procdff$88 ($adff) from module accel_blocking_controller (D = $procmux$79_Y, Q = \state).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 3 unused cells and 56 unused wires.
+<suppressed ~4 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+3.16. Finished OPT passes. (There is nothing left to do.)
+Renaming module \accel_blocking_controller to \gold.
+
+4. Executing Verilog-2005 frontend: integration/cpu/netlist_validation/controller_netlist.v
+Parsing Verilog input from `integration/cpu/netlist_validation/controller_netlist.v' to AST representation.
+Generating RTLIL representation for module `\accel_blocking_controller'.
+Successfully finished Verilog frontend.
+Renaming module \accel_blocking_controller to \gate.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:216$202 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:213$201 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:210$200 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:207$199 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:204$198 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:201$197 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:198$196 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:195$195 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:192$194 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:189$193 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:186$192 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:183$191 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:180$190 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:177$189 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:174$188 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:171$187 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:168$186 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:165$185 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:162$184 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:159$183 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:156$182 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:153$181 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:150$180 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:147$179 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:144$178 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:141$177 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:138$176 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:135$175 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:132$174 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:129$173 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:126$172 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:123$171 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:120$170 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:117$169 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:114$168 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:111$167 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:108$166 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:105$165 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:102$164 in module gate.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/netlist_validation/controller_netlist.v:99$163 in module gate.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:216$202'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:213$201'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:210$200'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:207$199'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:204$198'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:201$197'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:198$196'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:195$195'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:192$194'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:189$193'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:186$192'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:183$191'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:180$190'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:177$189'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:174$188'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:171$187'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:168$186'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:165$185'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:162$184'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:159$183'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:156$182'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:153$181'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:150$180'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:147$179'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:144$178'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:141$177'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:138$176'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:135$175'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:132$174'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:129$173'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:126$172'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:123$171'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:120$170'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:117$169'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:114$168'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:111$167'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:108$166'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:105$165'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:102$164'.
+Found async reset \reset in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:99$163'.
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~40 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:216$202'.
+     1/1: $0\saved_rd[4:4]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:213$201'.
+     1/1: $0\saved_rd[3:3]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:210$200'.
+     1/1: $0\saved_rd[2:2]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:207$199'.
+     1/1: $0\saved_rd[1:1]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:204$198'.
+     1/1: $0\saved_rd[0:0]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:201$197'.
+     1/1: $0\state[2:2]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:198$196'.
+     1/1: $0\state[1:1]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:195$195'.
+     1/1: $0\state[0:0]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:192$194'.
+     1/1: $0\saved_result[31:31]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:189$193'.
+     1/1: $0\saved_result[30:30]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:186$192'.
+     1/1: $0\saved_result[29:29]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:183$191'.
+     1/1: $0\saved_result[28:28]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:180$190'.
+     1/1: $0\saved_result[27:27]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:177$189'.
+     1/1: $0\saved_result[26:26]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:174$188'.
+     1/1: $0\saved_result[25:25]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:171$187'.
+     1/1: $0\saved_result[24:24]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:168$186'.
+     1/1: $0\saved_result[23:23]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:165$185'.
+     1/1: $0\saved_result[22:22]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:162$184'.
+     1/1: $0\saved_result[21:21]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:159$183'.
+     1/1: $0\saved_result[20:20]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:156$182'.
+     1/1: $0\saved_result[19:19]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:153$181'.
+     1/1: $0\saved_result[18:18]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:150$180'.
+     1/1: $0\saved_result[17:17]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:147$179'.
+     1/1: $0\saved_result[16:16]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:144$178'.
+     1/1: $0\saved_result[15:15]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:141$177'.
+     1/1: $0\saved_result[14:14]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:138$176'.
+     1/1: $0\saved_result[13:13]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:135$175'.
+     1/1: $0\saved_result[12:12]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:132$174'.
+     1/1: $0\saved_result[11:11]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:129$173'.
+     1/1: $0\saved_result[10:10]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:126$172'.
+     1/1: $0\saved_result[9:9]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:123$171'.
+     1/1: $0\saved_result[8:8]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:120$170'.
+     1/1: $0\saved_result[7:7]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:117$169'.
+     1/1: $0\saved_result[6:6]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:114$168'.
+     1/1: $0\saved_result[5:5]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:111$167'.
+     1/1: $0\saved_result[4:4]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:108$166'.
+     1/1: $0\saved_result[3:3]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:105$165'.
+     1/1: $0\saved_result[2:2]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:102$164'.
+     1/1: $0\saved_result[1:1]
+Creating decoders for process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:99$163'.
+     1/1: $0\saved_result[0:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\saved_rd [4]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:216$202'.
+  created $adff cell `$procdff$283' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_rd [3]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:213$201'.
+  created $adff cell `$procdff$284' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_rd [2]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:210$200'.
+  created $adff cell `$procdff$285' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_rd [1]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:207$199'.
+  created $adff cell `$procdff$286' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_rd [0]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:204$198'.
+  created $adff cell `$procdff$287' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\state [2]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:201$197'.
+  created $adff cell `$procdff$288' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\state [1]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:198$196'.
+  created $adff cell `$procdff$289' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\state [0]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:195$195'.
+  created $adff cell `$procdff$290' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [31]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:192$194'.
+  created $adff cell `$procdff$291' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [30]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:189$193'.
+  created $adff cell `$procdff$292' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [29]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:186$192'.
+  created $adff cell `$procdff$293' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [28]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:183$191'.
+  created $adff cell `$procdff$294' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [27]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:180$190'.
+  created $adff cell `$procdff$295' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [26]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:177$189'.
+  created $adff cell `$procdff$296' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [25]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:174$188'.
+  created $adff cell `$procdff$297' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [24]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:171$187'.
+  created $adff cell `$procdff$298' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [23]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:168$186'.
+  created $adff cell `$procdff$299' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [22]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:165$185'.
+  created $adff cell `$procdff$300' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [21]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:162$184'.
+  created $adff cell `$procdff$301' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [20]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:159$183'.
+  created $adff cell `$procdff$302' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [19]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:156$182'.
+  created $adff cell `$procdff$303' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [18]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:153$181'.
+  created $adff cell `$procdff$304' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [17]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:150$180'.
+  created $adff cell `$procdff$305' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [16]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:147$179'.
+  created $adff cell `$procdff$306' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [15]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:144$178'.
+  created $adff cell `$procdff$307' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [14]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:141$177'.
+  created $adff cell `$procdff$308' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [13]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:138$176'.
+  created $adff cell `$procdff$309' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [12]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:135$175'.
+  created $adff cell `$procdff$310' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [11]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:132$174'.
+  created $adff cell `$procdff$311' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [10]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:129$173'.
+  created $adff cell `$procdff$312' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [9]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:126$172'.
+  created $adff cell `$procdff$313' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [8]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:123$171'.
+  created $adff cell `$procdff$314' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [7]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:120$170'.
+  created $adff cell `$procdff$315' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [6]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:117$169'.
+  created $adff cell `$procdff$316' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [5]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:114$168'.
+  created $adff cell `$procdff$317' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [4]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:111$167'.
+  created $adff cell `$procdff$318' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [3]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:108$166'.
+  created $adff cell `$procdff$319' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [2]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:105$165'.
+  created $adff cell `$procdff$320' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [1]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:102$164'.
+  created $adff cell `$procdff$321' with positive edge clock and positive level reset.
+Creating register for signal `\gate.\saved_result [0]' using process `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:99$163'.
+  created $adff cell `$procdff$322' with positive edge clock and positive level reset.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:216$202'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:216$202'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:213$201'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:213$201'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:210$200'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:210$200'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:207$199'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:207$199'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:204$198'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:204$198'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:201$197'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:201$197'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:198$196'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:198$196'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:195$195'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:195$195'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:192$194'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:192$194'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:189$193'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:189$193'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:186$192'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:186$192'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:183$191'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:183$191'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:180$190'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:180$190'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:177$189'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:177$189'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:174$188'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:174$188'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:171$187'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:171$187'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:168$186'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:168$186'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:165$185'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:165$185'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:162$184'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:162$184'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:159$183'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:159$183'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:156$182'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:156$182'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:153$181'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:153$181'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:150$180'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:150$180'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:147$179'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:147$179'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:144$178'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:144$178'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:141$177'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:141$177'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:138$176'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:138$176'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:135$175'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:135$175'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:132$174'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:132$174'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:129$173'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:129$173'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:126$172'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:126$172'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:123$171'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:123$171'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:120$170'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:120$170'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:117$169'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:117$169'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:114$168'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:114$168'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:111$167'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:111$167'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:108$166'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:108$166'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:105$165'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:105$165'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:102$164'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:102$164'.
+Found and cleaned up 1 empty switch in `\gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:99$163'.
+Removing empty process `gate.$proc$integration/cpu/netlist_validation/controller_netlist.v:99$163'.
+Cleaned up 40 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~4 debug messages>
+Optimizing module gold.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\gold'.
+Removed a total of 4 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Finding identical cells in module `\gold'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$315 ($adff) from module gate (D = \accel_result [7], Q = \saved_result [7]).
+Adding EN signal on $procdff$316 ($adff) from module gate (D = \accel_result [6], Q = \saved_result [6]).
+Adding EN signal on $procdff$322 ($adff) from module gate (D = \accel_result [0], Q = \saved_result [0]).
+Adding EN signal on $procdff$317 ($adff) from module gate (D = \accel_result [5], Q = \saved_result [5]).
+Adding EN signal on $procdff$318 ($adff) from module gate (D = \accel_result [4], Q = \saved_result [4]).
+Adding EN signal on $procdff$321 ($adff) from module gate (D = \accel_result [1], Q = \saved_result [1]).
+Adding EN signal on $procdff$320 ($adff) from module gate (D = \accel_result [2], Q = \saved_result [2]).
+Adding EN signal on $procdff$319 ($adff) from module gate (D = \accel_result [3], Q = \saved_result [3]).
+Adding EN signal on $procdff$283 ($adff) from module gate (D = \custom_rd [4], Q = \saved_rd [4]).
+Adding EN signal on $procdff$284 ($adff) from module gate (D = \custom_rd [3], Q = \saved_rd [3]).
+Adding EN signal on $procdff$285 ($adff) from module gate (D = \custom_rd [2], Q = \saved_rd [2]).
+Adding EN signal on $procdff$286 ($adff) from module gate (D = \custom_rd [1], Q = \saved_rd [1]).
+Adding EN signal on $procdff$287 ($adff) from module gate (D = \custom_rd [0], Q = \saved_rd [0]).
+Adding EN signal on $procdff$288 ($adff) from module gate (D = $and$integration/cpu/netlist_validation/controller_netlist.v:98$162_Y, Q = \state [2]).
+Adding EN signal on $procdff$289 ($adff) from module gate (D = $and$integration/cpu/netlist_validation/controller_netlist.v:97$160_Y, Q = \state [1]).
+Adding EN signal on $procdff$290 ($adff) from module gate (D = $and$integration/cpu/netlist_validation/controller_netlist.v:95$157_Y, Q = \state [0]).
+Adding EN signal on $procdff$291 ($adff) from module gate (D = \accel_result [31], Q = \saved_result [31]).
+Adding EN signal on $procdff$292 ($adff) from module gate (D = \accel_result [30], Q = \saved_result [30]).
+Adding EN signal on $procdff$293 ($adff) from module gate (D = \accel_result [29], Q = \saved_result [29]).
+Adding EN signal on $procdff$294 ($adff) from module gate (D = \accel_result [28], Q = \saved_result [28]).
+Adding EN signal on $procdff$295 ($adff) from module gate (D = \accel_result [27], Q = \saved_result [27]).
+Adding EN signal on $procdff$296 ($adff) from module gate (D = \accel_result [26], Q = \saved_result [26]).
+Adding EN signal on $procdff$297 ($adff) from module gate (D = \accel_result [25], Q = \saved_result [25]).
+Adding EN signal on $procdff$298 ($adff) from module gate (D = \accel_result [24], Q = \saved_result [24]).
+Adding EN signal on $procdff$299 ($adff) from module gate (D = \accel_result [23], Q = \saved_result [23]).
+Adding EN signal on $procdff$300 ($adff) from module gate (D = \accel_result [22], Q = \saved_result [22]).
+Adding EN signal on $procdff$301 ($adff) from module gate (D = \accel_result [21], Q = \saved_result [21]).
+Adding EN signal on $procdff$302 ($adff) from module gate (D = \accel_result [20], Q = \saved_result [20]).
+Adding EN signal on $procdff$303 ($adff) from module gate (D = \accel_result [19], Q = \saved_result [19]).
+Adding EN signal on $procdff$304 ($adff) from module gate (D = \accel_result [18], Q = \saved_result [18]).
+Adding EN signal on $procdff$305 ($adff) from module gate (D = \accel_result [17], Q = \saved_result [17]).
+Adding EN signal on $procdff$306 ($adff) from module gate (D = \accel_result [16], Q = \saved_result [16]).
+Adding EN signal on $procdff$307 ($adff) from module gate (D = \accel_result [15], Q = \saved_result [15]).
+Adding EN signal on $procdff$308 ($adff) from module gate (D = \accel_result [14], Q = \saved_result [14]).
+Adding EN signal on $procdff$309 ($adff) from module gate (D = \accel_result [13], Q = \saved_result [13]).
+Adding EN signal on $procdff$310 ($adff) from module gate (D = \accel_result [12], Q = \saved_result [12]).
+Adding EN signal on $procdff$311 ($adff) from module gate (D = \accel_result [11], Q = \saved_result [11]).
+Adding EN signal on $procdff$312 ($adff) from module gate (D = \accel_result [10], Q = \saved_result [10]).
+Adding EN signal on $procdff$313 ($adff) from module gate (D = \accel_result [9], Q = \saved_result [9]).
+Adding EN signal on $procdff$314 ($adff) from module gate (D = \accel_result [8], Q = \saved_result [8]).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 42 unused cells and 165 unused wires.
+<suppressed ~43 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Finding identical cells in module `\gold'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+6.16. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Finding identical cells in module `\gold'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate.
+  Optimizing cells in module \gold.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate'.
+Finding identical cells in module `\gold'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: accel_done_gold (\accel_done_gold), accel_done_gate (\accel_done_gate) -> accel_done
+Presumably equivalent wires: accel_result_gold (\accel_result_gold), accel_result_gate (\accel_result_gate) -> accel_result
+Presumably equivalent wires: accel_start_gold (\accel_start_gold), accel_start_gate (\accel_start_gate) -> accel_start
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: commit_data_gold (\saved_result_gold), commit_data_gate (\saved_result_gate) -> commit_data
+Presumably equivalent wires: commit_rd_gold (\saved_rd_gold), commit_rd_gate (\saved_rd_gate) -> commit_rd
+Presumably equivalent wires: commit_valid_gold (\commit_valid_gold), commit_valid_gate (\commit_valid_gate) -> commit_valid
+Presumably equivalent wires: cpu_bubble_gold (\cpu_bubble_gold), cpu_bubble_gate (\cpu_bubble_gate) -> cpu_bubble
+Presumably equivalent wires: cpu_hold_gold (\cpu_hold_gold), cpu_hold_gate (\cpu_hold_gate) -> cpu_hold
+Presumably equivalent wires: custom_rd_gold (\custom_rd_gold), custom_rd_gate (\custom_rd_gate) -> custom_rd
+Presumably equivalent wires: custom_valid_gold (\custom_valid_gold), custom_valid_gate (\custom_valid_gate) -> custom_valid
+Presumably equivalent wires: older_busy_gold (\older_busy_gold), older_busy_gate (\older_busy_gate) -> older_busy
+Presumably equivalent wires: reset_gold (\reset_gold), reset_gate (\reset_gate) -> reset
+Presumably equivalent wires: saved_rd_gold (\saved_rd_gold), saved_rd_gate (\saved_rd_gate) -> saved_rd
+Presumably equivalent wires: saved_result_gold (\saved_result_gold), saved_result_gate (\saved_result_gate) -> saved_result
+Presumably equivalent wires: state_gold (\state_gold), state_gate (\state_gate) -> state
+Presumably equivalent wires: state_debug_gold (\state_gold), state_debug_gate (\state_gate) -> state_debug
+Changing input A of cell $and$integration/cpu/netlist_validation/controller_netlist.v:72$117_gate ($and): \state_gate [0] -> \state_debug [0]
+Changing input B of cell $and$integration/cpu/netlist_validation/controller_netlist.v:72$117_gate ($and): \state_gate [1] -> \state_debug [1]
+Changing input A of cell $and$integration/cpu/netlist_validation/controller_netlist.v:76$126_gate ($and): \state_gate [1] -> \state_debug [1]
+Changing input A of cell $and$integration/cpu/netlist_validation/controller_netlist.v:78$130_gate ($and): \state_gate [2] -> \state_debug [2]
+Changing input A of cell $and$integration/cpu/netlist_validation/controller_netlist.v:87$143_gate ($and): \state_gate [1] -> \state_debug [1]
+Changing input A of cell $not$integration/cpu/netlist_validation/controller_netlist.v:76$125_gate ($not): \state_gate [0] -> \state_debug [0]
+Changing input A of cell $not$integration/cpu/netlist_validation/controller_netlist.v:87$142_gate ($not): \state_gate [2] -> \state_debug [2]
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:64$106_gate ($or): \state_gate [0] -> \state_debug [0]
+Changing input B of cell $or$integration/cpu/netlist_validation/controller_netlist.v:64$106_gate ($or): \state_gate [1] -> \state_debug [1]
+Changing input B of cell $or$integration/cpu/netlist_validation/controller_netlist.v:65$107_gate ($or): \state_gate [2] -> \state_debug [2]
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:68$111_gate ($or): \state_gate [1] -> \state_debug [1]
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:81$134_gate ($or): \commit_valid_gate -> \commit_valid
+Changing input B of cell $or$integration/cpu/netlist_validation/controller_netlist.v:81$134_gate ($or): \accel_start_gate -> \accel_start
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:92$151_gate ($or): \accel_start_gate -> \accel_start
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:93$152_gate ($or): \state_gate [1] -> \state_debug [1]
+Changing input B of cell $or$integration/cpu/netlist_validation/controller_netlist.v:93$152_gate ($or): \state_gate [2] -> \state_debug [2]
+Changing input A of cell $or$integration/cpu/netlist_validation/controller_netlist.v:96$158_gate ($or): \accel_start_gate -> \accel_start
+Changing input A of cell $procmux$45_CMP0_gold ($eq): \state_gold -> \state_debug
+Changing input A of cell $procmux$80_CMP0_gold ($eq): \state_gold -> \state_debug
+Changing input A of cell $procmux$81_CMP0_gold ($eq): \state_gold -> \state_debug
+Changing input A of cell $procmux$82_CMP0_gold ($eq): \state_gold -> \state_debug
+Changing input A of cell $procmux$83_CMP0_gold ($logic_not): \state_gold -> \state_debug
+Setting undriven nets to undef: \_027__gate [0]
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+10.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+11. Executing ASYNC2SYNC pass.
+Replacing equiv.$auto$ff.cc:266:slice$323_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [7], Q=\saved_result_gate [7]
+Replacing equiv.$auto$ff.cc:266:slice$324_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [6], Q=\saved_result_gate [6]
+Replacing equiv.$auto$ff.cc:266:slice$325_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [0], Q=\saved_result_gate [0]
+Replacing equiv.$auto$ff.cc:266:slice$326_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [5], Q=\saved_result_gate [5]
+Replacing equiv.$auto$ff.cc:266:slice$327_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [4], Q=\saved_result_gate [4]
+Replacing equiv.$auto$ff.cc:266:slice$328_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [1], Q=\saved_result_gate [1]
+Replacing equiv.$auto$ff.cc:266:slice$329_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [2], Q=\saved_result_gate [2]
+Replacing equiv.$auto$ff.cc:266:slice$330_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [3], Q=\saved_result_gate [3]
+Replacing equiv.$auto$ff.cc:266:slice$331_gate ($adffe): ARST=\reset_gate, D=\custom_rd_gate [4], Q=\saved_rd_gate [4]
+Replacing equiv.$auto$ff.cc:266:slice$332_gate ($adffe): ARST=\reset_gate, D=\custom_rd_gate [3], Q=\saved_rd_gate [3]
+Replacing equiv.$auto$ff.cc:266:slice$333_gate ($adffe): ARST=\reset_gate, D=\custom_rd_gate [2], Q=\saved_rd_gate [2]
+Replacing equiv.$auto$ff.cc:266:slice$334_gate ($adffe): ARST=\reset_gate, D=\custom_rd_gate [1], Q=\saved_rd_gate [1]
+Replacing equiv.$auto$ff.cc:266:slice$335_gate ($adffe): ARST=\reset_gate, D=\custom_rd_gate [0], Q=\saved_rd_gate [0]
+Replacing equiv.$auto$ff.cc:266:slice$336_gate ($adffe): ARST=\reset_gate, D=\next_state_gate [2], Q=\state_gate [2]
+Replacing equiv.$auto$ff.cc:266:slice$337_gate ($adffe): ARST=\reset_gate, D=\next_state_gate [1], Q=\state_gate [1]
+Replacing equiv.$auto$ff.cc:266:slice$338_gate ($adffe): ARST=\reset_gate, D=\next_state_gate [0], Q=\state_gate [0]
+Replacing equiv.$auto$ff.cc:266:slice$339_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [31], Q=\saved_result_gate [31]
+Replacing equiv.$auto$ff.cc:266:slice$340_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [30], Q=\saved_result_gate [30]
+Replacing equiv.$auto$ff.cc:266:slice$341_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [29], Q=\saved_result_gate [29]
+Replacing equiv.$auto$ff.cc:266:slice$342_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [28], Q=\saved_result_gate [28]
+Replacing equiv.$auto$ff.cc:266:slice$343_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [27], Q=\saved_result_gate [27]
+Replacing equiv.$auto$ff.cc:266:slice$344_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [26], Q=\saved_result_gate [26]
+Replacing equiv.$auto$ff.cc:266:slice$345_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [25], Q=\saved_result_gate [25]
+Replacing equiv.$auto$ff.cc:266:slice$346_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [24], Q=\saved_result_gate [24]
+Replacing equiv.$auto$ff.cc:266:slice$347_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [23], Q=\saved_result_gate [23]
+Replacing equiv.$auto$ff.cc:266:slice$348_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [22], Q=\saved_result_gate [22]
+Replacing equiv.$auto$ff.cc:266:slice$349_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [21], Q=\saved_result_gate [21]
+Replacing equiv.$auto$ff.cc:266:slice$350_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [20], Q=\saved_result_gate [20]
+Replacing equiv.$auto$ff.cc:266:slice$351_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [19], Q=\saved_result_gate [19]
+Replacing equiv.$auto$ff.cc:266:slice$352_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [18], Q=\saved_result_gate [18]
+Replacing equiv.$auto$ff.cc:266:slice$353_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [17], Q=\saved_result_gate [17]
+Replacing equiv.$auto$ff.cc:266:slice$354_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [16], Q=\saved_result_gate [16]
+Replacing equiv.$auto$ff.cc:266:slice$355_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [15], Q=\saved_result_gate [15]
+Replacing equiv.$auto$ff.cc:266:slice$356_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [14], Q=\saved_result_gate [14]
+Replacing equiv.$auto$ff.cc:266:slice$357_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [13], Q=\saved_result_gate [13]
+Replacing equiv.$auto$ff.cc:266:slice$358_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [12], Q=\saved_result_gate [12]
+Replacing equiv.$auto$ff.cc:266:slice$359_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [11], Q=\saved_result_gate [11]
+Replacing equiv.$auto$ff.cc:266:slice$360_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [10], Q=\saved_result_gate [10]
+Replacing equiv.$auto$ff.cc:266:slice$361_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [9], Q=\saved_result_gate [9]
+Replacing equiv.$auto$ff.cc:266:slice$362_gate ($adffe): ARST=\reset_gate, D=\accel_result_gate [8], Q=\saved_result_gate [8]
+Replacing equiv.$auto$ff.cc:266:slice$96_gold ($adffe): ARST=\reset_gold, D=\accel_result_gold, Q=\saved_result_gold
+Replacing equiv.$auto$ff.cc:266:slice$97_gold ($adffe): ARST=\reset_gold, D=\next_state_gold, Q=\state_gold
+Replacing equiv.$auto$ff.cc:266:slice$95_gold ($adffe): ARST=\reset_gold, D=\custom_rd_gold, Q=\saved_rd_gold
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+<suppressed ~120 debug messages>
+Removed a total of 40 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+12.9. Finished OPT passes. (There is nothing left to do.)
+
+13. Executing EQUIV_SIMPLE pass.
+Found 44 unproven $equiv cells (7 groups) in equiv:
+  Trying to prove $equiv for \cpu_hold: success!
+  Trying to prove $equiv for \cpu_bubble: success!
+  Trying to prove $equiv for \accel_start: success!
+  Trying to prove $equiv for \commit_valid: success!
+ Grouping SAT models for \state_debug:
+  Trying to prove $equiv for \state_debug [0]: failed.
+  Trying to prove $equiv for \state_debug [1]: failed.
+  Trying to prove $equiv for \state_debug [2]: failed.
+ Grouping SAT models for \saved_rd:
+  Trying to prove $equiv for \saved_rd [0]: failed.
+  Trying to prove $equiv for \saved_rd [1]: failed.
+  Trying to prove $equiv for \saved_rd [2]: failed.
+  Trying to prove $equiv for \saved_rd [3]: failed.
+  Trying to prove $equiv for \saved_rd [4]: failed.
+ Grouping SAT models for \saved_result:
+  Trying to prove $equiv for \saved_result [0]: failed.
+  Trying to prove $equiv for \saved_result [1]: failed.
+  Trying to prove $equiv for \saved_result [2]: failed.
+  Trying to prove $equiv for \saved_result [3]: failed.
+  Trying to prove $equiv for \saved_result [4]: failed.
+  Trying to prove $equiv for \saved_result [5]: failed.
+  Trying to prove $equiv for \saved_result [6]: failed.
+  Trying to prove $equiv for \saved_result [7]: failed.
+  Trying to prove $equiv for \saved_result [8]: failed.
+  Trying to prove $equiv for \saved_result [9]: failed.
+  Trying to prove $equiv for \saved_result [10]: failed.
+  Trying to prove $equiv for \saved_result [11]: failed.
+  Trying to prove $equiv for \saved_result [12]: failed.
+  Trying to prove $equiv for \saved_result [13]: failed.
+  Trying to prove $equiv for \saved_result [14]: failed.
+  Trying to prove $equiv for \saved_result [15]: failed.
+  Trying to prove $equiv for \saved_result [16]: failed.
+  Trying to prove $equiv for \saved_result [17]: failed.
+  Trying to prove $equiv for \saved_result [18]: failed.
+  Trying to prove $equiv for \saved_result [19]: failed.
+  Trying to prove $equiv for \saved_result [20]: failed.
+  Trying to prove $equiv for \saved_result [21]: failed.
+  Trying to prove $equiv for \saved_result [22]: failed.
+  Trying to prove $equiv for \saved_result [23]: failed.
+  Trying to prove $equiv for \saved_result [24]: failed.
+  Trying to prove $equiv for \saved_result [25]: failed.
+  Trying to prove $equiv for \saved_result [26]: failed.
+  Trying to prove $equiv for \saved_result [27]: failed.
+  Trying to prove $equiv for \saved_result [28]: failed.
+  Trying to prove $equiv for \saved_result [29]: failed.
+  Trying to prove $equiv for \saved_result [30]: failed.
+  Trying to prove $equiv for \saved_result [31]: failed.
+Proved 4 previously unproven $equiv cells.
+
+14. Executing EQUIV_INDUCT pass.
+Found 40 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (3276 clauses over 1295 variables)
+  Proving induction step 1. (8551 clauses over 3266 variables)
+  Proof for induction step holds. Entire workset of 40 cells proven!
+Proved 40 previously unproven $equiv cells.
+
+15. Executing EQUIV_STATUS pass.
+Found 44 $equiv cells in equiv:
+  Of those cells 44 are proven and 0 are unproven.
+  Equivalence successfully proven!
+Controller equivalence PASS

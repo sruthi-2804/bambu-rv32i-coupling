@@ -1,0 +1,218 @@
+
+14. Printing statistics.
+
+=== alu ===
+
+   Number of wires:               1486
+   Number of wire bits:           1582
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1514
+     $_ANDNOT_                     546
+     $_AND_                         63
+     $_MUX_                        341
+     $_NAND_                        91
+     $_NOR_                         20
+     $_NOT_                         45
+     $_ORNOT_                       52
+     $_OR_                         230
+     $_XNOR_                        51
+     $_XOR_                         75
+
+=== branch_unit ===
+
+   Number of wires:                188
+   Number of wire bits:            252
+   Number of public wires:           5
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                184
+     $_ANDNOT_                      92
+     $_AND_                          3
+     $_MUX_                          3
+     $_NAND_                         2
+     $_NOT_                          2
+     $_ORNOT_                       34
+     $_OR_                          15
+     $_XNOR_                        12
+     $_XOR_                         21
+
+=== control_unit ===
+
+   Number of wires:                167
+   Number of wire bits:            188
+   Number of public wires:          16
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                169
+     $_ANDNOT_                      55
+     $_AND_                          7
+     $_MUX_                          3
+     $_NAND_                         5
+     $_NOR_                         14
+     $_NOT_                          4
+     $_ORNOT_                       17
+     $_OR_                          64
+
+=== data_memory ===
+
+   Number of wires:              10789
+   Number of wire bits:          18852
+   Number of public wires:         265
+   Number of public wire bits:    8328
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              18748
+     $_ANDNOT_                    1052
+     $_AND_                          8
+     $_MUX_                       8160
+     $_NAND_                         8
+     $_NOR_                          3
+     $_NOT_                          4
+     $_ORNOT_                        8
+     $_OR_                        1313
+     $_SDFFCE_PN0P_               8192
+
+=== immediate_generator ===
+
+   Number of wires:                187
+   Number of wire bits:            251
+   Number of public wires:           3
+   Number of public wire bits:      67
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                216
+     $_ANDNOT_                     136
+     $_AND_                          2
+     $_NAND_                         3
+     $_ORNOT_                       16
+     $_OR_                          59
+
+=== instruction_memory ===
+
+   Number of wires:                149
+   Number of wire bits:            242
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                167
+     $_ANDNOT_                      28
+     $_AND_                          4
+     $_MUX_                         50
+     $_NAND_                         4
+     $_NOT_                          6
+     $_ORNOT_                        5
+     $_OR_                          70
+
+=== program_counter ===
+
+   Number of wires:                  4
+   Number of wire bits:             66
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_SDFF_PP0_                    32
+
+=== register_file ===
+
+   Number of wires:               2237
+   Number of wire bits:           3334
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3284
+     $_ANDNOT_                     102
+     $_AND_                          1
+     $_MUX_                       2048
+     $_NAND_                         2
+     $_NOR_                          2
+     $_NOT_                          3
+     $_ORNOT_                        4
+     $_OR_                          88
+     $_SDFFCE_PN0P_               1024
+     $_XOR_                         10
+
+=== riscv_cpu ===
+
+   Number of wires:               1716
+   Number of wire bits:           2901
+   Number of public wires:          84
+   Number of public wire bits:    1064
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2581
+     $_ANDNOT_                     555
+     $_AND_                        167
+     $_DFFE_PP0P_                   65
+     $_DFF_PP0_                    377
+     $_DFF_PP1_                      2
+     $_MUX_                        406
+     $_NAND_                       109
+     $_NOR_                        102
+     $_NOT_                         93
+     $_ORNOT_                      224
+     $_OR_                         258
+     $_XNOR_                        41
+     $_XOR_                        174
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     data_memory                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+=== design hierarchy ===
+
+   riscv_cpu                         1
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     data_memory                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+   Number of wires:              16923
+   Number of wire bits:          27668
+   Number of public wires:         426
+   Number of public wire bits:   10966
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              26887
+     $_ANDNOT_                    2566
+     $_AND_                        255
+     $_DFFE_PP0P_                   65
+     $_DFF_PP0_                    377
+     $_DFF_PP1_                      2
+     $_MUX_                      11011
+     $_NAND_                       224
+     $_NOR_                        141
+     $_NOT_                        157
+     $_ORNOT_                      360
+     $_OR_                        2097
+     $_SDFFCE_PN0P_               9216
+     $_SDFF_PP0_                    32
+     $_XNOR_                       104
+     $_XOR_                        280
+

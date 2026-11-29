@@ -1,0 +1,23 @@
+Yosys 0.33 compatibility - RV32I core (Step 1)   2026-11-25
+Sources: ~/bambu_rv32i/references/rv32i_core  (READ-ONLY, unmodified)
+
+EXPERIMENT                                   TOP                    EXIT  CELLS   LATCHES  VERDICT
+1A elaborate+hierarchy -check+proc+opt+check riscv_cpu_synth_top     0        0        0   PARSE OK / 5 undriven outputs
+1B synth (generic)                           riscv_cpu_synth_top     0        0        -   FAIL - empty netlist
+1C synth (control, no wrapper)               riscv_cpu               0        0        -   FAIL - empty netlist
+1D proc+keep(dff,mem)+opt+memory+techmap     riscv_cpu               0    46215        0   PASS (memories as FFs, area inflated)
+1E keep(dff only)+synth                      riscv_cpu             139        -        -   CRASH - SIGSEGV in FSM pass
+1F keep(dff only)+synth -nofsm               riscv_cpu               0    26887        0   PASS (recommended, no source change)
+
+KEY DIAGNOSTICS
+  riscv_cpu_synth_top.sv:61,62,63,64,77  Warning: Identifier `\u_cpu.<sig>' is implicitly declared
+  -> Yosys 0.33 does not resolve hierarchical references; creates floating wires.
+  check pass: "Found and reported 5 problems" = 5 undriven output wires
+     obs_wb_data, obs_wb_rd, obs_wb_en, obs_dmem_we, obs_pc_par
+  -> taps dead -> core unobservable -> opt_clean removes all 9 modules -> 0 cells, EXIT 0 (silent)
+  Step 1E SIGSEGV: fsm pass, extracting FSM from
+     $memwr$\memory$...data_memory.sv:43$101_EN in module \data_memory
+  Reproduced on 2 consecutive runs. Fix: synth -nofsm.
+
+NOT FOUND (all clean): inferred latches (0), black boxes (0), unresolved modules (0),
+  SystemVerilog syntax errors (0). translate_off honoured - perf counters correctly excluded.

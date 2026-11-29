@@ -1,0 +1,58 @@
+SVA: riscv_cpu_sva bound at tb_cpu_jalr_hazard_check.dut.sva_inst
+==== P1: canonical LW -> ADD load-use ====
+PASS: [P1: canonical LW -> ADD load-use] x5 = 00000064  (LW produced the stored value)
+PASS: [P1: canonical LW -> ADD load-use] x6 = 0000006b  (dependent ADD got the loaded value (100 + 7))
+PASS: [P1: canonical LW -> ADD load-use] load-use stall events (1)
+PASS: [P1: canonical LW -> ADD load-use] dependent ADD took its rs1 from the MEM/WB forwarding path = 00000001
+PASS: [P1: canonical LW -> ADD load-use] load-use stalls not exactly 1 cycle (0)
+PASS: [P1: canonical LW -> ADD load-use] PC-freeze violations (0)
+PASS: [P1: canonical LW -> ADD load-use] IF/ID-freeze violations (0)
+PASS: [P1: canonical LW -> ADD load-use] ID/EX-bubble violations (0)
+PASS: [P1: canonical LW -> ADD load-use] failures to resume after the stall (0)
+PASS: [P1: canonical LW -> ADD load-use] valid/bubble invariant violations (0)
+==== P2: JALR base via EX/MEM forwarding ====
+PASS: [P2: JALR base via EX/MEM forwarding] resolved JALR target = 00000028
+PASS: [P2: JALR base via EX/MEM forwarding] JALR base came from the EX/MEM forwarding path = 00000002
+PASS: [P2: JALR base via EX/MEM forwarding] x1 = 00000008  (link register = pc+4 (4+4))
+PASS: [P2: JALR base via EX/MEM forwarding] x22 = 00000037  (execution continued at the JALR target)
+PASS: [P2: JALR base via EX/MEM forwarding] x20 = 00000000  (wrong-path instr after JALR flushed)
+PASS: [P2: JALR base via EX/MEM forwarding] x21 = 00000000  (second wrong-path instr after JALR flushed)
+PASS: [P2: JALR base via EX/MEM forwarding] valid/bubble invariant violations (0)
+==== P3: JALR base via MEM/WB forwarding ====
+PASS: [P3: JALR base via MEM/WB forwarding] resolved JALR target = 00000028
+PASS: [P3: JALR base via MEM/WB forwarding] JALR base came from the MEM/WB forwarding path = 00000001
+PASS: [P3: JALR base via MEM/WB forwarding] x1 = 0000000c  (link register = pc+4 (8+4))
+PASS: [P3: JALR base via MEM/WB forwarding] x22 = 00000037  (execution continued at the JALR target)
+PASS: [P3: JALR base via MEM/WB forwarding] x20 = 00000000  (wrong-path instr after JALR flushed)
+PASS: [P3: JALR base via MEM/WB forwarding] x21 = 00000000  (second wrong-path instr after JALR flushed)
+PASS: [P3: JALR base via MEM/WB forwarding] valid/bubble invariant violations (0)
+==== P4: LW -> JALR combined hazard ====
+PASS: [P4: LW -> JALR combined hazard] load-use stall events (1)
+PASS: [P4: LW -> JALR combined hazard] JALR target taken from the loaded value = 00000028
+PASS: [P4: LW -> JALR combined hazard] JALR base arrived via MEM/WB after the stall = 00000001
+PASS: [P4: LW -> JALR combined hazard] x1 = 00000010  (link register = pc+4 (12+4))
+PASS: [P4: LW -> JALR combined hazard] x6 = 00000028  (loaded base value)
+PASS: [P4: LW -> JALR combined hazard] x22 = 00000037  (execution continued at the loaded target)
+PASS: [P4: LW -> JALR combined hazard] x20 = 00000000  (wrong-path instr after JALR flushed)
+PASS: [P4: LW -> JALR combined hazard] x21 = 00000000  (second wrong-path instr after JALR flushed)
+PASS: [P4: LW -> JALR combined hazard] load-use stalls not exactly 1 cycle (0)
+PASS: [P4: LW -> JALR combined hazard] PC-freeze violations (0)
+PASS: [P4: LW -> JALR combined hazard] IF/ID-freeze violations (0)
+PASS: [P4: LW -> JALR combined hazard] ID/EX-bubble violations (0)
+PASS: [P4: LW -> JALR combined hazard] failures to resume after the stall (0)
+PASS: [P4: LW -> JALR combined hazard] valid/bubble invariant violations (0)
+==== P5: branch -> JALR -> JAL back to back ====
+PASS: [P5: branch -> JALR -> JAL back to back] x23 = 00000037  (JALR landed correctly when reached via a taken branch)
+PASS: [P5: branch -> JALR -> JAL back to back] x25 = 0000004d  (execution continued past the following JAL)
+PASS: [P5: branch -> JALR -> JAL back to back] x1 = 00000010  (link register = pc+4 (12+4))
+PASS: [P5: branch -> JALR -> JAL back to back] x20 = 00000000  (branch shadow flushed)
+PASS: [P5: branch -> JALR -> JAL back to back] x21 = 00000000  (first JALR shadow flushed)
+PASS: [P5: branch -> JALR -> JAL back to back] x22 = 00000000  (second JALR shadow flushed)
+PASS: [P5: branch -> JALR -> JAL back to back] x24 = 00000000  (JAL shadow flushed)
+PASS: [P5: branch -> JALR -> JAL back to back] valid/bubble invariant violations (0)
+==== cpu jalr/hazard suite result: 46 checks, 0 errors ====
+CPU_JALR_HAZARD_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/regression/tb_cpu_jalr_hazard_check.sv:401: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 10us; walltime 0.002 s; speed 6.498 ms/s
+- Verilator: cpu 0.002 s on 1 threads; alloced 30 MB

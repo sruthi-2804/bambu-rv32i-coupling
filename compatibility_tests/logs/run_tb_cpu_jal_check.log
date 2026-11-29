@@ -1,0 +1,48 @@
+==== JAL / placeholders / memory regression checks ====
+PASS: x5 = 00000008  (JAL link register = pc+4 (4+4))
+PASS: x1 = 00000005  (ADDI before JAL executed)
+PASS: x20 = 00000000  (wrong-path instr after JAL flushed)
+PASS: x21 = 00000000  (second wrong-path instr after JAL flushed)
+PASS: dmem[1] = 00000005  (SW x1,4(x0) wrote data memory)
+PASS: x14 = 00000005  (LW x14,4(x0) read back stored value)
+PASS: x15 = 0000000a  (ADD after LW (load-use hazard stall + forward))
+PASS: x7 = 12345000  (LUI x7,0x12345 -> imm20 << 12)
+PASS: x8 = 00001020  (AUIPC x8,1 -> instruction PC 32 + 0x1000)
+PASS: x9 = 00000000  (LB from zeroed dmem word reads 0)
+PASS: x10 = 00000000  (LH from zeroed dmem word reads 0)
+PASS: x11 = 00000000  (LBU from zeroed dmem word reads 0)
+PASS: x12 = 00000000  (LHU from zeroed dmem word reads 0)
+PASS: dmem[2] = 00000005  (SB x1,8(x0) wrote only byte 0)
+PASS: dmem[3] = 00000005  (SH x1,12(x0) wrote only halfword 0)
+PASS: x13 = 0000000d  (marker after subword/U-type block executed)
+PASS: x2 = 00000060  (ADDI x2,x0,96 executed)
+PASS: x31 = 00000048  (JALR link register = pc+4 (68+4))
+PASS: x22 = 00000000  (wrong-path instr after JALR flushed)
+PASS: x23 = 00000000  (second wrong-path instr after JALR flushed)
+PASS: x24 = 00000037  (JALR landed at rs1+imm target)
+==== case 2: backward JAL / negative J-type immediate ====
+PASS: x25 = 00000029  (backward JAL landed at pc-12 (negative J immediate))
+PASS: x27 = 00000080  (backward JAL link register = pc+4 (124+4))
+PASS: x26 = 00000000  (instruction only reachable on a wrong path stayed unexecuted)
+PASS: x28 = 00000016  (backward JAL shadow flushed: continuation retired once, not twice)
+==== case 3: JALR clears the target LSB ====
+PASS: JALR target for rs1+imm = 165 = 000000a4
+PASS: cycles in which the PC was odd (0)
+PASS: x29 = 0000003f  (execution resumed at the masked target 164)
+PASS: x17 = 00000090  (JALR link register = pc+4 (140+4))
+PASS: x18 = 00000000  (wrong-path instr after odd-sum JALR flushed)
+PASS: x19 = 00000000  (second wrong-path instr after odd-sum JALR flushed)
+==== case 5: false-stall exclusion ====
+PASS: load-use stall events (only the LW/ADD pair is genuine) (1)
+PASS: stalls raised for LUI / AUIPC / JAL (0)
+PASS: x30 = 00030000  (LUI after an rs1-field-aliasing load)
+PASS: AUIPC after an rs1-field-aliasing load (x4) = 000180bc
+PASS: x6 = 00000003  (ADDI whose immediate occupies the rs2 field, after an aliasing load)
+PASS: x3 = 0000000d  (LB whose immediate occupies the rs2 field, after an aliasing load)
+PASS: x16 = 0000004d  (JALR whose immediate occupies the rs2 field executed and landed)
+==== cpu jal/placeholder result: 38 checks, 0 errors ====
+CPU_JAL_TB: ALL PASS
+- tb_cpu_jal_check.sv:295: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 2us; walltime 0.000 s; speed 4.026 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

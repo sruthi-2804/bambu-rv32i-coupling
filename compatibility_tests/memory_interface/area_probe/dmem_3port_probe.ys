@@ -1,0 +1,4 @@
+read_verilog -sv dmem_3port_probe.sv
+hierarchy -top dmem_3port_probe
+synth -top dmem_3port_probe -nofsm
+stat

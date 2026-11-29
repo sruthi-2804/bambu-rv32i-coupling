@@ -1,0 +1,4 @@
+read_verilog -sv dmem_orig.sv
+hierarchy -top data_memory
+synth -top data_memory -nofsm
+stat

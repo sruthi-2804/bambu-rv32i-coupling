@@ -1,0 +1,31 @@
+Bambu accelerator memory-interface validation (Step 3)      2026-11-25
+Simulator: Icarus Verilog 12.0 (independent of Bambu's Verilator co-sim)
+RTL read-only from ~/bambu_rv32i/hls_out/dot_product.v
+
+LATENCY SWEEP (result sampled AT the done edge)
+  LAT=0 (combinational, = CPU's data_memory today) -> 224  WRONG
+  LAT=1 (one registered cycle)                     -> 240  CORRECT
+  LAT=2                                            -> 224  WRONG
+  LAT=3                                            -> 196  WRONG
+  => contract is EXACTLY 1 registered cycle. Not >=1. Not <=2.
+  => LAT=0 fails SILENTLY: no error, no hang, no X. Just a wrong number.
+
+M_DataRdy forced to 2'b00 for the whole run, LAT=1 -> 240 CORRECT
+  => the accelerator genuinely ignores M_DataRdy.
+
+SIMULTANEOUS ACCESS: 8 ch0 requests, 8 ch1 requests, 8 in the SAME cycle (8/8).
+ADDRESSING: a=0x40 -> 0x40,44,48,4c,50,54,58,5c ; b=0x80 -> 0x80..0x9c
+  => BYTE addresses, stride 4. Mout_data_ram_size = 32 = size in BITS.
+TIMING: start at cyc 2; first reads in the SAME cycle as start; done at cyc 12.
+RETURN_PORT IS NOT HELD: 240 at the done edge, 224 three cycles later.
+a/b need only be valid in the start cycle (corrupting them 1 cycle later still -> 240).
+
+AREA (measured, generic synth -nofsm)
+  data_memory as-is                      18,748 cells (8192 FF + 8160 MUX)
+  + 2 registered read ports              35,130 cells  (+16,382 = +87%)
+  dedicated 16x32 dual-read scratchpad    1,576 cells
+  whole CPU reference (Step 1)           26,887 cells
+AREA (synth_xilinx)
+  data_memory as-is            12,862 cells, 8192 FDRE, ~4053 LUT, NO BRAM
+  + 2 read ports               18,560 cells, 8256 FDRE, ~9493 LUT
+  reset-clear loop removed        173 cells, 32x RAM256X1S  <-- the real lever

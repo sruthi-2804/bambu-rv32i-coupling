@@ -1,0 +1,289 @@
+ ==  Bambu executed with: /tmp/.mount_bambuHaMuZF/usr/bin/bambu -I../src --top-fname=dot_product --clock-period=10 --generate-tb=../src/main.c --tb-param-size=a:32,b:32 --simulate --simulator=VERILATOR -v2 --no-clean ../src/dot_product.c 
+
+
+********************************************************************************
+                    ____                  _
+                   | __ )  __ _ _ __ ___ | |_   _   _
+                   |  _ \ / _` | '_ ` _ \| '_ \| | | |
+                   | |_) | (_| | | | | | | |_) | |_| |
+                   |____/ \__,_|_| |_| |_|_.__/ \__,_|
+
+********************************************************************************
+                         High-Level Synthesis Tool
+
+                         Politecnico di Milano - DEIB
+                          System Architectures Group
+********************************************************************************
+                Copyright (C) 2004-2024 Politecnico di Milano
+ Version: PandA 2024.10 - Revision c2ba6936ca2ed63137095fea0b630a1c66e20e63-main
+
+Parameters parsed in 0.00 seconds
+
+Library Name     : STD_FU
+  Total cells    : 3
+  - combinational: 0
+  - others: 3
+
+Library Name     : STD_FU
+  Total cells    : 10
+  - combinational: 0
+  - others: 10
+
+Library Name     : STD_FU
+  Total cells    : 33
+  - combinational: 0
+  - others: 33
+
+Library Name     : STD_FU
+  Total cells    : 8
+  - combinational: 0
+  - others: 8
+
+Library Name     : STD_FU
+  Total cells    : 56
+  - combinational: 0
+  - others: 56
+
+Library Name     : STD_FU
+  Total cells    : 1
+  - combinational: 0
+  - others: 1
+
+Library Name     : CS_COMPONENT
+  Total cells    : 16
+  - combinational: 0
+  - others: 16
+
+Library Name     : STD_FU
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD_FU
+  Total cells    : 0
+  - combinational: 0
+  - others: 0
+
+Library Name     : STD_FU
+  Total cells    : 3
+  - combinational: 0
+  - others: 3
+
+Library Name     : STD_FU
+  Total cells    : 21
+  - combinational: 0
+  - others: 21
+
+Library Name     : STD
+  Total cells    : 20
+  - combinational: 0
+  - others: 20
+
+Library Name     : STD_COMMON
+  Total cells    : 66
+  - combinational: 0
+  - others: 66
+
+Library Name     : STD_FU
+  Total cells    : 10
+  - combinational: 0
+  - others: 10
+
+Library Name     : STD_PC
+  Total cells    : 16
+  - combinational: 0
+  - others: 16
+
+Library Name     : STD_SOFT_FLOAT
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD
+  Total cells    : 98
+  - combinational: 0
+  - others: 98
+
+Library Name     : STD_FU
+  Total cells    : 2
+  - combinational: 0
+  - others: 2
+
+Library Name     : STD_FU
+  Total cells    : 9
+  - combinational: 0
+  - others: 9
+
+Library Name     : WBWrapper
+  Total cells    : 12
+  - combinational: 0
+  - others: 12
+
+Library Name     : STD_FU
+  Total cells    : 23
+  - combinational: 0
+  - others: 23
+
+Library Name     : STD_DATAFLOW
+  Total cells    : 1
+  - combinational: 0
+  - others: 1
+
+Available devices:
+ - 5CSEMA5F31C6
+ - 5SGXEA7N2F45C1
+ - EP2C70F896C6
+ - EP2C70F896C6-R
+ - EP4SGX530KH40C2
+ - LFE335EA8FN484C
+ - LFE5U85F8BG756C
+ - LFE5UM85F8BG756C
+ - asap7-BC
+ - asap7-TC
+ - asap7-WC
+ - nangate45
+ - nx1h140tsp
+ - nx1h35S
+ - nx2h540tsc
+ - xc4vlx100-10ff1513
+ - xc5vlx110t-1ff1136
+ - xc5vlx330t-2ff1738
+ - xc5vlx50-3ff1153
+ - xc6vlx240t-1ff1156
+ - xc7a100t-1csg324-VVD
+ - xc7vx330t-1ffg1157
+ - xc7vx485t-2ffg1761-VVD
+ - xc7vx690t-3ffg1930-VVD
+ - xc7z020-1clg484
+ - xc7z020-1clg484-VVD
+ - xc7z020-1clg484-YOSYS-VVD
+ - xc7z045-2ffg900-VVD
+ - xcku060-3ffva1156-VVD
+ - xcu280-2Lfsvh2892-VVD
+ - xcu55c-2Lfsvh2892-VVD
+Library Name     : STD_FU
+  Total cells    : 3931
+  - combinational: 0
+  - others: 3931
+
+  Analyzing function dot_product
+    Parameter @428533 a
+    Interface specification:
+      Parameter : a
+      Protocol  : default
+      Direction : IN
+      Bundle    : a
+      Bitwidth  : 32
+      Alignment : 4
+    Parameter @428534 b
+    Interface specification:
+      Parameter : b
+      Protocol  : default
+      Direction : IN
+      Bundle    : b
+      Bitwidth  : 32
+      Alignment : 4
+  Analyzed function dot_product
+
+  Functions to be synthesized:
+    dot_product
+
+
+  Memory allocation information:
+  Sparse memory alignment set to 1024 bytes
+Warning: This function uses unknown addresses: dot_product
+    BRAM bitsize: 16
+    Spec may not exploit DATA bus width
+    Spec accesses data having an address unknown at compile time
+    Internal data is not externally accessible
+    DATA bus bitsize: 32
+    ADDRESS bus bitsize: 32
+    SIZE bus bitsize: 6
+    Internally allocated memory (no private memories): 0
+    Internally allocated memory: 0
+  Time to perform memory allocation: 0.00 seconds
+
+
+  Module allocation information for function dot_product:
+    Number of complex operations: 24
+    Number of complex operations: 24
+  Time to perform module allocation: 0.04 seconds
+
+
+  Scheduling Information of function dot_product:
+    Number of control steps: 13
+    Minimum slack: 1.5110000000000039
+    Estimated max frequency (MHz): 117.79950524207804
+  Time to perform scheduling: 0.00 seconds
+
+  Number of function call sites = 0
+
+  State Transition Graph Information of function dot_product:
+    Number of operations: 46
+    Number of basic blocks: 3
+    Number of states: 11
+    Minimum number of cycles: 11
+    Maximum number of cycles 11
+    Done port is registered
+  Time to perform creation of STG: 0.00 seconds
+
+
+  Easy binding information for function dot_product:
+    Bound operations:3/46
+  Time to perform easy binding: 0.00 seconds
+
+
+  Storage Value Information of function dot_product:
+    Number of storage values inserted: 39
+  Time to compute storage value information: 0.00 seconds
+
+  Slack computed in 0.00 seconds
+  Weight computation completed in 0.00 seconds
+  False-loop computation completed in 0.00 seconds
+  Iteration 0 completed in 0.00 seconds
+
+  Register binding information for function dot_product:
+    Register allocation algorithm obtains a sub-optimal result: 25 registers(LB:14)
+  Time to perform register binding: 0.00 seconds
+
+  Iteration 1 completed in 0.00 seconds
+  Clique covering computation completed in 0.00 seconds
+
+  Module binding information for function dot_product:
+    Number of modules instantiated: 32
+    Number of performance conflicts: 1
+    Estimated resources area (no Muxes and address logic): 604
+    Estimated area of MUX21: 138
+    Total estimated area: 742
+    Estimated number of DSPs: 24
+  Time to perform module binding: 0.00 seconds
+
+
+  Register binding information for function dot_product:
+    Register allocation algorithm obtains a sub-optimal result: 25 registers(LB:14)
+  Time to perform register binding: 0.01 seconds
+
+
+  Connection Binding Information for function dot_product:
+    Number of allocated multiplexers (2-to-1 equivalent): 14
+  Time to perform interconnection binding: 0.00 seconds
+
+  Total number of flip-flops in function dot_product: 800
+  C-based testbench generation for function dot_product
+  Prepared testbench
+
+  Summary of resources:
+     - BMEMORY_CTRLN: 1
+     - MUX_GATE: 14
+     - UUdata_converter_FU: 1
+     - constant_value: 9
+     - register_SE: 19
+     - register_STD: 6
+     - ui_mult_expr_FU: 8
+     - ui_plus_expr_FU: 3
+     - ui_pointer_plus_expr_FU: 14
+     - ui_ternary_plus_expr_FU: 2
+Run 1 execution time 11 cycles;
+  Total cycles             : 11 cycles
+  Number of executions     : 1
+  Average execution        : 11 cycles

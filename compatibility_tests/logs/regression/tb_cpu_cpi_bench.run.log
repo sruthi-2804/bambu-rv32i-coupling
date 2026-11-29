@@ -1,0 +1,90 @@
+SVA: riscv_cpu_sva bound at tb_cpu_cpi_bench.dut.sva_inst
+======== Phase 10.2: CPI workloads ========
+---- Straight-line ----
+  PASS: retired instructions (instret_count) (201)
+  PASS: stall cycles (stall_count) (0)
+  PASS: flush events (flush_count) (0)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (205)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 205 / 201 = 1.0199
+  PASS: x31 = 0000007b  (sentinel executed)
+  PASS: x14 = 000000c7  (last ADDI targeting x14 (i = 199) left its immediate behind)
+---- Load-use ----
+  PASS: retired instructions (instret_count) (163)
+  PASS: stall cycles (stall_count) (80)
+  PASS: flush events (flush_count) (0)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (247)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 247 / 163 = 1.5153
+  load-use dependencies in the program: 80
+  PASS: stall_count equals the number of load-use dependencies (80)
+  PASS: x10 = 00000007  (final LW result)
+  PASS: x11 = 00000008  (final dependent ADDI result)
+  PASS: x31 = 0000007b  (sentinel executed)
+---- Branch taken ----
+  PASS: retired instructions (instret_count) (101)
+  PASS: stall cycles (stall_count) (0)
+  PASS: flush events (flush_count) (100)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (305)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 305 / 101 = 3.0198
+  taken branches in the program: 100
+  PASS: flush_count equals the number of taken branches (100)
+  PASS: x20 = 00000000  (branch-shadow poison never retired)
+  PASS: x31 = 0000007b  (sentinel executed)
+---- Branch not taken ----
+  PASS: retired instructions (instret_count) (201)
+  PASS: stall cycles (stall_count) (0)
+  PASS: flush events (flush_count) (0)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (205)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 205 / 201 = 1.0199
+  PASS: a not-taken branch raises no flush event (0)
+  PASS: x20 = 00000000  (no branch was taken into the poison block)
+  PASS: x31 = 0000007b  (sentinel executed)
+---- JAL ----
+  PASS: retired instructions (instret_count) (101)
+  PASS: stall cycles (stall_count) (0)
+  PASS: flush events (flush_count) (100)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (305)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 305 / 101 = 3.0198
+  PASS: flush_count equals the number of JALs (100)
+  PASS: x21 = 00000000  (JAL-shadow poison never retired)
+  PASS: x5 = 0000031c  (final JAL link register)
+  PASS: x31 = 0000007b  (sentinel executed)
+---- JALR ----
+  PASS: retired instructions (instret_count) (101)
+  PASS: stall cycles (stall_count) (0)
+  PASS: flush events (flush_count) (100)
+  PASS: cycles (model: 4 fill + retired + stalls + 2 x flushes) (305)
+  PASS: flush events from the drain pad or park inside the window (0)
+  CPI = 305 / 101 = 3.0198
+  PASS: flush_count equals the number of JALRs (100)
+  PASS: x22 = 00000000  (JALR-shadow poison never retired)
+  PASS: x6 = 0000031c  (final JALR link register)
+  PASS: x31 = 0000007b  (sentinel executed)
+
+======== CPI RESULTS ========
+| Workload         |  Retired | Cycles | Stall cycles | Flush events |    CPI |
+|------------------|----------|--------|-------------|--------------|--------|
+| Straight-line    | 201      | 205    | 0           | 0            | 1.0199 |
+| Load-use         | 163      | 247    | 80          | 0            | 1.5153 |
+| Branch taken     | 101      | 305    | 0           | 100          | 3.0198 |
+| Branch not taken | 201      | 205    | 0           | 0            | 1.0199 |
+| JAL              | 101      | 305    | 0           | 100          | 3.0198 |
+| JALR             | 101      | 305    | 0           | 100          | 3.0198 |
+
+  Straight-line    : 200 independent ADDI + sentinel
+  Load-use         : 80 LW/ADDI dependent pairs
+  Branch taken     : 100 taken BEQ, poison in every shadow
+  Branch not taken : 200 not-taken BNE
+  JAL              : 100 terminating forward JAL
+  JALR             : 100 terminating JALR, x0 base
+
+==== cpi bench result: 50 checks, 0 errors ====
+CPI_BENCH_TB: ALL PASS
+- /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/perf/tb_cpu_cpi_bench.sv:493: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 16us; walltime 0.003 s; speed 5.803 ms/s
+- Verilator: cpu 0.003 s on 1 threads; alloced 30 MB

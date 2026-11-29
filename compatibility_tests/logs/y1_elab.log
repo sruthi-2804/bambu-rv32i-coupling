@@ -1,0 +1,306 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `y1_elab.ys' --
+
+1. Executing Verilog-2005 frontend: ../src/alu.sv
+Parsing SystemVerilog input from `../src/alu.sv' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../src/branch.sv
+Parsing SystemVerilog input from `../src/branch.sv' to AST representation.
+Generating RTLIL representation for module `\branch_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../src/control_unit.sv
+Parsing SystemVerilog input from `../src/control_unit.sv' to AST representation.
+Generating RTLIL representation for module `\control_unit'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../src/data_memory.sv
+Parsing SystemVerilog input from `../src/data_memory.sv' to AST representation.
+Generating RTLIL representation for module `\data_memory'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../src/immediate.sv
+Parsing SystemVerilog input from `../src/immediate.sv' to AST representation.
+Generating RTLIL representation for module `\immediate_generator'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../src/instruction_memory.sv
+Parsing SystemVerilog input from `../src/instruction_memory.sv' to AST representation.
+Generating RTLIL representation for module `\instruction_memory'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../src/program_counter.sv
+Parsing SystemVerilog input from `../src/program_counter.sv' to AST representation.
+Generating RTLIL representation for module `\program_counter'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../src/register_file.sv
+Parsing SystemVerilog input from `../src/register_file.sv' to AST representation.
+Generating RTLIL representation for module `\register_file'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../src/riscv_cpu.sv
+Parsing SystemVerilog input from `../src/riscv_cpu.sv' to AST representation.
+Warning: Encountered `translate_off' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using a portable and standards-compliant construct such as `ifdef is recommended!
+Generating RTLIL representation for module `\riscv_cpu'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: ../src/riscv_cpu_synth_top.sv
+Parsing SystemVerilog input from `../src/riscv_cpu_synth_top.sv' to AST representation.
+Generating RTLIL representation for module `\riscv_cpu_synth_top'.
+../src/riscv_cpu_synth_top.sv:61: Warning: Identifier `\u_cpu.write_data' is implicitly declared.
+../src/riscv_cpu_synth_top.sv:62: Warning: Identifier `\u_cpu.mem_wb_rd' is implicitly declared.
+../src/riscv_cpu_synth_top.sv:63: Warning: Identifier `\u_cpu.regfile_write_enable' is implicitly declared.
+../src/riscv_cpu_synth_top.sv:64: Warning: Identifier `\u_cpu.data_mem_write_enable' is implicitly declared.
+../src/riscv_cpu_synth_top.sv:77: Warning: Identifier `\u_cpu.pc_value' is implicitly declared.
+Successfully finished Verilog frontend.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \riscv_cpu_synth_top
+Used module:     \riscv_cpu
+Used module:         \data_memory
+Used module:         \branch_unit
+Used module:         \alu
+Used module:         \immediate_generator
+Used module:         \register_file
+Used module:         \control_unit
+Used module:         \instruction_memory
+Used module:         \program_counter
+
+11.2. Analyzing design hierarchy..
+Top module:  \riscv_cpu_synth_top
+Used module:     \riscv_cpu
+Used module:         \data_memory
+Used module:         \branch_unit
+Used module:         \alu
+Used module:         \immediate_generator
+Used module:         \register_file
+Used module:         \control_unit
+Used module:         \instruction_memory
+Used module:         \program_counter
+Removed 0 unused modules.
+
+12. Printing statistics.
+
+=== riscv_cpu_synth_top ===
+
+   Number of wires:                 13
+   Number of wire bits:             48
+   Number of public wires:          12
+   Number of public wire bits:      47
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $reduce_xor                     1
+     riscv_cpu                       1
+
+=== riscv_cpu ===
+
+   Number of wires:                228
+   Number of wire bits:           2775
+   Number of public wires:          92
+   Number of public wire bits:    1136
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:             13
+   Number of cells:                 56
+     $add                            5
+     $and                            1
+     $eq                             8
+     $logic_and                     24
+     $logic_or                       4
+     $mux                            1
+     $ne                             5
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     data_memory                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+=== register_file ===
+
+   Number of wires:                138
+   Number of wire bits:           3762
+   Number of public wires:           9
+   Number of public wire bits:     114
+   Number of memories:               1
+   Number of memory bits:         1024
+   Number of processes:              1
+   Number of cells:                 18
+     $eq                             4
+     $logic_and                      5
+     $memrd                          2
+     $mux                            4
+     $ne                             3
+
+=== program_counter ===
+
+   Number of wires:                  5
+   Number of wire bits:             98
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              1
+   Number of cells:                  0
+
+=== instruction_memory ===
+
+   Number of wires:                565
+   Number of wire bits:          18080
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               1
+   Number of memory bits:         8192
+   Number of processes:              1
+   Number of cells:                281
+     $meminit_v2                   280
+     $memrd                          1
+
+=== immediate_generator ===
+
+   Number of wires:                  5
+   Number of wire bits:            131
+   Number of public wires:           3
+   Number of public wire bits:      67
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              1
+   Number of cells:                  0
+
+=== data_memory ===
+
+   Number of wires:                842
+   Number of wire bits:          26312
+   Number of public wires:           9
+   Number of public wire bits:     136
+   Number of memories:               1
+   Number of memory bits:         8192
+   Number of processes:              2
+   Number of cells:                  1
+     $memrd                          1
+
+=== control_unit ===
+
+   Number of wires:                109
+   Number of wire bits:            205
+   Number of public wires:          16
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              1
+   Number of cells:                 14
+     $eq                            14
+
+=== branch_unit ===
+
+   Number of wires:                 14
+   Number of wire bits:             78
+   Number of public wires:           5
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              1
+   Number of cells:                  6
+     $eq                             1
+     $ge                             2
+     $lt                             2
+     $ne                             1
+
+=== alu ===
+
+   Number of wires:                 20
+   Number of wire bits:            488
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              1
+   Number of cells:                 13
+     $add                            1
+     $and                            1
+     $eq                             1
+     $lt                             2
+     $mux                            2
+     $or                             1
+     $shl                            1
+     $shr                            1
+     $sshr                           1
+     $sub                            1
+     $xor                            1
+
+=== design hierarchy ===
+
+   riscv_cpu_synth_top               1
+     riscv_cpu                       1
+       alu                           1
+       branch_unit                   1
+       control_unit                  1
+       data_memory                   1
+       immediate_generator           1
+       instruction_memory            1
+       program_counter               1
+       register_file                 1
+
+   Number of wires:               1939
+   Number of wire bits:          51977
+   Number of public wires:         158
+   Number of public wire bits:    1869
+   Number of memories:               3
+   Number of memory bits:        17408
+   Number of processes:             22
+   Number of cells:                382
+     $add                            6
+     $and                            2
+     $eq                            28
+     $ge                             2
+     $logic_and                     29
+     $logic_or                       4
+     $lt                             4
+     $meminit_v2                   280
+     $memrd                          4
+     $mux                            7
+     $ne                             9
+     $or                             1
+     $reduce_xor                     1
+     $shl                            1
+     $shr                            1
+     $sshr                           1
+     $sub                            1
+     $xor                            1
+
+Warnings: 6 unique messages, 6 total
+End of script. Logfile hash: 04cc1961d5, CPU: user 0.23s system 0.01s, MEM: 18.67 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 99% 11x read_verilog (0 sec), 0% 1x hierarchy (0 sec), ...

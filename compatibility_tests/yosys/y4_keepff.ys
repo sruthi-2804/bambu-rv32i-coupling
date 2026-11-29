@@ -1,0 +1,9 @@
+read_verilog -sv ../src/alu.sv ../src/branch.sv ../src/control_unit.sv ../src/data_memory.sv ../src/immediate.sv ../src/instruction_memory.sv ../src/program_counter.sv ../src/register_file.sv ../src/riscv_cpu.sv
+hierarchy -top riscv_cpu
+proc
+setattr -set keep 1 t:$dff t:$dffe t:$adff t:$adffe t:$sdff t:$sdffe t:$mem t:$memrd t:$memwr t:$meminit
+opt
+memory
+techmap
+opt
+stat

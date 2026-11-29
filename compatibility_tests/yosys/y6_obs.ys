@@ -1,0 +1,3 @@
+read_verilog -sv ../src/alu.sv ../src/branch.sv ../src/control_unit.sv ../src/data_memory.sv ../src/immediate.sv ../src/instruction_memory.sv ../src/program_counter.sv ../src/register_file.sv ../src_test/riscv_cpu_obs.sv
+synth -top riscv_cpu_obs
+stat

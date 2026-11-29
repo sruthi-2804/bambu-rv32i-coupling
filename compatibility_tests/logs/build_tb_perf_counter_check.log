@@ -1,0 +1,93 @@
+%Warning-PINMISSING: ../src/riscv_cpu.sv:504:9: Instance has missing pin: 'zero'
+  504 |     alu alu_inst (
+      |         ^~~~~~~~
+                     ../src/alu.sv:27:25: ... Location of port declaration
+   27 |     output logic        zero
+      |                         ^~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.040
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: tb_perf_counter_check.sv:199:39: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's VARREF 'sh_cycle' generates 64 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  199 |                     first_mismatch_cy = sh_cycle;
+      |                                       ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.040
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:291:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'shadow_mismatches' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  291 |         check_count(shadow_mismatches, 0,
+      |         ^~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.040
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:295:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'bubble_retire_err' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  295 |         check_count(bubble_retire_err, 0,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:313:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'store_retired_no_regwrite' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  313 |         check_count(store_retired_no_regwrite, 1,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:315:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'br_nt_retired_no_regwrite' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  315 |         check_count(br_nt_retired_no_regwrite, 1,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:317:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'br_tk_retired_no_regwrite' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  317 |         check_count(br_tk_retired_no_regwrite, 1,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:319:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's ARRAYSEL generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  319 |         check_count(retire_hits[PC_STORE    >> 2], 1, "SW appears once in the retirement histogram");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:320:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's ARRAYSEL generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  320 |         check_count(retire_hits[PC_BR_NT    >> 2], 1, "not-taken branch appears once in the histogram");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:321:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's ARRAYSEL generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  321 |         check_count(retire_hits[PC_BR_TAKEN >> 2], 1, "taken branch appears once in the histogram");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:324:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'EXP_STALLS' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  324 |         check_count(cap_stall, EXP_STALLS,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:328:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'EXP_FLUSHES' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  328 |         check_count(cap_flush, EXP_FLUSHES,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:330:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'flush_pc_brtk' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  330 |         check_count(flush_pc_brtk,  1, "flush events attributed to the taken branch at pc 16");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:331:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'flush_pc_jal' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  331 |         check_count(flush_pc_jal,   1, "flush events attributed to the JAL at pc 32");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:332:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'flush_pc_jalr' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  332 |         check_count(flush_pc_jalr,  1, "flush events attributed to the JALR at pc 48");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:333:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'flush_pc_other' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  333 |         check_count(flush_pc_other, 0,
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:344:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'EXP_RETIRED' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  344 |         check_count(cap_instr, EXP_RETIRED, "instret_count at the sentinel commit");
+      |         ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: tb_perf_counter_check.sv:345:9: Operator TASKREF 'check_count' expects 64 bits on the Function Argument, but Function Argument's VARREF 'EXP_CYCLES' generates 32 bits.
+                                                    : ... note: In instance 'tb_perf_counter_check'
+  345 |         check_count(cap_cycle, EXP_CYCLES,
+      |         ^~~~~~~~~~~
+make: Entering directory '/home/sruthia/bambu_rv32i/compatibility_tests/verilator/obj_tb_perf_counter_check'
+ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated.cpp
+ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated_timing.cpp
+ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated_threads.cpp
+python3 /home/sruthia/tools/verilator/5.040/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_perf_counter_check.cpp Vtb_perf_counter_check___024root__DepSet_he4e7e28a__0.cpp Vtb_perf_counter_check___024root__DepSet_hf22f4e56__0.cpp Vtb_perf_counter_check__main.cpp Vtb_perf_counter_check___024root__Slow.cpp Vtb_perf_counter_check___024root__DepSet_he4e7e28a__0__Slow.cpp Vtb_perf_counter_check___024root__DepSet_hf22f4e56__0__Slow.cpp Vtb_perf_counter_check__Syms.cpp > Vtb_perf_counter_check__ALL.cpp
+echo "" > Vtb_perf_counter_check__ALL.verilator_deplist.tmp
+ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_perf_counter_check__ALL.o Vtb_perf_counter_check__ALL.cpp
+g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_perf_counter_check__ALL.a    -pthread -lpthread -latomic   -o Vtb_perf_counter_check
+rm Vtb_perf_counter_check__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/sruthia/bambu_rv32i/compatibility_tests/verilator/obj_tb_perf_counter_check'
+- V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
+- Verilator: Built from 0.357 MB sources in 11 modules, into 0.319 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 2.737 s (elab=0.006, cvt=0.049, bld=2.657); cpu 0.094 s on 4 threads; alloced 43.684 MB

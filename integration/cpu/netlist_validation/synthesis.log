@@ -1,0 +1,538 @@
+
+-- Running command `
+    read_verilog -sv integration/cpu/accel_blocking_controller.sv
+    synth -top accel_blocking_controller -nofsm
+    write_verilog -noattr integration/cpu/netlist_validation/controller_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: integration/cpu/accel_blocking_controller.sv
+Parsing SystemVerilog input from `integration/cpu/accel_blocking_controller.sv' to AST representation.
+Generating RTLIL representation for module `\accel_blocking_controller'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$8 in module accel_blocking_controller.
+Marked 4 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:0$6 in module accel_blocking_controller.
+Marked 1 switch rules as full_case in process $proc$integration/cpu/accel_blocking_controller.sv:50$1 in module accel_blocking_controller.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 5 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+     1/6: $2\cpu_bubble[0:0]
+     2/6: $2\cpu_hold[0:0]
+     3/6: $1\cpu_bubble[0:0]
+     4/6: $1\cpu_hold[0:0]
+     5/6: $1\commit_valid[0:0]
+     6/6: $1\accel_start[0:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+     1/4: $4\next_state[2:0]
+     2/4: $3\next_state[2:0]
+     3/4: $2\next_state[2:0]
+     4/4: $1\next_state[2:0]
+Creating decoders for process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+     1/3: $0\state[2:0]
+     2/3: $0\saved_result[31:0]
+     3/3: $0\saved_rd[4:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\accel_blocking_controller.\cpu_hold' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\cpu_bubble' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\accel_start' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\commit_valid' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+No latch inferred for signal `\accel_blocking_controller.\next_state' from process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\accel_blocking_controller.\state' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$88' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_rd' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$89' with positive edge clock and positive level reset.
+Creating register for signal `\accel_blocking_controller.\saved_result' using process `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+  created $adff cell `$procdff$90' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$8'.
+Found and cleaned up 4 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:0$6'.
+Found and cleaned up 2 empty switches in `\accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Removing empty process `accel_blocking_controller.$proc$integration/cpu/accel_blocking_controller.sv:50$1'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~8 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 1 unused cells and 31 unused wires.
+<suppressed ~2 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module accel_blocking_controller...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$17.
+    dead port 2/2 on $mux $procmux$56.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$27.
+    dead port 2/2 on $mux $procmux$75.
+Removed 5 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+    New ctrl vector for $pmux cell $procmux$38: { $eq$integration/cpu/accel_blocking_controller.sv:60$2_Y $auto$opt_reduce.cc:134:opt_pmux$92 }
+    New ctrl vector for $pmux cell $procmux$30: { $eq$integration/cpu/accel_blocking_controller.sv:60$2_Y $auto$opt_reduce.cc:134:opt_pmux$94 }
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 2 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$90 ($adff) from module accel_blocking_controller (D = \accel_result, Q = \saved_result).
+Adding EN signal on $procdff$89 ($adff) from module accel_blocking_controller (D = \custom_rd, Q = \saved_rd).
+Adding EN signal on $procdff$88 ($adff) from module accel_blocking_controller (D = \next_state, Q = \state).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell accel_blocking_controller.$eq$integration/cpu/accel_blocking_controller.sv:64$4 ($eq).
+Removed top 1 bits (of 3) from port B of cell accel_blocking_controller.$procmux$33_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell accel_blocking_controller.$procmux$34_CMP0 ($eq).
+
+2.9. Executing PEEPOPT pass (run peephole optimizers).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module accel_blocking_controller:
+  created 0 $alu and 0 $macc cells.
+
+2.12. Executing SHARE pass (SAT-based resource sharing).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.13.9. Finished OPT passes. (There is nothing left to do.)
+
+2.14. Executing MEMORY pass.
+
+2.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~6 debug messages>
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.16.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.16.5. Finished fast OPT passes.
+
+2.17. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \accel_blocking_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.18.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \accel_blocking_controller.
+Performed a total of 0 changes.
+
+2.18.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.18.6. Executing OPT_SHARE pass.
+
+2.18.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+
+2.18.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.18.10. Finished OPT passes. (There is nothing left to do.)
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~137 debug messages>
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+<suppressed ~42 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+2.20.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 72 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.5. Finished fast OPT passes.
+
+2.21. Executing ABC pass (technology mapping using ABC).
+
+2.21.1. Extracting gate netlist of module `\accel_blocking_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 43 gates and 50 wires to a netlist network with 6 inputs and 10 outputs.
+
+2.21.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.21.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:            ANDNOT cells:       17
+ABC RESULTS:        internal signals:       34
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module accel_blocking_controller.
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\accel_blocking_controller'.
+Removed a total of 0 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \accel_blocking_controller..
+Removed 0 unused cells and 45 unused wires.
+<suppressed ~1 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing HIERARCHY pass (managing design hierarchy).
+
+2.23.1. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+
+2.23.2. Analyzing design hierarchy..
+Top module:  \accel_blocking_controller
+Removed 0 unused modules.
+
+2.24. Printing statistics.
+
+=== accel_blocking_controller ===
+
+   Number of wires:                 46
+   Number of wire bits:            158
+   Number of public wires:          18
+   Number of public wire bits:     129
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 75
+     $_ANDNOT_                      17
+     $_AND_                          2
+     $_DFFE_PP0P_                   40
+     $_NAND_                         1
+     $_NOR_                          2
+     $_NOT_                          1
+     $_ORNOT_                        2
+     $_OR_                          10
+
+2.25. Executing CHECK pass (checking for obvious problems).
+Checking module accel_blocking_controller...
+Found and reported 0 problems.
+
+3. Executing Verilog backend.
+
+3.1. Executing BMUXMAP pass.
+
+3.2. Executing DEMUXMAP pass.
+Dumping module `\accel_blocking_controller'.

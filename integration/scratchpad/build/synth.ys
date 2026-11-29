@@ -1,0 +1,6 @@
+read_verilog -sv scratchpad.sv bambu_scratchpad.sv
+read_verilog ../../hls_out/dot_product.v
+hierarchy -check -top bambu_scratchpad_top
+synth -top bambu_scratchpad_top -nofsm
+check
+stat

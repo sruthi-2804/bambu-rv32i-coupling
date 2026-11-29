@@ -1,0 +1,34 @@
+==== reset state ====
+PASS: reset holds PC at 0
+PASS: reset clears x1
+PASS: reset clears x3
+==== program-counter progression ====
+  cycle 0: PC = 0x00000000
+  cycle 1: PC = 0x00000004
+  cycle 2: PC = 0x00000008
+  cycle 3: PC = 0x0000000c
+  cycle 4: PC = 0x00000010
+  cycle 5: PC = 0x00000014
+  cycle 6: PC = 0x00000018
+  cycle 7: PC = 0x0000001c
+PASS: PC advanced by 4 at trace step 1 (0x00000000 -> 0x00000004)
+PASS: PC advanced by 4 at trace step 2 (0x00000004 -> 0x00000008)
+PASS: PC advanced by 4 at trace step 3 (0x00000008 -> 0x0000000c)
+PASS: PC advanced by 4 at trace step 4 (0x0000000c -> 0x00000010)
+PASS: PC advanced by 4 at trace step 5 (0x00000010 -> 0x00000014)
+PASS: PC advanced by 4 at trace step 6 (0x00000014 -> 0x00000018)
+PASS: PC advanced by 4 at trace step 7 (0x00000018 -> 0x0000001c)
+==== instruction execution / register writeback ====
+PASS: ADDI x1,x0,10 wrote back 10
+PASS: ADDI x2,x0,20 wrote back 20
+PASS: ADD  x3,x1,x2 wrote back 30 (forwarded)
+PASS: x0 remains hardwired to zero
+==== load / store ====
+PASS: SW x3,0(x0) stored 30 into dmem[0]
+PASS: LW x4,0(x0) loaded 30 back into x4
+==== minimal verilator check: 16 checks, 0 errors ====
+MIN_VERILATOR_TB: ALL PASS
+- tb/tb_min_verilator_check.sv:117: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 420ns; walltime 0.000 s; speed 966.566 us/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

@@ -1,0 +1,4 @@
+read_verilog -sv scratchpad.sv
+synth -top scratchpad -nofsm
+check
+stat

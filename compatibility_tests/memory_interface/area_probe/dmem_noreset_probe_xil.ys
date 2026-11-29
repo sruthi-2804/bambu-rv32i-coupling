@@ -1,0 +1,2 @@
+read_verilog -sv dmem_noreset_probe.sv
+synth_xilinx -top dmem_noreset_probe

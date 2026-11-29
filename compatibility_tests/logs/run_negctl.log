@@ -1,0 +1,4 @@
+SVA: riscv_cpu_sva bound at tb_cpu_branch_check.dut.sva_inst
+[15000] %Error: sva_negctl.sv:131: Assertion failed in tb_cpu_branch_check.dut.sva_inst.a_negative_control: NEGATIVE CONTROL FIRED - assertions are live
+%Error: sva_negctl.sv:131: Verilog $stop
+Aborting...

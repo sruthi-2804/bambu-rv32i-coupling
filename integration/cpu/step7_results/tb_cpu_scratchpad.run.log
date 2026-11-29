@@ -1,0 +1,30 @@
+VCD info: dumpfile cpu_scratchpad.vcd opened for output.
+Program loaded: 40 instructions
+PASS: ordinary LW returned 77
+PASS: CPU program completed
+PASS: scratchpad[0] = 1
+PASS: scratchpad[8] = 2
+PASS: scratchpad[1] = 2
+PASS: scratchpad[9] = 3
+PASS: scratchpad[2] = 3
+PASS: scratchpad[10] = 4
+PASS: scratchpad[3] = 4
+PASS: scratchpad[11] = 5
+PASS: scratchpad[4] = 5
+PASS: scratchpad[12] = 6
+PASS: scratchpad[5] = 6
+PASS: scratchpad[13] = 7
+PASS: scratchpad[6] = 7
+PASS: scratchpad[14] = 8
+PASS: scratchpad[7] = 8
+PASS: scratchpad[15] = 9
+PASS: normal data-memory store
+PASS: Exactly 16 scratchpad writes
+PASS: Exactly 1 normal-memory write
+CPU cycles:        41
+Checks:            38
+Errors:            0
+Scratchpad writes: 16
+Normal writes:     1
+CPU SCRATCHPAD TEST: ALL PASS
+tb_cpu_scratchpad.sv:314: $finish called at 430000 (1ps)

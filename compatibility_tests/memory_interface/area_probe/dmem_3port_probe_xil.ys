@@ -1,0 +1,2 @@
+read_verilog -sv dmem_3port_probe.sv
+synth_xilinx -top dmem_3port_probe

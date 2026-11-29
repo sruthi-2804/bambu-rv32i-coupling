@@ -1,0 +1,3 @@
+[submodule "references/rv32i_core"]
+	path = references/rv32i_core
+	url = https://github.com/sruthi-2804/riscv.git

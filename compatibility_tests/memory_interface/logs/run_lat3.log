@@ -1,0 +1,23 @@
+VCD info: dumpfile ../wave/probe_lat3.vcd opened for output.
+=== READ_LATENCY = 3 ===
+cyc 2 | oe=11 addr0=0x00000040 addr1=0x00000080 siz=32/32 | rdata0=0x00000000 rdata1=0x00000000 rdy=00
+cyc 3 | oe=11 addr0=0x00000044 addr1=0x00000084 siz=32/32 | rdata0=0x00000000 rdata1=0x00000000 rdy=00
+cyc 4 | oe=11 addr0=0x00000048 addr1=0x00000088 siz=32/32 | rdata0=0x00000000 rdata1=0x00000000 rdy=00
+cyc 5 | oe=11 addr0=0x0000004c addr1=0x0000008c siz=32/32 | rdata0=0x00000002 rdata1=0x00000008 rdy=11
+cyc 6 | oe=11 addr0=0x00000050 addr1=0x00000090 siz=32/32 | rdata0=0x00000004 rdata1=0x00000007 rdy=11
+cyc 7 | oe=11 addr0=0x00000054 addr1=0x00000094 siz=32/32 | rdata0=0x00000006 rdata1=0x00000006 rdy=11
+cyc 8 | oe=11 addr0=0x00000058 addr1=0x00000098 siz=32/32 | rdata0=0x00000008 rdata1=0x00000005 rdy=11
+cyc 9 | oe=11 addr0=0x0000005c addr1=0x0000009c siz=32/32 | rdata0=0x0000000a rdata1=0x00000004 rdy=11
+cyc 12 | DONE asserted, return_port = 196 (0x000000c4)
+---- summary (LAT=3) ----
+  channel 0 read requests : 8
+  channel 1 read requests : 8
+  SIMULTANEOUS (both same cycle): 8
+  first request at cycle  : 2
+  start at cycle          : 2
+  done  at cycle          : 12
+  start -> done           : 10 cycles
+  return_port AT done     : 196
+  return_port 3 cyc later : 176  (not held - see report)
+RESULT: 196 WRONG, expected 240  (LAT=3 VIOLATES the contract)
+tb/tb_mem_probe.v:182: $finish called at 185000 (1ps)

@@ -1,0 +1,6 @@
+# Step 1C: control experiment - synthesise the core directly (no wrapper)
+read_verilog -sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/alu.sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/branch.sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/control_unit.sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/data_memory.sv \
+                 ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/immediate.sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/instruction_memory.sv ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/program_counter.sv \
+                 ../../../references/rv32i_core/riscv/riscv.srcs/sources_1/new/register_file.sv ../../../references/rv32i_core/riscv_cpu/riscv_cpu.srcs/sources_1/new/riscv_cpu.sv
+synth -top riscv_cpu
+tee -o stat_core_only.txt stat

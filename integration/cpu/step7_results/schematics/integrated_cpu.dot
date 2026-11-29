@@ -1,0 +1,12 @@
+digraph "riscv_cpu" {
+label="riscv_cpu";
+rankdir="LR";
+remincross=true;
+n1 [ shape=octagon, label="clk", color="black", fontcolor="black" ];
+n2 [ shape=diamond, label="ex_jalr_target", color="black", fontcolor="black" ];
+n3 [ shape=octagon, label="reset", color="black", fontcolor="black" ];
+v0 [ label="1'0" ];
+x1 [ shape=record, style=rounded, label="<s0> 0:0 - 0:0 ", color="black", fontcolor="black" ];
+x1:s0:e -> n2:w [color="black", fontcolor="black", label=""];
+v0:e -> x1:w [color="black", fontcolor="black", label=""];
+}
