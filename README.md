@@ -31,6 +31,12 @@ Measure the cost of a tightly-coupled HLS accelerator on an in-order RV32I pipel
 
 ## Architecture
 
+![CPU–accelerator architecture](docs/architecture.svg)
+
+The CPU side is almost untouched: the decoder gains one output, and the pipeline
+gains a hold/bubble term and a second register-file write port. Everything specific
+to the accelerator lives in the controller, the scratchpad and the generated block.
+
 ### The `DOTACC` instruction
 
 A single custom instruction in the RISC-V *custom-0* opcode space:
