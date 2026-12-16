@@ -106,3 +106,13 @@ compatibility_tests/memory_interface/area_probe/dmem_orig.log
 compatibility_tests/memory_interface/area_probe/dmem_3port_probe.log
 # Yosys `show` transcript; the .dot/.svg outputs are tracked instead.
 integration/cpu/step7_results/schematics/schematic.log
+
+# ---------------------------------------------------------------
+# Feasibility-phase build trees
+# ---------------------------------------------------------------
+# Bambu scratch directories and co-simulation build products. The
+# generated RTL, logs and bambu_testbench.v are tracked.
+feasibility/*/panda-temp/
+feasibility/*/HLS_output/beh_sim/
+feasibility/*/HLS_output/simulation/build/
+feasibility/*/HLS_output/simulation/testbench
