@@ -116,3 +116,11 @@ feasibility/*/panda-temp/
 feasibility/*/HLS_output/beh_sim/
 feasibility/*/HLS_output/simulation/build/
 feasibility/*/HLS_output/simulation/testbench
+
+# The Stage D variants sit one level deeper (feasibility/stage_d/<config>/),
+# so the patterns above do not reach them. The generated dot_product.v,
+# bambu.log and bambu_results_0.xml under each variant stay tracked.
+feasibility/*/*/panda-temp/
+feasibility/*/*/HLS_output/beh_sim/
+feasibility/*/*/HLS_output/simulation/build/
+feasibility/*/*/HLS_output/simulation/testbench

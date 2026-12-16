@@ -36,4 +36,4 @@ rm Vtb_bambu_protocol_trace__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/feasibility/shared_memory/obj_proto'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
 - Verilator: Built from 0.107 MB sources in 18 modules, into 0.158 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.187 s (elab=0.008, cvt=0.039, bld=0.126); cpu 0.062 s on 1 threads; alloced 34.660 MB
+- Verilator: Walltime 0.169 s (elab=0.005, cvt=0.029, bld=0.121); cpu 0.047 s on 1 threads; alloced 34.660 MB

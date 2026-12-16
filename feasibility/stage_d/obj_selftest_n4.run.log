@@ -1,0 +1,5 @@
+ok   cpu readback last a                  8
+ok   cpu readback last b                  5
+[225000] %Fatal: accel_wrap_v1.sv:31: Assertion failed in tb_variant_shared_memory.accel: accel_wrap_v1: V1 accelerator is fixed at 8 elements, got n=4
+%Error: /home/sruthia/bambu_rv32i/feasibility/stage_d/accel_wrap_v1.sv:31: Verilog $stop
+Aborting...
