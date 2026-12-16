@@ -1,0 +1,25 @@
+# ORFS configuration template for the V2 RV32I + Bambu DOTACC design.
+#
+# install.sh expands @VARIANT@ and writes one config per accelerator variant, so
+# every variant gets byte-identical settings by construction. Do not edit the
+# generated copies; edit this template and re-run install.sh.
+#
+# Platform, utilisation, clock period and corner are the same for all five.
+# The only difference between runs is which dot_product.v is copied into src/.
+
+export DESIGN_NICKNAME = rv32i_dotacc_@VARIANT@
+export DESIGN_NAME     = riscv_cpu
+export PLATFORM        = sky130hd
+
+export VERILOG_FILES = $(sort $(wildcard $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/*.sv)) \
+                       $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/dot_product.v
+
+export SDC_FILE = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
+
+# Matches the sky130hd/riscv32i reference design, which is the closer analogue
+# to this core than ibex: a RISC-V pipeline with large register arrays. The
+# data memory is 256x32 bits of flip-flops, about two thirds of the cell area,
+# so the lower density target leaves the placer room.
+export CORE_UTILIZATION        = 45
+export PLACE_DENSITY_LB_ADDON  = 0.2
+export SETUP_REPAIR_PHASES     = PARALLEL_EVAL
