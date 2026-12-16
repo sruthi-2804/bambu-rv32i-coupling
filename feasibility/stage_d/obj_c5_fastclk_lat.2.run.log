@@ -1,0 +1,4 @@
+latency=2 n=8 cycles=34 issued=16 result=172 expected=240
+[395000] %Fatal: tb_variant_latency.sv:166: Assertion failed in tb_variant_latency: FAIL: latency=2 produced 172, expected 240
+%Error: /home/sruthia/bambu_rv32i/feasibility/stage_d/tb_variant_latency.sv:166: Verilog $stop
+Aborting...

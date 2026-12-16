@@ -1,0 +1,158 @@
+==============================================================
+c1_base
+==============================================================
+  interface: /home/sruthia/bambu_rv32i/feasibility/stage_d/c1_base/dot_product.v
+    ok   input [31:0] a
+    ok   input [31:0] b
+    ok   input [31:0] n
+    ok   input [31:0] M_Rdata_ram
+    ok   input 1-bit M_DataRdy
+    ok   output [31:0] Mout_addr_ram
+    ok   output [31:0] Mout_Wdata_ram
+    ok   output 1-bit Mout_oe_ram
+    ok   output 1-bit Mout_we_ram
+    ok   output [5:0] Mout_data_ram_size
+    ok   single external memory channel
+    interface OK
+  n=1 through shared memory                    PASS  result=16 cycles=7
+  n=2 through shared memory                    PASS  result=44 cycles=12
+  n=3 through shared memory                    PASS  result=80 cycles=17
+  n=7 through shared memory                    PASS  result=224 cycles=28
+  n=8 through shared memory                    PASS  result=240 cycles=24
+  n=9 through shared memory                    PASS  result=240 cycles=29
+  n=16 through shared memory                   PASS  result=-544 cycles=46
+  n=8 at base 0x40000000                       PASS
+  read latencies tolerated                     [1]
+  latency contract                             PASS (exactly 1 cycle, as the adapter provides)
+
+  c1_base              n=8 integrated-with-memory cycles: 24
+  (accelerator plus shared memory only; the CPU-side argument-block
+   fetch and pipeline drain are added in Stage B measurement)
+
+==============================================================
+c2_o0
+==============================================================
+  interface: /home/sruthia/bambu_rv32i/feasibility/stage_d/c2_o0/dot_product.v
+    ok   input [31:0] a
+    ok   input [31:0] b
+    ok   input [31:0] n
+    ok   input [31:0] M_Rdata_ram
+    ok   input 1-bit M_DataRdy
+    ok   output [31:0] Mout_addr_ram
+    ok   output [31:0] Mout_Wdata_ram
+    ok   output 1-bit Mout_oe_ram
+    ok   output 1-bit Mout_we_ram
+    ok   output [5:0] Mout_data_ram_size
+    ok   single external memory channel
+    interface OK
+  n=1 through shared memory                    PASS  result=16 cycles=5
+  n=2 through shared memory                    PASS  result=44 cycles=10
+  n=3 through shared memory                    PASS  result=80 cycles=15
+  n=7 through shared memory                    PASS  result=224 cycles=35
+  n=8 through shared memory                    PASS  result=240 cycles=40
+  n=9 through shared memory                    PASS  result=240 cycles=45
+  n=16 through shared memory                   PASS  result=-544 cycles=80
+  n=8 at base 0x40000000                       PASS
+  read latencies tolerated                     [1]
+  latency contract                             PASS (exactly 1 cycle, as the adapter provides)
+
+  c2_o0                n=8 integrated-with-memory cycles: 40
+  (accelerator plus shared memory only; the CPU-side argument-block
+   fetch and pipeline drain are added in Stage B measurement)
+
+==============================================================
+c3_nochain
+==============================================================
+  interface: /home/sruthia/bambu_rv32i/feasibility/stage_d/c3_nochain/dot_product.v
+    ok   input [31:0] a
+    ok   input [31:0] b
+    ok   input [31:0] n
+    ok   input [31:0] M_Rdata_ram
+    ok   input 1-bit M_DataRdy
+    ok   output [31:0] Mout_addr_ram
+    ok   output [31:0] Mout_Wdata_ram
+    ok   output 1-bit Mout_oe_ram
+    ok   output 1-bit Mout_we_ram
+    ok   output [5:0] Mout_data_ram_size
+    ok   single external memory channel
+    interface OK
+  n=1 through shared memory                    PASS  result=16 cycles=19
+  n=2 through shared memory                    PASS  result=44 cycles=26
+  n=3 through shared memory                    PASS  result=80 cycles=33
+  n=7 through shared memory                    PASS  result=224 cycles=48
+  n=8 through shared memory                    PASS  result=240 cycles=42
+  n=9 through shared memory                    PASS  result=240 cycles=49
+  n=16 through shared memory                   PASS  result=-544 cycles=72
+  n=8 at base 0x40000000                       PASS
+  read latencies tolerated                     [1]
+  latency contract                             PASS (exactly 1 cycle, as the adapter provides)
+
+  c3_nochain           n=8 integrated-with-memory cycles: 42
+  (accelerator plus shared memory only; the CPU-side argument-block
+   fetch and pipeline drain are added in Stage B measurement)
+
+==============================================================
+c4_serial
+==============================================================
+  interface: /home/sruthia/bambu_rv32i/feasibility/stage_d/c4_serial/dot_product.v
+    ok   input [31:0] a
+    ok   input [31:0] b
+    ok   input [31:0] n
+    ok   input [31:0] M_Rdata_ram
+    ok   input 1-bit M_DataRdy
+    ok   output [31:0] Mout_addr_ram
+    ok   output [31:0] Mout_Wdata_ram
+    ok   output 1-bit Mout_oe_ram
+    ok   output 1-bit Mout_we_ram
+    ok   output [5:0] Mout_data_ram_size
+    ok   single external memory channel
+    interface OK
+  n=1 through shared memory                    PASS  result=16 cycles=7
+  n=2 through shared memory                    PASS  result=44 cycles=12
+  n=3 through shared memory                    PASS  result=80 cycles=17
+  n=7 through shared memory                    PASS  result=224 cycles=28
+  n=8 through shared memory                    PASS  result=240 cycles=24
+  n=9 through shared memory                    PASS  result=240 cycles=29
+  n=16 through shared memory                   PASS  result=-544 cycles=46
+  n=8 at base 0x40000000                       PASS
+  read latencies tolerated                     [1]
+  latency contract                             PASS (exactly 1 cycle, as the adapter provides)
+
+  c4_serial            n=8 integrated-with-memory cycles: 24
+  (accelerator plus shared memory only; the CPU-side argument-block
+   fetch and pipeline drain are added in Stage B measurement)
+
+==============================================================
+c5_fastclk
+==============================================================
+  interface: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v
+    ok   input [31:0] a
+    ok   input [31:0] b
+    ok   input [31:0] n
+    ok   input [31:0] M_Rdata_ram
+    ok   input 1-bit M_DataRdy
+    ok   output [31:0] Mout_addr_ram
+    ok   output [31:0] Mout_Wdata_ram
+    ok   output 1-bit Mout_oe_ram
+    ok   output 1-bit Mout_we_ram
+    ok   output [5:0] Mout_data_ram_size
+    ok   single external memory channel
+    interface OK
+  n=1 through shared memory                    PASS  result=16 cycles=10
+  n=2 through shared memory                    PASS  result=44 cycles=18
+  n=3 through shared memory                    PASS  result=80 cycles=26
+  n=7 through shared memory                    PASS  result=224 cycles=42
+  n=8 through shared memory                    PASS  result=240 cycles=34
+  n=9 through shared memory                    PASS  result=240 cycles=42
+  n=16 through shared memory                   PASS  result=-544 cycles=66
+  n=8 at base 0x40000000                       PASS
+  read latencies tolerated                     [1]
+  latency contract                             PASS (exactly 1 cycle, as the adapter provides)
+
+  c5_fastclk           n=8 integrated-with-memory cycles: 34
+  (accelerator plus shared memory only; the CPU-side argument-block
+   fetch and pipeline drain are added in Stage B measurement)
+
+==============================================================
+checks passed: 50   failed: 0
+ALL VARIANTS VERIFIED

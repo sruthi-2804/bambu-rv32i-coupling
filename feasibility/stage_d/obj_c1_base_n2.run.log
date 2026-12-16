@@ -1,0 +1,15 @@
+ok   cpu readback last a                  4
+ok   cpu readback last b                  7
+----
+n               : 2
+accel_base      : 0x00000000
+port B reads    : 4
+integrated cycles: 12
+ok   dot product                          44
+ok   port B read count                    4
+ok   range_error clear                    0
+PASS tb_variant_shared_memory n=2 result=44 cycles=12
+- /home/sruthia/bambu_rv32i/feasibility/stage_d/tb_variant_shared_memory.sv:225: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 280ns; walltime 0.000 s; speed 734.833 us/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB
