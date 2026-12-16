@@ -1,8 +1,9 @@
 # ORFS configuration template for the V2 RV32I + Bambu DOTACC design.
 #
-# install.sh expands @VARIANT@ and writes one config per accelerator variant, so
-# every variant gets byte-identical settings by construction. Do not edit the
-# generated copies; edit this template and re-run install.sh.
+# install.sh substitutes the variant name below and writes one config per
+# accelerator variant, so every variant gets byte-identical settings by
+# construction. Do not edit the generated copies; edit this template and re-run
+# install.sh.
 #
 # Platform, utilisation, clock period and corner are the same for all five.
 # The only difference between runs is which dot_product.v is copied into src/.

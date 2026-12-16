@@ -129,3 +129,6 @@ feasibility/*/*/HLS_output/simulation/testbench
 # the mapped netlists are hundreds of MB.
 physical/out/*.netlist.v
 physical/out/*.log
+
+# Power-up check scratch copies of the generated accelerator.
+integration/v2_ex/powerup_work/
