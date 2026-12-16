@@ -1,0 +1,53 @@
+--- n=8, expect 240 ---
+ok   x10 = dot product                              240
+ok   exactly one launch                             1
+ok   exactly one writeback                          1
+ok   port A idle during run                         0
+ok   no argument fault                              0
+--- element counts ---
+ok   n=0 result                                     0
+ok   n=0 writebacks                                 1
+ok   n=0 did not launch                             0
+ok   n=1 result                                     16
+ok   n=1 writebacks                                 1
+ok   n=1 launches                                   1
+ok   n=2 result                                     44
+ok   n=2 writebacks                                 1
+ok   n=2 launches                                   1
+ok   n=3 result                                     80
+ok   n=3 writebacks                                 1
+ok   n=3 launches                                   1
+ok   n=16 result                                    -544
+ok   n=16 writebacks                                1
+ok   n=16 launches                                  1
+--- forwarding into rs1 and rs2 ---
+ok   forwarded operands give 240                    240
+ok   forwarding case launched once                  1
+ok   rs1 forwarded from a load                      240
+--- store immediately before DOTACC ---
+ok   store before DOTACC is visible                 240
+ok   store to a[0] before DOTACC visible            240
+--- dependent instruction after DOTACC ---
+ok   DOTACC result still 240                        240
+ok   dependent instruction saw it                   241
+--- back-to-back DOTACC ---
+ok   first DOTACC result                            240
+ok   second DOTACC result                           80
+ok   two launches                                   2
+ok   two writebacks                                 2
+--- branch flush and restart ---
+ok   flushed DOTACC did not write                   0
+ok   flushed ADDI did not write                     0
+ok   DOTACC after branch target ran                 240
+ok   only the surviving DOTACC launched             1
+ok   only one writeback                             1
+ok   DOTACC after untaken branch                    240
+ok   one launch after untaken branch                1
+ok   no store pending at any argument read          0
+----
+checks: 39   errors: 0
+CPU DOTACC EX-STAGE INTEGRATION: ALL PASS
+- /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:278: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 15us; walltime 0.002 s; speed 7.388 ms/s
+- Verilator: cpu 0.002 s on 1 threads; alloced 30 MB

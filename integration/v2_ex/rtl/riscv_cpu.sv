@@ -97,13 +97,21 @@ logic mem_wb_valid;
 
     // Accelerator control
     logic accel_instr;
-    logic accel_cpu_hold, accel_cpu_bubble;
+    logic id_ex_accel;                      // DOTACC occupies EX
+    logic accel_cpu_hold, accel_ex_bubble;
     logic accel_start, accel_done;
     logic [31:0] accel_result;
     logic accel_commit_valid;
     logic [4:0] accel_commit_rd;
     logic [31:0] accel_commit_data;
     logic [2:0] accel_state_debug;
+    logic accel_arg_fault;
+
+    // Argument block fetch, driven by the controller onto data memory port A.
+    logic        accel_arg_read;
+    logic [31:0] accel_arg_addr;
+    logic [31:0] accel_arg_rdata;
+    logic [31:0] accel_a_base, accel_b_base, accel_n;
 
 
 
@@ -319,21 +327,33 @@ end
         .accel_instr (accel_instr)
     );
 
-    // Do not start DOTACC if a branch is flushing IF/ID.
-    accel_blocking_controller accel_ctrl_inst (
+    // DOTACC is detected in EX, not ID. By the time an instruction reaches EX
+    // every older branch has already resolved and flushed, so no !control_flush
+    // guard is needed here. The operands are the forwarded EX values.
+    accel_ex_controller #(.DMEM_BYTES(1024)) accel_ctrl_inst (
         .clk          (clk),
         .reset        (reset),
-        .custom_valid (if_id_valid && accel_instr && !control_flush && !reset),
-        .custom_rd    (rd),
-        .older_busy   (id_ex_valid || ex_mem_valid || mem_wb_valid),
+        .custom_valid (id_ex_valid && id_ex_accel),
+        .custom_rd    (id_ex_rd),
+        .arg_ptr      (forwarded_rs1_data),
+        .elem_count   (forwarded_rs2_data),
+        .older_mem_busy(ex_mem_valid),
+        .older_wb_busy (mem_wb_valid),
+        .arg_read     (accel_arg_read),
+        .arg_addr     (accel_arg_addr),
+        .arg_rdata    (accel_arg_rdata),
+        .accel_start  (accel_start),
+        .accel_a_base (accel_a_base),
+        .accel_b_base (accel_b_base),
+        .accel_n      (accel_n),
         .accel_done   (accel_done),
         .accel_result (accel_result),
         .cpu_hold     (accel_cpu_hold),
-        .cpu_bubble   (accel_cpu_bubble),
-        .accel_start  (accel_start),
+        .ex_bubble    (accel_ex_bubble),
         .commit_valid(accel_commit_valid),
         .commit_rd   (accel_commit_rd),
         .commit_data (accel_commit_data),
+        .arg_fault   (accel_arg_fault),
         .state_debug (accel_state_debug)
     );
 
@@ -399,6 +419,7 @@ end
             id_ex_mem_size      <= MEM_WORD;
             id_ex_load_unsigned <= 1'b0;
             id_ex_alu_a_sel <= ALU_A_RS1;
+            id_ex_accel       <= 1'b0;
             
 
         end
@@ -430,9 +451,18 @@ end
     id_ex_mem_size      <= MEM_WORD;
     id_ex_load_unsigned <= 1'b0;
     id_ex_alu_a_sel <= ALU_A_RS1;
+    id_ex_accel       <= 1'b0;
 end
 
-        else if (load_use_hazard || accel_cpu_bubble) begin
+        // DOTACC blocks in EX, so ID/EX is frozen rather than bubbled while
+        // the accelerator runs. Bubbling it here would clear id_ex_valid and
+        // with it custom_valid, and the controller would lose the instruction
+        // it is working on.
+        else if (accel_cpu_hold) begin
+            // hold every ID/EX field
+        end
+
+        else if (load_use_hazard) begin
 
     id_ex_valid       <= 1'b0;
 
@@ -459,6 +489,7 @@ end
     id_ex_mem_size      <= MEM_WORD;
     id_ex_load_unsigned <= 1'b0;
     id_ex_alu_a_sel <= ALU_A_RS1;
+    id_ex_accel       <= 1'b0;
 end
 
         else begin
@@ -488,7 +519,8 @@ end
             id_ex_load_unsigned <= load_unsigned;
             id_ex_mem_size      <= mem_size;
              id_ex_alu_a_sel <= alu_a_sel;
-        
+            id_ex_accel       <= accel_instr && if_id_valid;
+
         end
 
     end
@@ -619,6 +651,17 @@ end
 
         end
 
+        // While DOTACC is held in EX it must not propagate into EX/MEM. If it
+        // did, ex_mem_valid would stay high and the controller's drain, which
+        // waits on exactly that signal, would never release. Older instructions
+        // already in EX/MEM still complete; only the input is killed.
+        else if (accel_ex_bubble) begin
+            ex_mem_valid      <= 1'b0;
+            ex_mem_reg_write  <= 1'b0;
+            ex_mem_mem_read   <= 1'b0;
+            ex_mem_mem_write  <= 1'b0;
+        end
+
         else begin
             ex_mem_mem_size <= id_ex_mem_size;
             ex_mem_load_unsigned <= id_ex_load_unsigned;
@@ -706,74 +749,96 @@ end
 
     endcase
 end
-    // Scratchpad occupies byte addresses 0x40 to 0x7f.
-    logic scratchpad_selected;
-    logic scratchpad_cpu_write_enable;
-    logic [3:0] scratchpad_cpu_word_addr;
-    logic normal_data_mem_write_enable;
-    logic [31:0] normal_data_mem_read_data;
-
-    assign scratchpad_selected =
-        (ex_mem_alu_result >= 32'h00000040) &&
-        (ex_mem_alu_result <= 32'h0000007f);
-    assign scratchpad_cpu_word_addr = ex_mem_alu_result[5:2];
+    // The scratchpad is gone. The CPU and the accelerator now share one
+    // dual-port data memory: the CPU owns port A, the accelerator owns port B
+    // through the adapter verified in Stage A. Port A is combinational, which
+    // the MEM stage needs; port B is registered at a fixed one-cycle latency,
+    // which the accelerator needs because it ignores M_DataRdy.
     assign data_mem_write_enable = ex_mem_valid && ex_mem_mem_write;
-    assign scratchpad_cpu_write_enable =
-        data_mem_write_enable && scratchpad_selected &&
-        (ex_mem_mem_size == MEM_WORD) &&
-        (ex_mem_alu_result[1:0] == 2'b00);
-    assign normal_data_mem_write_enable =
-        data_mem_write_enable && !scratchpad_selected;
 
-    data_memory dmem_inst (
-        .clk(clk), .reset(reset),
-        .mem_read(ex_mem_mem_read && !scratchpad_selected),
-        .mem_write(normal_data_mem_write_enable),
-        .address(ex_mem_alu_result),
-        .write_data(store_write_data),
-        .byte_enable(store_byte_enable),
-        .read_data(normal_data_mem_read_data)
+    // Port A is shared between MEM-stage accesses and the controller's
+    // argument-block fetch. They cannot collide: the fetch only happens while
+    // the CPU is held with EX/MEM bubbled, so ex_mem_valid is low.
+    logic        dmem_cpu_read;
+    logic [31:0] dmem_cpu_addr;
+
+    assign dmem_cpu_read = accel_arg_read || (ex_mem_valid && ex_mem_mem_read);
+    assign dmem_cpu_addr = accel_arg_read ? accel_arg_addr : ex_mem_alu_result;
+
+    wire [31:0] dmem_cpu_rdata;
+    assign mem_read_data   = dmem_cpu_rdata;
+    assign accel_arg_rdata = dmem_cpu_rdata;
+
+    // Accelerator side of the memory, driven by the adapter.
+    wire        accel_mem_read, accel_mem_write;
+    wire [31:0] accel_mem_addr, accel_mem_wdata, accel_mem_rdata;
+    wire [3:0]  accel_mem_be;
+
+    // Bambu's single external channel.
+    wire        bambu_oe, bambu_we;
+    wire [31:0] bambu_addr, bambu_wdata, bambu_rdata;
+    wire [5:0]  bambu_size;
+    wire        bambu_datardy;
+    wire        accel_range_error;
+
+    dual_port_data_memory #(.WORDS(256)) dmem_inst (
+        .clk        (clk),
+        .cpu_read   (dmem_cpu_read),
+        .cpu_write  (data_mem_write_enable),
+        .cpu_addr   (dmem_cpu_addr),
+        .cpu_wdata  (store_write_data),
+        .cpu_be     (store_byte_enable),
+        .cpu_rdata  (dmem_cpu_rdata),
+        .accel_read (accel_mem_read),
+        .accel_write(accel_mem_write),
+        .accel_addr (accel_mem_addr),
+        .accel_wdata(accel_mem_wdata),
+        .accel_be   (accel_mem_be),
+        .accel_rdata(accel_mem_rdata)
     );
-    // CPU loads from scratchpad are not supported yet.
-    assign mem_read_data = scratchpad_selected ?
-                           32'b0 : normal_data_mem_read_data;
 
-    // CPU stores and accelerator reads use the same scratchpad.
-    logic [63:0] bambu_mem_addr, bambu_mem_wdata, bambu_mem_rdata;
-    logic [1:0]  bambu_mem_oe, bambu_mem_we;
-    logic [11:0] bambu_mem_size;
-    logic [31:0] scratchpad_rd0_data, scratchpad_rd1_data;
-    assign bambu_mem_rdata = {scratchpad_rd1_data, scratchpad_rd0_data};
-
-    scratchpad cpu_spad_inst (
-        .clk(clk),
-        .cpu_we(scratchpad_cpu_write_enable),
-        .cpu_waddr(scratchpad_cpu_word_addr),
-        .cpu_wdata(store_write_data),
-        .rd0_en(bambu_mem_oe[0]),
-        .rd0_addr(bambu_mem_addr[5:2]),
-        .rd0_data(scratchpad_rd0_data),
-        .rd1_en(bambu_mem_oe[1]),
-        .rd1_addr(bambu_mem_addr[37:34]),
-        .rd1_data(scratchpad_rd1_data)
+    bambu_mem_adapter #(
+        .ACCEL_ADDR_BASE(32'h0000_0000),
+        .WORDS          (256)
+    ) accel_adapter_inst (
+        .clk        (clk),
+        .reset      (reset),
+        .mout_oe    (bambu_oe),
+        .mout_we    (bambu_we),
+        .mout_addr  (bambu_addr),
+        .mout_wdata (bambu_wdata),
+        .mout_size  (bambu_size),
+        .m_rdata    (bambu_rdata),
+        .m_datardy  (bambu_datardy),
+        .accel_read (accel_mem_read),
+        .accel_write(accel_mem_write),
+        .accel_addr (accel_mem_addr),
+        .accel_wdata(accel_mem_wdata),
+        .accel_be   (accel_mem_be),
+        .accel_rdata(accel_mem_rdata),
+        .range_error(accel_range_error)
     );
 
-    // Bambu uses an active-low reset.
+    // Generated accelerator: active-low reset, and the base addresses and
+    // element count all come from the controller rather than from the register
+    // read ports. M_DataRdy is driven by the adapter from a real access, not
+    // tied to a constant.
     dot_product bambu_inst (
         .clock(clk),
         .reset(~reset),
         .start_port(accel_start),
-        .a(read_data_1),
-        .b(read_data_2),
+        .a(accel_a_base),
+        .b(accel_b_base),
+        .n(accel_n),
         .done_port(accel_done),
         .return_port(accel_result),
-        .Mout_addr_ram(bambu_mem_addr),
-        .Mout_Wdata_ram(bambu_mem_wdata),
-        .M_Rdata_ram(bambu_mem_rdata),
-        .Mout_oe_ram(bambu_mem_oe),
-        .Mout_we_ram(bambu_mem_we),
-        .Mout_data_ram_size(bambu_mem_size),
-        .M_DataRdy(2'b11)
+        .Mout_addr_ram(bambu_addr),
+        .Mout_Wdata_ram(bambu_wdata),
+        .M_Rdata_ram(bambu_rdata),
+        .Mout_oe_ram(bambu_oe),
+        .Mout_we_ram(bambu_we),
+        .Mout_data_ram_size(bambu_size),
+        .M_DataRdy(bambu_datardy)
     );
 always_comb begin
     load_data_processed = mem_read_data;

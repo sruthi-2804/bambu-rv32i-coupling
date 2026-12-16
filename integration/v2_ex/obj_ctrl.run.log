@@ -1,0 +1,51 @@
+ok   reset state is IDLE                          state 0
+ok   no hold out of reset                         0
+--- normal DOTACC, older store draining ---
+ok   hold asserted on detect                      1
+ok   ex bubble asserted on detect                 1
+ok   no launch on detect                          0
+ok   entered DRAIN                                state 1
+ok   still draining while store pending           1
+ok   drain released into ARG0                     state 2
+ok   ARG0 reads [rs1]                             16
+ok   arg_read asserted                            1
+ok   entered ARG1                                 state 3
+ok   ARG1 reads [rs1+4]                           20
+ok   A base latched                               256
+ok   entered LAUNCH                               state 4
+ok   B base latched                               512
+ok   element count presented                      8
+ok   start asserted                               1
+ok   CPU still held at launch                     1
+ok   entered WAIT                                 state 5
+ok   start is a single cycle                      0
+ok   still held during accelerator run            1
+ok   no commit during run                         0
+ok   entered COMMIT                               state 6
+ok   commit asserted                              1
+ok   commit target register                       12
+ok   commit data is accelerator result            240
+ok   hold released at commit                      0
+ok   bubble held at commit                        1
+ok   back to IDLE                                 state 0
+ok   exactly one launch                           1
+ok   exactly one writeback                        1
+ok   reserved word never read                     0
+ok   no fault on a good request                   0
+--- back-to-back DOTACC ---
+ok   second launch happened                       2
+ok   second writeback happened                    2
+--- zero element count ---
+ok   zero length did not launch                   2
+ok   zero length still wrote back                 3
+ok   zero length result is zero                   0
+--- misaligned argument pointer ---
+ok   misaligned pointer did not launch            2
+ok   misaligned pointer wrote back                4
+ok   fault raised                                 1
+----
+PASS tb_accel_ex_controller
+- /home/sruthia/bambu_rv32i/integration/v2_ex/tb_accel_ex_controller.sv:240: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 325ns; walltime 0.001 s; speed 527.940 us/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB
