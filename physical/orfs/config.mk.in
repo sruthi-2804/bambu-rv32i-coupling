@@ -17,10 +17,18 @@ export VERILOG_FILES = $(sort $(wildcard $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/*
 
 export SDC_FILE = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
 
-# Matches the sky130hd/riscv32i reference design, which is the closer analogue
-# to this core than ibex: a RISC-V pipeline with large register arrays. The
-# data memory is 256x32 bits of flip-flops, about two thirds of the cell area,
-# so the lower density target leaves the placer room.
-export CORE_UTILIZATION        = 45
-export PLACE_DENSITY_LB_ADDON  = 0.2
-export SETUP_REPAIR_PHASES     = PARALLEL_EVAL
+# Lowered from 45 after the first c1_base attempt failed to route. Global route
+# was completely clean (empty congestion reports, zero antenna violations) and
+# timing was fine at +1.347 ns WNS, but detailed routing stalled around 53000
+# violations, falling only ~13% per iteration. That signature is pin access,
+# not congestion: 8192 of the design's 10426 flip-flops are the data memory,
+# and the router cannot reach cell pins inside blocks that dense.
+#
+# 30% is below the 35 that sky130hd/aes uses and well below ibex's 50. The cell
+# padding spreads cells so the detail router can get into them; 1 site is the
+# value the one ORFS design that uses this knob sets, rather than a guess.
+export CORE_UTILIZATION                   = 30
+export PLACE_DENSITY_LB_ADDON             = 0.2
+export CELL_PAD_IN_SITES_GLOBAL_PLACEMENT = 1
+export CELL_PAD_IN_SITES_DETAIL_PLACEMENT = 1
+export SETUP_REPAIR_PHASES                = PARALLEL_EVAL

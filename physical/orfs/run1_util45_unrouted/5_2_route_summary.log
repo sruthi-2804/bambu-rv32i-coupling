@@ -1,0 +1,40 @@
+[INFO DRT-0267] cpu time = 00:11:23, elapsed time = 00:02:57, memory = 498.14 (MB), peak = 511.07 (MB)
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:01, memory = 632.54 (MB), peak = 632.00 (MB)
+[INFO DRT-0267] cpu time = 00:00:31, elapsed time = 00:00:11, memory = 909.71 (MB), peak = 1183.48 (MB)
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 909.78 (MB), peak = 1183.48 (MB)
+[INFO DRT-0195] Start 0th optimization iteration.
+    elapsed time = 00:01:32, memory = 1486.97 (MB).
+    elapsed time = 00:03:38, memory = 2115.11 (MB).
+    elapsed time = 00:05:40, memory = 2007.59 (MB).
+    elapsed time = 00:07:19, memory = 2049.80 (MB).
+    elapsed time = 00:11:09, memory = 2740.27 (MB).
+    elapsed time = 00:13:52, memory = 2533.02 (MB).
+    elapsed time = 00:17:13, memory = 2530.31 (MB).
+    elapsed time = 00:20:31, memory = 2603.00 (MB).
+    elapsed time = 00:23:29, memory = 2605.06 (MB).
+    Completing 100% with 62245 violations.
+    elapsed time = 00:27:10, memory = 2781.14 (MB).
+[INFO DRT-0199]   Number of violations = 67974.
+[INFO DRT-0267] cpu time = 01:45:18, elapsed time = 00:27:11, memory = 2533.25 (MB), peak = 3098.55 (MB)
+[INFO DRT-0195] Start 1st optimization iteration.
+    elapsed time = 00:01:43, memory = 2552.23 (MB).
+    elapsed time = 00:04:27, memory = 2569.02 (MB).
+    elapsed time = 00:06:46, memory = 2792.08 (MB).
+    elapsed time = 00:08:54, memory = 2778.81 (MB).
+    elapsed time = 00:12:32, memory = 2905.41 (MB).
+    elapsed time = 00:15:00, memory = 2931.01 (MB).
+    elapsed time = 00:17:45, memory = 2692.89 (MB).
+    elapsed time = 00:21:00, memory = 2678.30 (MB).
+    elapsed time = 00:23:52, memory = 2682.39 (MB).
+    Completing 100% with 53977 violations.
+    elapsed time = 00:28:02, memory = 2722.77 (MB).
+[INFO DRT-0199]   Number of violations = 53981.
+[INFO DRT-0267] cpu time = 01:37:10, elapsed time = 00:28:04, memory = 2590.77 (MB), peak = 3098.55 (MB)
+[INFO DRT-0195] Start 2nd optimization iteration.
+    elapsed time = 00:01:43, memory = 2604.94 (MB).
+    elapsed time = 00:04:13, memory = 2604.58 (MB).
+    elapsed time = 00:06:28, memory = 2677.73 (MB).
+    elapsed time = 00:08:43, memory = 2680.20 (MB).
+    elapsed time = 00:13:05, memory = 2680.49 (MB).
+    elapsed time = 00:16:03, memory = 2770.83 (MB).
+    elapsed time = 00:19:06, memory = 2789.72 (MB).
