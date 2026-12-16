@@ -1,0 +1,46 @@
+  cyc 1  REQ  RD addr=0x40000000 size=32 bits
+start asserted at cycle 2
+  cyc 2  REQ  RD addr=0x40000020 size=32 bits
+  cyc 2  RSP  data=2
+  cyc 3  REQ  RD addr=0x40000004 size=32 bits
+  cyc 3  RSP  data=8
+  cyc 4  REQ  RD addr=0x40000024 size=32 bits
+  cyc 4  RSP  data=4
+  cyc 5  REQ  RD addr=0x40000008 size=32 bits
+  cyc 5  RSP  data=7
+  cyc 6  REQ  RD addr=0x40000028 size=32 bits
+  cyc 6  RSP  data=6
+  cyc 7  REQ  RD addr=0x4000000c size=32 bits
+  cyc 7  RSP  data=6
+  cyc 8  REQ  RD addr=0x4000002c size=32 bits
+  cyc 8  RSP  data=8
+  cyc 9  REQ  RD addr=0x40000010 size=32 bits
+  cyc 9  RSP  data=5
+  cyc 10  REQ  RD addr=0x40000030 size=32 bits
+  cyc 10  RSP  data=10
+  cyc 11  REQ  RD addr=0x40000014 size=32 bits
+  cyc 11  RSP  data=4
+  cyc 12  REQ  RD addr=0x40000034 size=32 bits
+  cyc 12  RSP  data=12
+  cyc 13  REQ  RD addr=0x40000018 size=32 bits
+  cyc 13  RSP  data=3
+  cyc 14  REQ  RD addr=0x40000038 size=32 bits
+  cyc 14  RSP  data=14
+  cyc 15  REQ  RD addr=0x4000001c size=32 bits
+  cyc 15  RSP  data=2
+  cyc 16  REQ  RD addr=0x4000003c size=32 bits
+  cyc 16  RSP  data=16
+  cyc 17  RSP  data=1
+----
+done at cycle 19 (17 cycles after start)
+requests issued      : 16
+responses completed  : 16
+max outstanding reqs : 1
+access size (bits)   : 32
+return_port          : 240
+----
+PASS: protocol reproduced, dot product = 240
+- tb_bambu_protocol_trace.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 230ns; walltime 0.001 s; speed 228.561 us/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

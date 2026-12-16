@@ -1,0 +1,4 @@
+latency=4  cycles=17  issued=16  max_outstanding=4  result=262
+[225000] %Fatal: tb_bambu_latency_tolerance.sv:155: Assertion failed in tb_bambu_latency_tolerance: FAIL: latency=4 produced 262, expected 240
+%Error: tb_bambu_latency_tolerance.sv:155: Verilog $stop
+Aborting...

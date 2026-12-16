@@ -1,10 +1,33 @@
 `timescale 1ns/1ps
 
-module dual_port_data_memory (
-    input  logic        clk,
-    input  logic        reset,
+// Shared data memory for the V2 CPU-accelerator integration.
+//
+// Port A serves the CPU and keeps the combinational read timing of the original
+// data_memory.sv, because the pipeline consumes load data in the same cycle it
+// drives the address (MEM stage). Registering port A would break the pipeline.
+//
+// Port B serves the Bambu accelerator and is REGISTERED: read data appears
+// exactly one cycle after the address is presented. This is not a style choice.
+// The generated accelerator ignores M_DataRdy and is statically scheduled
+// against a one-cycle memory, so any other latency silently returns a wrong
+// result (measured: 2 cycles gives 294 instead of 240, with no error). Port B
+// must therefore never be stalled or arbitrated.
+//
+// The array is deliberately not reset. Clearing every word in a single cycle
+// infers a flop array rather than a RAM, which would dominate the area and
+// timing numbers in the ASIC flow. Testbenches preload through port A or
+// $readmemh instead.
+//
+// Addresses are byte addresses. Only addr[AW+1:2] selects the word, so an
+// access beyond the array wraps rather than faulting. That matches the
+// behaviour of the original data_memory.sv and is relied on by neither side.
 
-    // Port A: CPU
+module dual_port_data_memory #(
+    parameter int WORDS = 256
+) (
+    input  logic        clk,
+
+    // Port A: CPU. Combinational read.
     input  logic        cpu_read,
     input  logic        cpu_write,
     input  logic [31:0] cpu_addr,
@@ -12,7 +35,7 @@ module dual_port_data_memory (
     input  logic [3:0]  cpu_be,
     output logic [31:0] cpu_rdata,
 
-    // Port B: Bambu accelerator
+    // Port B: accelerator. Registered read, fixed one-cycle latency.
     input  logic        accel_read,
     input  logic        accel_write,
     input  logic [31:0] accel_addr,
@@ -21,37 +44,51 @@ module dual_port_data_memory (
     output logic [31:0] accel_rdata
 );
 
-    logic [31:0] memory [0:255];
-    integer i;
+    localparam int AW = $clog2(WORDS);
 
-    // Writes happen on the rising clock edge.
+    logic [31:0] memory [0:WORDS-1];
+
+    logic [AW-1:0] cpu_index;
+    logic [AW-1:0] accel_index;
+
+    assign cpu_index   = cpu_addr[AW+1:2];
+    assign accel_index = accel_addr[AW+1:2];
+
+    // Writes. Both ports write on the rising edge. If the CPU and the
+    // accelerator target the same word in the same cycle the CPU wins, so the
+    // architectural store is never lost. In the integrated design this cannot
+    // happen anyway: DOTACC holds the CPU for the whole accelerator run.
+    logic accel_write_allowed;
+    assign accel_write_allowed =
+        accel_write && !(cpu_write && cpu_index == accel_index);
+
     always_ff @(posedge clk) begin
-        if (reset) begin
-            for (i = 0; i < 256; i = i + 1)
-                memory[i] <= 32'b0;
-        end else begin
-            if (cpu_write) begin
-                for (int b = 0; b < 4; b++)
-                    if (cpu_be[b])
-                        memory[cpu_addr[9:2]][8*b +: 8]
-                            <= cpu_wdata[8*b +: 8];
-            end
+        if (cpu_write) begin
+            for (int b = 0; b < 4; b++)
+                if (cpu_be[b])
+                    memory[cpu_index][8*b +: 8] <= cpu_wdata[8*b +: 8];
+        end
 
-            // CPU wins if both ports write the same word.
-            if (accel_write &&
-                !(cpu_write && cpu_addr[9:2] == accel_addr[9:2])) begin
-                for (int b = 0; b < 4; b++)
-                    if (accel_be[b])
-                        memory[accel_addr[9:2]][8*b +: 8]
-                            <= accel_wdata[8*b +: 8];
-            end
+        if (accel_write_allowed) begin
+            for (int b = 0; b < 4; b++)
+                if (accel_be[b])
+                    memory[accel_index][8*b +: 8] <= accel_wdata[8*b +: 8];
         end
     end
 
-    // Reads are combinational, matching the original CPU memory.
+    // Port A read: combinational, as the CPU expects.
     always_comb begin
-        cpu_rdata = cpu_read ? memory[cpu_addr[9:2]] : 32'b0;
-        accel_rdata = accel_read ? memory[accel_addr[9:2]] : 32'b0;
+        cpu_rdata = cpu_read ? memory[cpu_index] : 32'b0;
+    end
+
+    // Port B read: registered. A read issued in cycle N returns in cycle N+1.
+    // Read-before-write on a collision: a port A write committing on the same
+    // edge is not visible to this read, so port B sees the previous value.
+    always_ff @(posedge clk) begin
+        if (accel_read)
+            accel_rdata <= memory[accel_index];
+        else
+            accel_rdata <= 32'b0;
     end
 
 endmodule
