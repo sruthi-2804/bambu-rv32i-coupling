@@ -1,0 +1,42 @@
+== reset behaviour ==
+ok   m_datardy clear out of reset                 0x0       
+ok   range_error clear out of reset               0x0       
+== CPU word / halfword / byte writes ==
+ok   cpu word write                               0xdeadbeef
+ok   cpu byte write lane 0                        0xdd      
+ok   cpu byte write lane 1                        0xccdd    
+ok   cpu byte write lane 2                        0xbbccdd  
+ok   cpu byte write lane 3                        0xaabbccdd
+ok   cpu halfword write low                       0x5678    
+ok   cpu halfword write high                      0x12345678
+== accelerator read sees CPU data, one-cycle latency ==
+ok   accel read of CPU word                       0x2a      
+ok   m_datardy asserted with data                 0x1       
+ok   m_datardy deasserted when idle               0x0       
+== back-to-back accelerator reads ==
+ok   pipelined read 0                             0x100     
+ok   pipelined read 1                             0x101     
+ok   pipelined read 2                             0x102     
+ok   pipelined read 3                             0x103     
+== accelerator writes, CPU reads them back ==
+ok   accel word write visible to CPU              0xcafef00d
+ok   accel byte write at offset 0                 0xa5      
+ok   accel byte write at offset 1                 0x5aa5    
+ok   accel halfword write at offset 2             0xbeef5aa5
+== same-address behaviour ==
+ok   collision: accel read gets pre-write value   0x11111111
+ok   collision: CPU write still committed         0x22222222
+ok   collision: CPU write beats accel write       0xc0de0001
+ok   concurrent write, CPU side                   0xaaaa    
+ok   concurrent write, accel side                 0xbbbb    
+== out-of-range accelerator access ==
+ok   range_error still clear                      0x0       
+ok   out-of-range read is not served              0x0       
+ok   range_error latched                          0x1       
+ok   word 0 not corrupted by wrap                 0x600d600d
+----
+PASS tb_shared_memory
+- /home/sruthia/bambu_rv32i/feasibility/shared_memory/tb_shared_memory.sv:273: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 775ns; walltime 0.001 s; speed 1.037 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

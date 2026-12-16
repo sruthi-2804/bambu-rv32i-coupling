@@ -1,0 +1,16 @@
+# variant n accel_cycles issue_retire
+c1_base 1 8 14
+c1_base 8 25 31
+c1_base 16 47 53
+c2_o0 1 6 12
+c2_o0 8 41 47
+c2_o0 16 81 87
+c3_nochain 1 20 26
+c3_nochain 8 43 49
+c3_nochain 16 73 79
+c4_serial 1 8 14
+c4_serial 8 25 31
+c4_serial 16 47 53
+c5_fastclk 1 11 17
+c5_fastclk 8 35 41
+c5_fastclk 16 67 73

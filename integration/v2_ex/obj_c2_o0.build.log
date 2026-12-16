@@ -81,5 +81,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_cpu_d
 rm Vtb_cpu_dotacc__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/integration/v2_ex/obj_c2_o0'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 1.066 MB sources in 35 modules, into 0.534 MB in 8 C++ files needing 0.001 MB
-- Verilator: Walltime 3.149 s (elab=0.011, cvt=0.086, bld=3.022); cpu 0.127 s on 1 threads; alloced 40.660 MB
+- Verilator: Built from 1.067 MB sources in 35 modules, into 0.534 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 0.222 s (elab=0.009, cvt=0.076, bld=0.108); cpu 0.114 s on 1 threads; alloced 40.664 MB

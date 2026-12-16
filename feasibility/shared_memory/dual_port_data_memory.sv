@@ -18,6 +18,12 @@
 // timing numbers in the ASIC flow. Testbenches preload through port A or
 // $readmemh instead.
 //
+// DMEM_SIM_CLEAR_ON_RESET restores a reset clear for simulation only. The
+// RV32I random regression runs hundreds of programs in one simulation and
+// compares against a reference model whose memory is cleared per program, so
+// without it the DUT carries data across programs and diverges. It is behind
+// `ifdef so the synthesized RTL is unaffected; never define it for synthesis.
+//
 // Addresses are byte addresses. Only addr[AW+1:2] selects the word, so an
 // access beyond the array wraps rather than faulting. That matches the
 // behaviour of the original data_memory.sv and is relied on by neither side.
@@ -26,6 +32,9 @@ module dual_port_data_memory #(
     parameter int WORDS = 256
 ) (
     input  logic        clk,
+`ifdef DMEM_SIM_CLEAR_ON_RESET
+    input  logic        reset,
+`endif
 
     // Port A: CPU. Combinational read.
     input  logic        cpu_read,
@@ -63,6 +72,13 @@ module dual_port_data_memory #(
         accel_write && !(cpu_write && cpu_index == accel_index);
 
     always_ff @(posedge clk) begin
+`ifdef DMEM_SIM_CLEAR_ON_RESET
+        if (reset) begin
+            for (int w = 0; w < WORDS; w++)
+                memory[w] <= 32'b0;
+        end
+        else
+`endif
         if (cpu_write) begin
             for (int b = 0; b < 4; b++)
                 if (cpu_be[b])

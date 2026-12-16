@@ -28,4 +28,4 @@ rm Vtb_bambu_latency_tolerance__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/feasibility/shared_memory/obj_lat'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
 - Verilator: Built from 0.105 MB sources in 18 modules, into 0.174 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.177 s (elab=0.009, cvt=0.041, bld=0.112); cpu 0.065 s on 1 threads; alloced 34.664 MB
+- Verilator: Walltime 0.182 s (elab=0.008, cvt=0.041, bld=0.119); cpu 0.063 s on 1 threads; alloced 34.660 MB

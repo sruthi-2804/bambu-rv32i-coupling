@@ -783,6 +783,9 @@ end
 
     dual_port_data_memory #(.WORDS(256)) dmem_inst (
         .clk        (clk),
+`ifdef DMEM_SIM_CLEAR_ON_RESET
+        .reset      (reset),
+`endif
         .cpu_read   (dmem_cpu_read),
         .cpu_write  (data_mem_write_enable),
         .cpu_addr   (dmem_cpu_addr),
