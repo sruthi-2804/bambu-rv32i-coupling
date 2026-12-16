@@ -19,9 +19,27 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
+// Observability outputs exist so the design survives synthesis. With clk and
+// reset as the only ports nothing inside is observable and Yosys correctly
+// optimises the entire core away: a 0-cell netlist with exit status 0. The
+// existing riscv_cpu_synth_top wrapper taps these signals hierarchically from
+// the parent, which Vivado accepts and Yosys does not, so for the ASIC flow
+// they are real ports instead. Everything that matters is in the cone of
+// obs_wb_data: the accelerator result reaches it through the write-back mux,
+// and both memory ports reach it through the load path.
+//
+// They add no logic except obs_pc_par's XOR, and the verification suites
+// connect clk and reset by name, so leaving them unconnected changes nothing.
 module riscv_cpu (
     input logic clk,
-    input logic reset
+    input logic reset,
+
+    output logic [31:0] obs_wb_data,
+    output logic [4:0]  obs_wb_rd,
+    output logic        obs_wb_en,
+    output logic        obs_dmem_we,
+    output logic [2:0]  obs_accel_state,
+    output logic        obs_pc_par
 );
     // Memory access size / operand-A select encodings.
     // Must match the encodings in control_unit.
@@ -1122,5 +1140,12 @@ end
 
     end
     // synthesis translate_on
+
+    assign obs_wb_data     = accel_commit_valid ? accel_commit_data : write_data;
+    assign obs_wb_rd       = accel_commit_valid ? accel_commit_rd : mem_wb_rd;
+    assign obs_wb_en       = regfile_write_enable;
+    assign obs_dmem_we     = data_mem_write_enable;
+    assign obs_accel_state = accel_state_debug;
+    assign obs_pc_par      = ^pc_value;
 
 endmodule

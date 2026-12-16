@@ -1,11 +1,47 @@
-%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:567:9: Instance has missing pin: 'zero'
-  567 |     alu alu_inst (
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:585:9: Instance has missing pin: 'zero'
+  585 |     alu alu_inst (
       |         ^~~~~~~~
                      /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/alu.sv:27:25: ... Location of port declaration
    27 |     output logic        zero
       |                         ^~~~
                      ... For warning description see https://verilator.org/warn/PINMISSING?v=5.040
                      ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_data'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:37:25: ... Location of port declaration
+   37 |     output logic [31:0] obs_wb_data,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_rd'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:38:25: ... Location of port declaration
+   38 |     output logic [4:0]  obs_wb_rd,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_en'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:39:25: ... Location of port declaration
+   39 |     output logic        obs_wb_en,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_dmem_we'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:40:25: ... Location of port declaration
+   40 |     output logic        obs_dmem_we,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_accel_state'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:41:25: ... Location of port declaration
+   41 |     output logic [2:0]  obs_accel_state,
+      |                         ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_pc_par'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:42:25: ... Location of port declaration
+   42 |     output logic        obs_pc_par
+      |                         ^~~~~~~~~~
 make: Entering directory '/home/sruthia/bambu_rv32i/integration/v2_ex/stage_c/obj_tb_branch_unit_check'
 ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated.cpp
 ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated_timing.cpp
@@ -17,5 +53,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_branc
 rm Vtb_branch_unit_check__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/integration/v2_ex/stage_c/obj_tb_branch_unit_check'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 1.111 MB sources in 40 modules, into 0.095 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.133 s (elab=0.005, cvt=0.006, bld=0.064); cpu 0.060 s on 4 threads; alloced 43.684 MB
+- Verilator: Built from 1.116 MB sources in 40 modules, into 0.095 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 0.145 s (elab=0.003, cvt=0.005, bld=0.070); cpu 0.079 s on 4 threads; alloced 43.680 MB

@@ -124,3 +124,8 @@ feasibility/*/*/panda-temp/
 feasibility/*/*/HLS_output/beh_sim/
 feasibility/*/*/HLS_output/simulation/build/
 feasibility/*/*/HLS_output/simulation/testbench
+
+# Stage E synthesis products. The stat summaries and findings are tracked;
+# the mapped netlists are hundreds of MB.
+physical/out/*.netlist.v
+physical/out/*.log

@@ -49,5 +49,5 @@ checks: 39   errors: 0
 CPU DOTACC EX-STAGE INTEGRATION: ALL PASS
 - /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:278: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 15us; walltime 0.002 s; speed 6.576 ms/s
-- Verilator: cpu 0.002 s on 1 threads; alloced 30 MB
+- Verilator: $finish at 15us; walltime 0.001 s; speed 10.112 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

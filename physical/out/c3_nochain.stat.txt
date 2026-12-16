@@ -1,0 +1,1930 @@
+
+19. Printing statistics.
+
+=== $paramod$03387698bbaa723118bd005ad0c0da850a18f958\ui_eq_expr_FU ===
+
+   Number of wires:                 46
+   Number of wire bits:            104
+   Number of public wires:           3
+   Number of public wire bits:      61
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 44
+     sky130_fd_sc_hd__a221o_1        1
+     sky130_fd_sc_hd__a221oi_1       1
+     sky130_fd_sc_hd__clkinv_1       5
+     sky130_fd_sc_hd__nand4_1        2
+     sky130_fd_sc_hd__nor3_1         1
+     sky130_fd_sc_hd__nor4_1         5
+     sky130_fd_sc_hd__o221ai_1       1
+     sky130_fd_sc_hd__o22ai_1        1
+     sky130_fd_sc_hd__o2bb2ai_1      1
+     sky130_fd_sc_hd__or4_1          1
+     sky130_fd_sc_hd__xnor2_1        3
+     sky130_fd_sc_hd__xor2_1        22
+
+   Chip area for module '$paramod$03387698bbaa723118bd005ad0c0da850a18f958\ui_eq_expr_FU': 336.572800
+
+=== $paramod$0cf4e1451774bb1d0b8af1650912819bb1fcfd58\ui_lshift_expr_FU ===
+
+   Number of wires:                 35
+   Number of wire bits:             98
+   Number of public wires:           3
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 64
+     sky130_fd_sc_hd__mux2i_1       60
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__nor3b_1        1
+     sky130_fd_sc_hd__o21ai_0        1
+
+   Chip area for module '$paramod$0cf4e1451774bb1d0b8af1650912819bb1fcfd58\ui_lshift_expr_FU': 624.348800
+
+=== $paramod$10d669d14f4cd518cfcf7d6ea78907c8cdb81bb4\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$1244ffb1f73da70fb702c665a122c4b1666378e6\ui_plus_expr_FU ===
+
+   Number of wires:                 43
+   Number of wire bits:            105
+   Number of public wires:           3
+   Number of public wire bits:      65
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 72
+     sky130_fd_sc_hd__a21oi_1        3
+     sky130_fd_sc_hd__a31oi_1        7
+     sky130_fd_sc_hd__and4_1         2
+     sky130_fd_sc_hd__clkinv_1       9
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      6
+     sky130_fd_sc_hd__nand2_1        7
+     sky130_fd_sc_hd__nand4_1        5
+     sky130_fd_sc_hd__nor2_1         8
+     sky130_fd_sc_hd__nor4_1         3
+     sky130_fd_sc_hd__xnor2_1       15
+     sky130_fd_sc_hd__xor2_1         7
+
+   Chip area for module '$paramod$1244ffb1f73da70fb702c665a122c4b1666378e6\ui_plus_expr_FU': 446.678400
+
+=== $paramod$16b7500519c8921ffd38478a94638e1d10737251\ui_extract_bit_expr_FU ===
+
+   Number of wires:                  5
+   Number of wire bits:             38
+   Number of public wires:           3
+   Number of public wire bits:      36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     sky130_fd_sc_hd__mux2_1         1
+     sky130_fd_sc_hd__mux4_2         2
+
+   Chip area for module '$paramod$16b7500519c8921ffd38478a94638e1d10737251\ui_extract_bit_expr_FU': 56.304000
+
+=== $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_SE ===
+
+   Number of wires:                 36
+   Number of wire bits:            123
+   Number of public wires:           6
+   Number of public wire bits:      93
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 60
+     sky130_fd_sc_hd__dfxtp_1       30
+     sky130_fd_sc_hd__mux2_1        30
+
+   Chip area for module '$paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_SE': 938.400000
+
+=== $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_STD ===
+
+   Number of wires:                  6
+   Number of wire bits:             93
+   Number of public wires:           6
+   Number of public wire bits:      93
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     sky130_fd_sc_hd__dfxtp_1       30
+
+   Chip area for module '$paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_STD': 600.576000
+
+=== $paramod$1fd0e38750a5f72c89ce6106cc587a2407ccd4ab\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$200ec4a854461caeb2edc6095273b5b851bbfbdb\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              3
+   Number of public wires:           1
+   Number of public wire bits:       3
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$2116ef1e45d0bcadf0761ca17ae79ec7d5d349c0\ui_bit_ior_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             63
+   Number of public wires:           3
+   Number of public wire bits:      63
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
+
+   Chip area for module '$paramod$2116ef1e45d0bcadf0761ca17ae79ec7d5d349c0\ui_bit_ior_expr_FU': 6.256000
+
+=== $paramod$218549e42a0a94e821da23fc3388020f1634c727\ui_extract_bit_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             35
+   Number of public wires:           3
+   Number of public wire bits:      35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     sky130_fd_sc_hd__mux4_2         1
+
+   Chip area for module '$paramod$218549e42a0a94e821da23fc3388020f1634c727\ui_extract_bit_expr_FU': 22.521600
+
+=== $paramod$22e2baa4a1bf20aebea83f63469185c3c8c7547b\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\UUdata_converter_FU ===
+
+   Number of wires:                  2
+   Number of wire bits:             64
+   Number of public wires:           2
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_SE ===
+
+   Number of wires:                 38
+   Number of wire bits:            131
+   Number of public wires:           6
+   Number of public wire bits:      99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 64
+     sky130_fd_sc_hd__dfxtp_1       32
+     sky130_fd_sc_hd__mux2_1        32
+
+   Chip area for module '$paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_SE': 1000.960000
+
+=== $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_STD ===
+
+   Number of wires:                  6
+   Number of wire bits:             99
+   Number of public wires:           6
+   Number of public wire bits:      99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     sky130_fd_sc_hd__dfxtp_1       32
+
+   Chip area for module '$paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_STD': 640.614400
+
+=== $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\ui_view_convert_expr_FU ===
+
+   Number of wires:                  2
+   Number of wire bits:             64
+   Number of public wires:           2
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$30e7708cc2366d0393e38e123243fd20ff5e7bd2\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$312f50ee7a197dab9ca53afcdadf6e6773f95b9b\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$31377c15e065a4408eb9d0409cb4778b9f7b4bc1\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              3
+   Number of public wires:           1
+   Number of public wire bits:       3
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$331ba3603dde71c313e8d9f56948a8d8b7c3c92f\ui_extract_bit_expr_FU ===
+
+   Number of wires:                  7
+   Number of wire bits:             41
+   Number of public wires:           3
+   Number of public wire bits:      37
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     sky130_fd_sc_hd__mux4_2         5
+
+   Chip area for module '$paramod$331ba3603dde71c313e8d9f56948a8d8b7c3c92f\ui_extract_bit_expr_FU': 112.608000
+
+=== $paramod$338d1c85e5382ec569bc3792466a7593effd3a9d\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              2
+   Number of public wires:           1
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$33b76ea897c434d41a1c3104865da18363d93427\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$377dfa95f9152ea67c5616f95e3d8049e52c4e1c\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              3
+   Number of public wires:           1
+   Number of public wire bits:       3
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_bit_and_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             90
+   Number of public wires:           3
+   Number of public wire bits:      90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     sky130_fd_sc_hd__and2_0        30
+
+   Chip area for module '$paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_bit_and_expr_FU': 187.680000
+
+=== $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_plus_expr_FU ===
+
+   Number of wires:                 63
+   Number of wire bits:            150
+   Number of public wires:           3
+   Number of public wire bits:      90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 90
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__maj3_1        27
+     sky130_fd_sc_hd__nand2_1        2
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__o21ai_0        1
+     sky130_fd_sc_hd__xnor2_1       57
+     sky130_fd_sc_hd__xor2_1         1
+
+   Chip area for module '$paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_plus_expr_FU': 800.768000
+
+=== $paramod$4a1dfdfacf1e4658251c3c91344399091344e8db\ui_plus_expr_FU ===
+
+   Number of wires:                 45
+   Number of wire bits:            103
+   Number of public wires:           3
+   Number of public wire bits:      61
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 72
+     sky130_fd_sc_hd__a21oi_1        3
+     sky130_fd_sc_hd__a31oi_1        4
+     sky130_fd_sc_hd__and2_0         1
+     sky130_fd_sc_hd__and4_1         1
+     sky130_fd_sc_hd__clkinv_1      11
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      3
+     sky130_fd_sc_hd__nand2_1        6
+     sky130_fd_sc_hd__nand3_1        1
+     sky130_fd_sc_hd__nand4_1        5
+     sky130_fd_sc_hd__nor2_1        12
+     sky130_fd_sc_hd__nor3_1         1
+     sky130_fd_sc_hd__nor4_1         3
+     sky130_fd_sc_hd__xnor2_1       15
+     sky130_fd_sc_hd__xor2_1         6
+
+   Chip area for module '$paramod$4a1dfdfacf1e4658251c3c91344399091344e8db\ui_plus_expr_FU': 426.659200
+
+=== $paramod$54f00274f92b2b795a3e79807c3e61404d6d0442\UUdata_converter_FU ===
+
+   Number of wires:                  2
+   Number of wire bits:             13
+   Number of public wires:           2
+   Number of public wire bits:      13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$5512c8d5d0208d18a7577f0fd00de293bab8c927\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$5b0ae83409daf22aeb2f245975e9e43d2640eb91\ui_extract_bit_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             34
+   Number of public wires:           3
+   Number of public wire bits:      34
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     sky130_fd_sc_hd__mux2_1         1
+
+   Chip area for module '$paramod$5b0ae83409daf22aeb2f245975e9e43d2640eb91\ui_extract_bit_expr_FU': 11.260800
+
+=== $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\MUX_GATE ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     sky130_fd_sc_hd__mux2_1        32
+
+   Chip area for module '$paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\MUX_GATE': 360.345600
+
+=== $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\ui_plus_expr_FU ===
+
+   Number of wires:                 67
+   Number of wire bits:            160
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 96
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__maj3_1        29
+     sky130_fd_sc_hd__nand2_1        2
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__o21ai_0        1
+     sky130_fd_sc_hd__xnor2_1       61
+     sky130_fd_sc_hd__xor2_1         1
+
+   Chip area for module '$paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\ui_plus_expr_FU': 855.820800
+
+=== $paramod$5fe6716c790dca69ba7ef3ceff3fd0c9ec76d9ca\ui_ternary_plus_expr_FU ===
+
+   Number of wires:                169
+   Number of wire bits:            293
+   Number of public wires:           4
+   Number of public wire bits:     128
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                197
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21oi_1        2
+     sky130_fd_sc_hd__clkinv_1       6
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__maj3_1        57
+     sky130_fd_sc_hd__nand2_1        3
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand3_1        1
+     sky130_fd_sc_hd__nor2b_1        1
+     sky130_fd_sc_hd__o21ai_0        1
+     sky130_fd_sc_hd__xnor2_1      106
+     sky130_fd_sc_hd__xnor3_1        1
+     sky130_fd_sc_hd__xor2_1        15
+
+   Chip area for module '$paramod$5fe6716c790dca69ba7ef3ceff3fd0c9ec76d9ca\ui_ternary_plus_expr_FU': 1739.168000
+
+=== $paramod$66c0207b5a0b70b5030f7d7d4545997cc4f9d9f3\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$68e21b922d35df422b8637e461c9b16753d90a1f\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$6e37fe2f223807473d4ae6b034d13e94d074c07c\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              2
+   Number of public wires:           1
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$73ab725424f4bad1eb913ed04da21bea756be682\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$7840f9638e6b04fa94b2e3fce20f1aa7cd785734\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:             33
+   Number of public wires:           1
+   Number of public wire bits:      33
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$794de6657b80a5e3cea3f9b63021a2161580e07c\ui_extract_bit_expr_FU ===
+
+   Number of wires:                 13
+   Number of wire bits:             48
+   Number of public wires:           3
+   Number of public wire bits:      38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 11
+     sky130_fd_sc_hd__mux2_1         1
+     sky130_fd_sc_hd__mux4_2        10
+
+   Chip area for module '$paramod$794de6657b80a5e3cea3f9b63021a2161580e07c\ui_extract_bit_expr_FU': 236.476800
+
+=== $paramod$854f183d5f6ab9c88a191025a56c8ffe9757a339\ui_eq_expr_FU ===
+
+   Number of wires:                 20
+   Number of wire bits:             52
+   Number of public wires:           3
+   Number of public wire bits:      35
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 18
+     sky130_fd_sc_hd__nand2b_1       2
+     sky130_fd_sc_hd__nand3_1        2
+     sky130_fd_sc_hd__nand4_1        1
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1         4
+     sky130_fd_sc_hd__nor3_1         3
+     sky130_fd_sc_hd__nor4_1         4
+     sky130_fd_sc_hd__xnor2_1        1
+
+   Chip area for module '$paramod$854f183d5f6ab9c88a191025a56c8ffe9757a339\ui_eq_expr_FU': 101.347200
+
+=== $paramod$880e72277719dce82ff3a3589294635d22ef51b6\lut_expr_FU ===
+
+   Number of wires:                 29
+   Number of wire bits:            107
+   Number of public wires:          13
+   Number of public wire bits:      91
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 17
+     sky130_fd_sc_hd__a21oi_1        1
+     sky130_fd_sc_hd__mux2i_1        1
+     sky130_fd_sc_hd__mux4_2        10
+     sky130_fd_sc_hd__nand3_1        1
+     sky130_fd_sc_hd__nor2_1         2
+     sky130_fd_sc_hd__nor4_1         1
+     sky130_fd_sc_hd__o21a_1         1
+
+   Chip area for module '$paramod$880e72277719dce82ff3a3589294635d22ef51b6\lut_expr_FU': 266.505600
+
+=== $paramod$8a01078a8f379acae9563ec7f228672db0a8c759\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              3
+   Number of public wires:           1
+   Number of public wire bits:       3
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$8ad395c14b20d875357cfab78f86438257268c25\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$8eef565c484191fa60acc9219d0dbf17a8049f5d\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              7
+   Number of public wires:           1
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$907ad41a7ffefb88ad581288bdf3f19a35842f27\ui_bit_and_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             36
+   Number of public wires:           3
+   Number of public wire bits:      36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     sky130_fd_sc_hd__and2_0         2
+
+   Chip area for module '$paramod$907ad41a7ffefb88ad581288bdf3f19a35842f27\ui_bit_and_expr_FU': 12.512000
+
+=== $paramod$91b424f87690e76c372bbf87351580a7fb14217e\BMEMORY_CTRL ===
+
+   Number of wires:                 23
+   Number of wire bits:            286
+   Number of public wires:          21
+   Number of public wire bits:     284
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 74
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__and2_0        31
+     sky130_fd_sc_hd__mux2_1        39
+     sky130_fd_sc_hd__nand2_1        1
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__o21ai_0        1
+
+   Chip area for module '$paramod$91b424f87690e76c372bbf87351580a7fb14217e\BMEMORY_CTRL': 655.628800
+
+=== $paramod$93a0c8d7101c049bfb20b4b27c4dd338c5eab10e\ui_lshift_expr_FU ===
+
+   Number of wires:                 34
+   Number of wire bits:             95
+   Number of public wires:           3
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 63
+     sky130_fd_sc_hd__a21oi_1        2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__mux2i_1       56
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__nor3b_1        1
+     sky130_fd_sc_hd__o21ai_0        1
+
+   Chip area for module '$paramod$93a0c8d7101c049bfb20b4b27c4dd338c5eab10e\ui_lshift_expr_FU': 600.576000
+
+=== $paramod$94418b2aa8ddf62a94da5a2c314c13e2a575fb84\ui_rshift_expr_FU ===
+
+   Number of wires:                 35
+   Number of wire bits:             96
+   Number of public wires:           3
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 62
+     sky130_fd_sc_hd__mux2i_1       60
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__o21ai_0        1
+
+   Chip area for module '$paramod$94418b2aa8ddf62a94da5a2c314c13e2a575fb84\ui_rshift_expr_FU': 613.088000
+
+=== $paramod$94d5232d573a4c6d621ced99a30da0de27cdfecb\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$954600d312a820d4b282603fd4f7941b8327fd3b\ui_pointer_plus_expr_FU ===
+
+   Number of wires:                 69
+   Number of wire bits:            224
+   Number of public wires:           5
+   Number of public wire bits:     160
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 96
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__maj3_1        29
+     sky130_fd_sc_hd__nand2_1        2
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__o21ai_0        1
+     sky130_fd_sc_hd__xnor2_1       61
+     sky130_fd_sc_hd__xor2_1         1
+
+   Chip area for module '$paramod$954600d312a820d4b282603fd4f7941b8327fd3b\ui_pointer_plus_expr_FU': 855.820800
+
+=== $paramod$9b623c32e657e98e8c0ad109025014cb68c06d62\register_SE ===
+
+   Number of wires:                  8
+   Number of wire bits:             11
+   Number of public wires:           6
+   Number of public wire bits:       9
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     sky130_fd_sc_hd__dfxtp_1        2
+     sky130_fd_sc_hd__mux2_1         2
+
+   Chip area for module '$paramod$9b623c32e657e98e8c0ad109025014cb68c06d62\register_SE': 62.560000
+
+=== $paramod$a14ab04785bd4fc3bd09a07c9a6977c20bb0b142\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$a8ba4303ab2ab1377883d0904d612ecd84e6bc69\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$af05bcd9fbaef4c73f1f976e99e22e8f5d51bf81\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$b0b63a608f8ff13f57533132ae679045f11a487a\UUdata_converter_FU ===
+
+   Number of wires:                  2
+   Number of wire bits:             33
+   Number of public wires:           2
+   Number of public wire bits:      33
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$b4ecc811071112dd951612adc0921823e8210187\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$bb888dca39aca7be47862f86cbddea435c8f5fef\bambu_mem_adapter ===
+
+   Number of wires:                 39
+   Number of wire bits:            264
+   Number of public wires:          17
+   Number of public wire bits:     242
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     sky130_fd_sc_hd__a21oi_1        1
+     sky130_fd_sc_hd__a31o_1         1
+     sky130_fd_sc_hd__and2_0         2
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__clkinv_1       2
+     sky130_fd_sc_hd__dfxtp_1        2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__nand2_1        1
+     sky130_fd_sc_hd__nand4_1        1
+     sky130_fd_sc_hd__nor2_1         6
+     sky130_fd_sc_hd__nor3_1         1
+     sky130_fd_sc_hd__nor4_1         6
+     sky130_fd_sc_hd__o21ai_0        4
+     sky130_fd_sc_hd__o22ai_1        1
+
+   Chip area for module '$paramod$bb888dca39aca7be47862f86cbddea435c8f5fef\bambu_mem_adapter': 187.680000
+
+=== $paramod$bd3cad443e60ffddd48d8616497e4398c9206b2f\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$bf281d266350d62c155b4b44a129ff425be08996\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$c39463a5e329c1d73cf408bbc0cd8ca9346b920b\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$c534c0c43cc6209a7910b638536476900ef70928\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$cd1d19e6ac759591cfc2441232165de105ab5ca8\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:             30
+   Number of public wires:           1
+   Number of public wire bits:      30
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$d078e210fd69251e8976144b7c107ad2b612cd39\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$d2229631ece225c992962869f69af4e0a4a1dc57\ui_mult_expr_FU ===
+
+   Number of wires:               2156
+   Number of wire bits:           2249
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2184
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21boi_0       2
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21oi_1       61
+     sky130_fd_sc_hd__a22o_1         4
+     sky130_fd_sc_hd__a22oi_1      119
+     sky130_fd_sc_hd__a31oi_1       49
+     sky130_fd_sc_hd__a32oi_1        1
+     sky130_fd_sc_hd__and2_0        38
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__and4_1        90
+     sky130_fd_sc_hd__clkinv_1      36
+     sky130_fd_sc_hd__lpflow_inputiso1p_1     10
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     80
+     sky130_fd_sc_hd__maj3_1       222
+     sky130_fd_sc_hd__nand2_1      335
+     sky130_fd_sc_hd__nand2b_1      20
+     sky130_fd_sc_hd__nand3_1       10
+     sky130_fd_sc_hd__nand4_1       35
+     sky130_fd_sc_hd__nor2_1       174
+     sky130_fd_sc_hd__nor2b_1        8
+     sky130_fd_sc_hd__nor3_1        35
+     sky130_fd_sc_hd__nor4_1         1
+     sky130_fd_sc_hd__nor4b_1        2
+     sky130_fd_sc_hd__o21a_1        40
+     sky130_fd_sc_hd__o21ai_0       41
+     sky130_fd_sc_hd__o21ba_1        2
+     sky130_fd_sc_hd__o21bai_1      12
+     sky130_fd_sc_hd__o311ai_0       1
+     sky130_fd_sc_hd__o31ai_1        1
+     sky130_fd_sc_hd__o32a_1         1
+     sky130_fd_sc_hd__or3_1          4
+     sky130_fd_sc_hd__or4b_1         2
+     sky130_fd_sc_hd__xnor2_1      345
+     sky130_fd_sc_hd__xnor3_1       42
+     sky130_fd_sc_hd__xor2_1       290
+     sky130_fd_sc_hd__xor3_1        68
+
+   Chip area for module '$paramod$d2229631ece225c992962869f69af4e0a4a1dc57\ui_mult_expr_FU': 16898.707200
+
+=== $paramod$ec356b937b05f660eda2443f4f9fe2045cc65449\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$ecab3637654a61270fa44fd07a178e6bf9b439e0\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              4
+   Number of public wires:           1
+   Number of public wire bits:       4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$f0799ee500c44b0234b58c716617b1bee8275c75\ui_lt_expr_FU ===
+
+   Number of wires:                 19
+   Number of wire bits:             52
+   Number of public wires:           3
+   Number of public wire bits:      36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 17
+     sky130_fd_sc_hd__a211oi_1       1
+     sky130_fd_sc_hd__clkinv_1       1
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__nand2_1        1
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand4_1        2
+     sky130_fd_sc_hd__nor2_1         1
+     sky130_fd_sc_hd__nor3_1         1
+     sky130_fd_sc_hd__nor4_1         6
+     sky130_fd_sc_hd__o221ai_1       1
+
+   Chip area for module '$paramod$f0799ee500c44b0234b58c716617b1bee8275c75\ui_lt_expr_FU': 101.347200
+
+=== $paramod$f0ee684a1967aa630655d717f24764bc9632bc11\ui_bit_ior_expr_FU ===
+
+   Number of wires:                  3
+   Number of wire bits:             64
+   Number of public wires:           3
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      2
+
+   Chip area for module '$paramod$f0ee684a1967aa630655d717f24764bc9632bc11\ui_bit_ior_expr_FU': 12.512000
+
+=== $paramod$f5001a04e7728062cecd752a8b6040626a3599c7\constant_value ===
+
+   Number of wires:                  1
+   Number of wire bits:              5
+   Number of public wires:           1
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\UUdata_converter_FU ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\flipflop_AR ===
+
+   Number of wires:                  5
+   Number of wire bits:              5
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     sky130_fd_sc_hd__dfrtp_1        1
+
+   Chip area for module '$paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\flipflop_AR': 25.024000
+
+=== $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\lut_expr_FU ===
+
+   Number of wires:                 15
+   Number of wire bits:             29
+   Number of public wires:          13
+   Number of public wire bits:      27
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     sky130_fd_sc_hd__nor4_1         1
+     sky130_fd_sc_hd__or3b_1         1
+     sky130_fd_sc_hd__or4_1          1
+
+   Chip area for module '$paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\lut_expr_FU': 22.521600
+
+=== $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_SE ===
+
+   Number of wires:                  7
+   Number of wire bits:              7
+   Number of public wires:           6
+   Number of public wire bits:       6
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     sky130_fd_sc_hd__dfxtp_1        1
+     sky130_fd_sc_hd__mux2_1         1
+
+   Chip area for module '$paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_SE': 31.280000
+
+=== $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_STD ===
+
+   Number of wires:                  6
+   Number of wire bits:              6
+   Number of public wires:           6
+   Number of public wire bits:       6
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     sky130_fd_sc_hd__dfxtp_1        1
+
+   Chip area for module '$paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_STD': 20.019200
+
+=== $paramod\accel_ex_controller\DMEM_BYTES=s32'00000000000000000000010000000000 ===
+
+   Number of wires:                672
+   Number of wire bits:           1124
+   Number of public wires:          33
+   Number of public wire bits:     485
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                848
+     sky130_fd_sc_hd__a211oi_1       1
+     sky130_fd_sc_hd__a21o_1         2
+     sky130_fd_sc_hd__a21oi_1       17
+     sky130_fd_sc_hd__a22o_1         1
+     sky130_fd_sc_hd__a22oi_1        4
+     sky130_fd_sc_hd__a2bb2oi_1      1
+     sky130_fd_sc_hd__a31oi_1        4
+     sky130_fd_sc_hd__a32o_1         3
+     sky130_fd_sc_hd__and2_0         5
+     sky130_fd_sc_hd__and3_1         4
+     sky130_fd_sc_hd__and4_1         1
+     sky130_fd_sc_hd__clkinv_1     187
+     sky130_fd_sc_hd__dfrtp_1      169
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      1
+     sky130_fd_sc_hd__mux2_1        85
+     sky130_fd_sc_hd__nand2_1      202
+     sky130_fd_sc_hd__nand2b_1       3
+     sky130_fd_sc_hd__nand3_1        5
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nand4_1       47
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1        23
+     sky130_fd_sc_hd__nor2b_1        1
+     sky130_fd_sc_hd__nor3_1         6
+     sky130_fd_sc_hd__nor4_1        26
+     sky130_fd_sc_hd__nor4b_1        1
+     sky130_fd_sc_hd__o21a_1         2
+     sky130_fd_sc_hd__o21ai_0       35
+     sky130_fd_sc_hd__o311ai_0       2
+     sky130_fd_sc_hd__o31ai_1        3
+     sky130_fd_sc_hd__o41ai_1        1
+     sky130_fd_sc_hd__or4_1          2
+
+   Chip area for module '$paramod\accel_ex_controller\DMEM_BYTES=s32'00000000000000000000010000000000': 7842.521600
+
+=== $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'0 ===
+
+   Number of wires:                  1
+   Number of wire bits:              1
+   Number of public wires:           1
+   Number of public wire bits:       1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'1 ===
+
+   Number of wires:                  1
+   Number of wire bits:              1
+   Number of public wires:           1
+   Number of public wire bits:       1
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== $paramod\dual_port_data_memory\WORDS=s32'00000000000000000000000100000000 ===
+
+   Number of wires:              26959
+   Number of wire bits:          35101
+   Number of public wires:         271
+   Number of public wire bits:    8413
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              34944
+     sky130_fd_sc_hd__a2111o_1       1
+     sky130_fd_sc_hd__a21oi_1     1024
+     sky130_fd_sc_hd__a222oi_1    1024
+     sky130_fd_sc_hd__and2_0         4
+     sky130_fd_sc_hd__clkinv_1       1
+     sky130_fd_sc_hd__dfxtp_1     8224
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      6
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     12
+     sky130_fd_sc_hd__mux2_1     16384
+     sky130_fd_sc_hd__mux4_2      4096
+     sky130_fd_sc_hd__nand2_1     1319
+     sky130_fd_sc_hd__nand2b_1      17
+     sky130_fd_sc_hd__nand3_1        6
+     sky130_fd_sc_hd__nand4_1     1024
+     sky130_fd_sc_hd__nor2_1       357
+     sky130_fd_sc_hd__nor4_1       256
+     sky130_fd_sc_hd__o2111ai_1      1
+     sky130_fd_sc_hd__o21a_1        32
+     sky130_fd_sc_hd__o21ai_0     1024
+     sky130_fd_sc_hd__o22ai_1       96
+     sky130_fd_sc_hd__o31a_1        32
+     sky130_fd_sc_hd__or4_1          1
+     sky130_fd_sc_hd__xnor2_1        2
+     sky130_fd_sc_hd__xor2_1         1
+
+   Chip area for module '$paramod\dual_port_data_memory\WORDS=s32'00000000000000000000000100000000': 477634.339200
+
+=== $paramod\read_cond_FU\BITSIZE_in1=s32'00000000000000000000000000000001 ===
+
+   Number of wires:                  2
+   Number of wire bits:              2
+   Number of public wires:           2
+   Number of public wire bits:       2
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+=== _dot_product ===
+
+   Number of wires:                145
+   Number of wire bits:            434
+   Number of public wires:         145
+   Number of public wire bits:     434
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\flipflop_AR      1
+     controller_dot_product          1
+     datapath_dot_product            1
+
+   Area for cell type \datapath_dot_product is unknown!
+   Area for cell type \controller_dot_product is unknown!
+   Area for cell type $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\flipflop_AR is unknown!
+
+=== alu ===
+
+   Number of wires:                979
+   Number of wire bits:           1075
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1007
+     sky130_fd_sc_hd__a2111oi_0      1
+     sky130_fd_sc_hd__a211o_1        2
+     sky130_fd_sc_hd__a211oi_1      13
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21boi_0       5
+     sky130_fd_sc_hd__a21o_1        14
+     sky130_fd_sc_hd__a21oi_1      163
+     sky130_fd_sc_hd__a221o_1        3
+     sky130_fd_sc_hd__a221oi_1       3
+     sky130_fd_sc_hd__a22o_1         1
+     sky130_fd_sc_hd__a22oi_1        2
+     sky130_fd_sc_hd__a311o_1        1
+     sky130_fd_sc_hd__a311oi_1       3
+     sky130_fd_sc_hd__a31o_1         2
+     sky130_fd_sc_hd__a31oi_1        8
+     sky130_fd_sc_hd__and2_0         3
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__clkinv_1      24
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     28
+     sky130_fd_sc_hd__maj3_1        33
+     sky130_fd_sc_hd__mux2_1        14
+     sky130_fd_sc_hd__mux2i_1       30
+     sky130_fd_sc_hd__mux4_2         6
+     sky130_fd_sc_hd__nand2_1      152
+     sky130_fd_sc_hd__nand2b_1      15
+     sky130_fd_sc_hd__nand3_1       35
+     sky130_fd_sc_hd__nand4_1        4
+     sky130_fd_sc_hd__nand4b_1       2
+     sky130_fd_sc_hd__nor2_1       106
+     sky130_fd_sc_hd__nor2b_1        5
+     sky130_fd_sc_hd__nor3_1        22
+     sky130_fd_sc_hd__nor4_1         6
+     sky130_fd_sc_hd__o2111ai_1      5
+     sky130_fd_sc_hd__o211ai_1      19
+     sky130_fd_sc_hd__o21a_1         4
+     sky130_fd_sc_hd__o21ai_0      175
+     sky130_fd_sc_hd__o21bai_1       3
+     sky130_fd_sc_hd__o221ai_1      12
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1        7
+     sky130_fd_sc_hd__o311ai_0       3
+     sky130_fd_sc_hd__o31ai_1        3
+     sky130_fd_sc_hd__or3_1          8
+     sky130_fd_sc_hd__or4_1          7
+     sky130_fd_sc_hd__xnor2_1       30
+     sky130_fd_sc_hd__xor2_1        20
+
+   Chip area for module '\alu': 5823.084800
+
+=== branch_unit ===
+
+   Number of wires:                116
+   Number of wire bits:            180
+   Number of public wires:           5
+   Number of public wire bits:      69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                112
+     sky130_fd_sc_hd__a2111o_1       1
+     sky130_fd_sc_hd__a2111oi_0      1
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21oi_1        8
+     sky130_fd_sc_hd__a221o_1        1
+     sky130_fd_sc_hd__a221oi_1       2
+     sky130_fd_sc_hd__a31oi_1        1
+     sky130_fd_sc_hd__clkinv_1      16
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__maj3_1         1
+     sky130_fd_sc_hd__nand2_1        4
+     sky130_fd_sc_hd__nand2b_1       4
+     sky130_fd_sc_hd__nand3_1        2
+     sky130_fd_sc_hd__nand3b_1      10
+     sky130_fd_sc_hd__nand4_1        1
+     sky130_fd_sc_hd__nor2_1         3
+     sky130_fd_sc_hd__nor3_1         2
+     sky130_fd_sc_hd__nor3b_1        7
+     sky130_fd_sc_hd__nor4_1         2
+     sky130_fd_sc_hd__o21ai_0        8
+     sky130_fd_sc_hd__o221a_1        2
+     sky130_fd_sc_hd__o221ai_1       3
+     sky130_fd_sc_hd__or3_1          1
+     sky130_fd_sc_hd__xnor2_1       15
+     sky130_fd_sc_hd__xor2_1        14
+
+   Chip area for module '\branch_unit': 750.720000
+
+=== control_unit ===
+
+   Number of wires:                 64
+   Number of wire bits:             85
+   Number of public wires:          17
+   Number of public wire bits:      38
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 66
+     sky130_fd_sc_hd__a211o_1        1
+     sky130_fd_sc_hd__a211oi_1       2
+     sky130_fd_sc_hd__a21oi_1        1
+     sky130_fd_sc_hd__a311o_1        1
+     sky130_fd_sc_hd__a31o_1         1
+     sky130_fd_sc_hd__a31oi_1        2
+     sky130_fd_sc_hd__and2_0         1
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__and3b_1        2
+     sky130_fd_sc_hd__clkinv_1       2
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__nand2_1        6
+     sky130_fd_sc_hd__nand2b_1       2
+     sky130_fd_sc_hd__nand3_1        3
+     sky130_fd_sc_hd__nand3b_1       2
+     sky130_fd_sc_hd__nand4_1        3
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nand4bb_1      1
+     sky130_fd_sc_hd__nor2_1         6
+     sky130_fd_sc_hd__nor3_1         6
+     sky130_fd_sc_hd__nor3b_1        3
+     sky130_fd_sc_hd__nor4_1         3
+     sky130_fd_sc_hd__nor4bb_1       1
+     sky130_fd_sc_hd__o2111ai_1      2
+     sky130_fd_sc_hd__o211ai_1       1
+     sky130_fd_sc_hd__o21ai_0        3
+     sky130_fd_sc_hd__or3_1          2
+     sky130_fd_sc_hd__or4_1          1
+     sky130_fd_sc_hd__or4b_1         2
+
+   Chip area for module '\control_unit': 410.393600
+
+=== controller_dot_product ===
+
+   Number of wires:                272
+   Number of wire bits:            309
+   Number of public wires:         128
+   Number of public wire bits:     165
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                230
+     sky130_fd_sc_hd__a31oi_1        1
+     sky130_fd_sc_hd__and2_0        34
+     sky130_fd_sc_hd__and3_1         4
+     sky130_fd_sc_hd__clkinv_1       3
+     sky130_fd_sc_hd__dfxtp_1       38
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      6
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      4
+     sky130_fd_sc_hd__nand2_1        3
+     sky130_fd_sc_hd__nand2b_1       4
+     sky130_fd_sc_hd__nand3_1       12
+     sky130_fd_sc_hd__nand3b_1      33
+     sky130_fd_sc_hd__nand4_1        3
+     sky130_fd_sc_hd__nand4b_1       4
+     sky130_fd_sc_hd__nor2_1        22
+     sky130_fd_sc_hd__nor3_1         5
+     sky130_fd_sc_hd__nor4_1        51
+     sky130_fd_sc_hd__o21a_1         1
+     sky130_fd_sc_hd__or3_1          2
+
+   Chip area for module '\controller_dot_product': 1923.094400
+
+=== datapath_dot_product ===
+
+   Number of wires:                399
+   Number of wire bits:           4409
+   Number of public wires:         399
+   Number of public wire bits:    4409
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                253
+     $paramod$03387698bbaa723118bd005ad0c0da850a18f958\ui_eq_expr_FU      1
+     $paramod$0cf4e1451774bb1d0b8af1650912819bb1fcfd58\ui_lshift_expr_FU      2
+     $paramod$10d669d14f4cd518cfcf7d6ea78907c8cdb81bb4\constant_value      1
+     $paramod$1244ffb1f73da70fb702c665a122c4b1666378e6\ui_plus_expr_FU      2
+     $paramod$16b7500519c8921ffd38478a94638e1d10737251\ui_extract_bit_expr_FU      4
+     $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_SE      2
+     $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_STD     11
+     $paramod$1fd0e38750a5f72c89ce6106cc587a2407ccd4ab\constant_value      1
+     $paramod$200ec4a854461caeb2edc6095273b5b851bbfbdb\constant_value      1
+     $paramod$2116ef1e45d0bcadf0761ca17ae79ec7d5d349c0\ui_bit_ior_expr_FU      1
+     $paramod$218549e42a0a94e821da23fc3388020f1634c727\ui_extract_bit_expr_FU      2
+     $paramod$22e2baa4a1bf20aebea83f63469185c3c8c7547b\constant_value      1
+     $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\UUdata_converter_FU      1
+     $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_SE     19
+     $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_STD     16
+     $paramod$30e7708cc2366d0393e38e123243fd20ff5e7bd2\constant_value      1
+     $paramod$312f50ee7a197dab9ca53afcdadf6e6773f95b9b\constant_value      1
+     $paramod$31377c15e065a4408eb9d0409cb4778b9f7b4bc1\constant_value      1
+     $paramod$331ba3603dde71c313e8d9f56948a8d8b7c3c92f\ui_extract_bit_expr_FU      8
+     $paramod$338d1c85e5382ec569bc3792466a7593effd3a9d\constant_value      1
+     $paramod$33b76ea897c434d41a1c3104865da18363d93427\constant_value      1
+     $paramod$377dfa95f9152ea67c5616f95e3d8049e52c4e1c\constant_value      1
+     $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_bit_and_expr_FU      1
+     $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_plus_expr_FU      1
+     $paramod$4a1dfdfacf1e4658251c3c91344399091344e8db\ui_plus_expr_FU      2
+     $paramod$54f00274f92b2b795a3e79807c3e61404d6d0442\UUdata_converter_FU      1
+     $paramod$5512c8d5d0208d18a7577f0fd00de293bab8c927\constant_value      1
+     $paramod$5b0ae83409daf22aeb2f245975e9e43d2640eb91\ui_extract_bit_expr_FU      2
+     $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\MUX_GATE     19
+     $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\ui_plus_expr_FU      3
+     $paramod$5fe6716c790dca69ba7ef3ceff3fd0c9ec76d9ca\ui_ternary_plus_expr_FU      1
+     $paramod$66c0207b5a0b70b5030f7d7d4545997cc4f9d9f3\constant_value      1
+     $paramod$68e21b922d35df422b8637e461c9b16753d90a1f\constant_value      1
+     $paramod$6e37fe2f223807473d4ae6b034d13e94d074c07c\constant_value      1
+     $paramod$73ab725424f4bad1eb913ed04da21bea756be682\constant_value      1
+     $paramod$7840f9638e6b04fa94b2e3fce20f1aa7cd785734\constant_value      1
+     $paramod$794de6657b80a5e3cea3f9b63021a2161580e07c\ui_extract_bit_expr_FU     16
+     $paramod$854f183d5f6ab9c88a191025a56c8ffe9757a339\ui_eq_expr_FU      1
+     $paramod$880e72277719dce82ff3a3589294635d22ef51b6\lut_expr_FU      5
+     $paramod$8a01078a8f379acae9563ec7f228672db0a8c759\constant_value      1
+     $paramod$8ad395c14b20d875357cfab78f86438257268c25\constant_value      1
+     $paramod$8eef565c484191fa60acc9219d0dbf17a8049f5d\constant_value      1
+     $paramod$907ad41a7ffefb88ad581288bdf3f19a35842f27\ui_bit_and_expr_FU      1
+     $paramod$91b424f87690e76c372bbf87351580a7fb14217e\BMEMORY_CTRL      1
+     $paramod$93a0c8d7101c049bfb20b4b27c4dd338c5eab10e\ui_lshift_expr_FU      8
+     $paramod$94418b2aa8ddf62a94da5a2c314c13e2a575fb84\ui_rshift_expr_FU      6
+     $paramod$94d5232d573a4c6d621ced99a30da0de27cdfecb\constant_value      1
+     $paramod$954600d312a820d4b282603fd4f7941b8327fd3b\ui_pointer_plus_expr_FU     10
+     $paramod$9b623c32e657e98e8c0ad109025014cb68c06d62\register_SE      1
+     $paramod$a14ab04785bd4fc3bd09a07c9a6977c20bb0b142\constant_value      1
+     $paramod$a8ba4303ab2ab1377883d0904d612ecd84e6bc69\constant_value      1
+     $paramod$af05bcd9fbaef4c73f1f976e99e22e8f5d51bf81\constant_value      1
+     $paramod$b0b63a608f8ff13f57533132ae679045f11a487a\UUdata_converter_FU      1
+     $paramod$b4ecc811071112dd951612adc0921823e8210187\constant_value      1
+     $paramod$bd3cad443e60ffddd48d8616497e4398c9206b2f\constant_value      1
+     $paramod$bf281d266350d62c155b4b44a129ff425be08996\constant_value      1
+     $paramod$c39463a5e329c1d73cf408bbc0cd8ca9346b920b\constant_value      1
+     $paramod$c534c0c43cc6209a7910b638536476900ef70928\constant_value      1
+     $paramod$cd1d19e6ac759591cfc2441232165de105ab5ca8\constant_value      1
+     $paramod$d078e210fd69251e8976144b7c107ad2b612cd39\constant_value      1
+     $paramod$d2229631ece225c992962869f69af4e0a4a1dc57\ui_mult_expr_FU      5
+     $paramod$ec356b937b05f660eda2443f4f9fe2045cc65449\constant_value      1
+     $paramod$ecab3637654a61270fa44fd07a178e6bf9b439e0\constant_value      1
+     $paramod$f0799ee500c44b0234b58c716617b1bee8275c75\ui_lt_expr_FU      1
+     $paramod$f0ee684a1967aa630655d717f24764bc9632bc11\ui_bit_ior_expr_FU      2
+     $paramod$f5001a04e7728062cecd752a8b6040626a3599c7\constant_value      1
+     $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\UUdata_converter_FU      5
+     $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\lut_expr_FU      3
+     $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_SE     30
+     $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_STD     18
+     $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'0      1
+     $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'1      1
+     $paramod\read_cond_FU\BITSIZE_in1=s32'00000000000000000000000000000001      5
+
+   Area for cell type $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_STD is unknown!
+   Area for cell type $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_SE is unknown!
+   Area for cell type $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_STD is unknown!
+   Area for cell type $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_SE is unknown!
+   Area for cell type $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_STD is unknown!
+   Area for cell type $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_SE is unknown!
+   Area for cell type $paramod$9b623c32e657e98e8c0ad109025014cb68c06d62\register_SE is unknown!
+   Area for cell type $paramod$880e72277719dce82ff3a3589294635d22ef51b6\lut_expr_FU is unknown!
+   Area for cell type $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\lut_expr_FU is unknown!
+   Area for cell type $paramod$794de6657b80a5e3cea3f9b63021a2161580e07c\ui_extract_bit_expr_FU is unknown!
+   Area for cell type $paramod$331ba3603dde71c313e8d9f56948a8d8b7c3c92f\ui_extract_bit_expr_FU is unknown!
+   Area for cell type $paramod$16b7500519c8921ffd38478a94638e1d10737251\ui_extract_bit_expr_FU is unknown!
+   Area for cell type $paramod$218549e42a0a94e821da23fc3388020f1634c727\ui_extract_bit_expr_FU is unknown!
+   Area for cell type $paramod$5b0ae83409daf22aeb2f245975e9e43d2640eb91\ui_extract_bit_expr_FU is unknown!
+   Area for cell type $paramod$93a0c8d7101c049bfb20b4b27c4dd338c5eab10e\ui_lshift_expr_FU is unknown!
+   Area for cell type $paramod$4a1dfdfacf1e4658251c3c91344399091344e8db\ui_plus_expr_FU is unknown!
+   Area for cell type $paramod$94418b2aa8ddf62a94da5a2c314c13e2a575fb84\ui_rshift_expr_FU is unknown!
+   Area for cell type $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_plus_expr_FU is unknown!
+   Area for cell type $paramod$854f183d5f6ab9c88a191025a56c8ffe9757a339\ui_eq_expr_FU is unknown!
+   Area for cell type $paramod$0cf4e1451774bb1d0b8af1650912819bb1fcfd58\ui_lshift_expr_FU is unknown!
+   Area for cell type $paramod$03387698bbaa723118bd005ad0c0da850a18f958\ui_eq_expr_FU is unknown!
+   Area for cell type $paramod$f0799ee500c44b0234b58c716617b1bee8275c75\ui_lt_expr_FU is unknown!
+   Area for cell type $paramod\read_cond_FU\BITSIZE_in1=s32'00000000000000000000000000000001 is unknown!
+   Area for cell type $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\UUdata_converter_FU is unknown!
+   Area for cell type $paramod$1244ffb1f73da70fb702c665a122c4b1666378e6\ui_plus_expr_FU is unknown!
+   Area for cell type $paramod$954600d312a820d4b282603fd4f7941b8327fd3b\ui_pointer_plus_expr_FU is unknown!
+   Area for cell type $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_bit_and_expr_FU is unknown!
+   Area for cell type $paramod$d2229631ece225c992962869f69af4e0a4a1dc57\ui_mult_expr_FU is unknown!
+   Area for cell type $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\ui_plus_expr_FU is unknown!
+   Area for cell type $paramod$f0ee684a1967aa630655d717f24764bc9632bc11\ui_bit_ior_expr_FU is unknown!
+   Area for cell type $paramod$2116ef1e45d0bcadf0761ca17ae79ec7d5d349c0\ui_bit_ior_expr_FU is unknown!
+   Area for cell type $paramod$5fe6716c790dca69ba7ef3ceff3fd0c9ec76d9ca\ui_ternary_plus_expr_FU is unknown!
+   Area for cell type $paramod$907ad41a7ffefb88ad581288bdf3f19a35842f27\ui_bit_and_expr_FU is unknown!
+   Area for cell type $paramod$54f00274f92b2b795a3e79807c3e61404d6d0442\UUdata_converter_FU is unknown!
+   Area for cell type $paramod$b0b63a608f8ff13f57533132ae679045f11a487a\UUdata_converter_FU is unknown!
+   Area for cell type $paramod$8ad395c14b20d875357cfab78f86438257268c25\constant_value is unknown!
+   Area for cell type $paramod$d078e210fd69251e8976144b7c107ad2b612cd39\constant_value is unknown!
+   Area for cell type $paramod$7840f9638e6b04fa94b2e3fce20f1aa7cd785734\constant_value is unknown!
+   Area for cell type $paramod$a8ba4303ab2ab1377883d0904d612ecd84e6bc69\constant_value is unknown!
+   Area for cell type $paramod$c39463a5e329c1d73cf408bbc0cd8ca9346b920b\constant_value is unknown!
+   Area for cell type $paramod$8a01078a8f379acae9563ec7f228672db0a8c759\constant_value is unknown!
+   Area for cell type $paramod$cd1d19e6ac759591cfc2441232165de105ab5ca8\constant_value is unknown!
+   Area for cell type $paramod$5512c8d5d0208d18a7577f0fd00de293bab8c927\constant_value is unknown!
+   Area for cell type $paramod$73ab725424f4bad1eb913ed04da21bea756be682\constant_value is unknown!
+   Area for cell type $paramod$ecab3637654a61270fa44fd07a178e6bf9b439e0\constant_value is unknown!
+   Area for cell type $paramod$ec356b937b05f660eda2443f4f9fe2045cc65449\constant_value is unknown!
+   Area for cell type $paramod$338d1c85e5382ec569bc3792466a7593effd3a9d\constant_value is unknown!
+   Area for cell type $paramod$66c0207b5a0b70b5030f7d7d4545997cc4f9d9f3\constant_value is unknown!
+   Area for cell type $paramod$68e21b922d35df422b8637e461c9b16753d90a1f\constant_value is unknown!
+   Area for cell type $paramod$377dfa95f9152ea67c5616f95e3d8049e52c4e1c\constant_value is unknown!
+   Area for cell type $paramod$bf281d266350d62c155b4b44a129ff425be08996\constant_value is unknown!
+   Area for cell type $paramod$b4ecc811071112dd951612adc0921823e8210187\constant_value is unknown!
+   Area for cell type $paramod$10d669d14f4cd518cfcf7d6ea78907c8cdb81bb4\constant_value is unknown!
+   Area for cell type $paramod$33b76ea897c434d41a1c3104865da18363d93427\constant_value is unknown!
+   Area for cell type $paramod$af05bcd9fbaef4c73f1f976e99e22e8f5d51bf81\constant_value is unknown!
+   Area for cell type $paramod$a14ab04785bd4fc3bd09a07c9a6977c20bb0b142\constant_value is unknown!
+   Area for cell type $paramod$31377c15e065a4408eb9d0409cb4778b9f7b4bc1\constant_value is unknown!
+   Area for cell type $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'1 is unknown!
+   Area for cell type $paramod$6e37fe2f223807473d4ae6b034d13e94d074c07c\constant_value is unknown!
+   Area for cell type $paramod$f5001a04e7728062cecd752a8b6040626a3599c7\constant_value is unknown!
+   Area for cell type $paramod$bd3cad443e60ffddd48d8616497e4398c9206b2f\constant_value is unknown!
+   Area for cell type $paramod$c534c0c43cc6209a7910b638536476900ef70928\constant_value is unknown!
+   Area for cell type $paramod$94d5232d573a4c6d621ced99a30da0de27cdfecb\constant_value is unknown!
+   Area for cell type $paramod$1fd0e38750a5f72c89ce6106cc587a2407ccd4ab\constant_value is unknown!
+   Area for cell type $paramod$22e2baa4a1bf20aebea83f63469185c3c8c7547b\constant_value is unknown!
+   Area for cell type $paramod$200ec4a854461caeb2edc6095273b5b851bbfbdb\constant_value is unknown!
+   Area for cell type $paramod$30e7708cc2366d0393e38e123243fd20ff5e7bd2\constant_value is unknown!
+   Area for cell type $paramod$312f50ee7a197dab9ca53afcdadf6e6773f95b9b\constant_value is unknown!
+   Area for cell type $paramod$8eef565c484191fa60acc9219d0dbf17a8049f5d\constant_value is unknown!
+   Area for cell type $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'0 is unknown!
+   Area for cell type $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\UUdata_converter_FU is unknown!
+   Area for cell type $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\MUX_GATE is unknown!
+   Area for cell type $paramod$91b424f87690e76c372bbf87351580a7fb14217e\BMEMORY_CTRL is unknown!
+
+=== dot_product ===
+
+   Number of wires:                 16
+   Number of wire bits:            269
+   Number of public wires:          16
+   Number of public wire bits:     269
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\ui_view_convert_expr_FU      1
+     _dot_product                    1
+
+   Area for cell type \_dot_product is unknown!
+   Area for cell type $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\ui_view_convert_expr_FU is unknown!
+
+=== immediate_generator ===
+
+   Number of wires:                 28
+   Number of wire bits:             92
+   Number of public wires:           3
+   Number of public wire bits:      67
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 57
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21o_1         9
+     sky130_fd_sc_hd__a21oi_1        1
+     sky130_fd_sc_hd__a22o_1         4
+     sky130_fd_sc_hd__a32oi_1        1
+     sky130_fd_sc_hd__and2_0         8
+     sky130_fd_sc_hd__clkinv_1      11
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
+     sky130_fd_sc_hd__nand2_1        2
+     sky130_fd_sc_hd__nand3_1        2
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nor2_1         2
+     sky130_fd_sc_hd__nor3b_1        1
+     sky130_fd_sc_hd__o21ai_0       12
+     sky130_fd_sc_hd__o41ai_1        1
+
+   Chip area for module '\immediate_generator': 332.819200
+
+=== instruction_memory ===
+
+   Number of wires:                 71
+   Number of wire bits:            164
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 89
+     sky130_fd_sc_hd__a2111oi_0      2
+     sky130_fd_sc_hd__a211o_1        1
+     sky130_fd_sc_hd__a211oi_1       6
+     sky130_fd_sc_hd__a21boi_0       2
+     sky130_fd_sc_hd__a21o_1         6
+     sky130_fd_sc_hd__a21oi_1       15
+     sky130_fd_sc_hd__a311o_1        1
+     sky130_fd_sc_hd__a32oi_1        1
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__and3b_1        1
+     sky130_fd_sc_hd__clkinv_1       3
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      3
+     sky130_fd_sc_hd__nand2_1        6
+     sky130_fd_sc_hd__nand2b_1       4
+     sky130_fd_sc_hd__nand3_1        4
+     sky130_fd_sc_hd__nand3b_1       2
+     sky130_fd_sc_hd__nor2_1         9
+     sky130_fd_sc_hd__nor3_1         5
+     sky130_fd_sc_hd__nor4_1         2
+     sky130_fd_sc_hd__o211ai_1       1
+     sky130_fd_sc_hd__o21a_1         2
+     sky130_fd_sc_hd__o21ai_0        6
+     sky130_fd_sc_hd__o31ai_1        1
+     sky130_fd_sc_hd__or3_1          1
+     sky130_fd_sc_hd__or3b_1         2
+     sky130_fd_sc_hd__xor2_1         1
+
+   Chip area for module '\instruction_memory': 523.001600
+
+=== program_counter ===
+
+   Number of wires:                 36
+   Number of wire bits:             98
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 64
+     sky130_fd_sc_hd__dfxtp_1       32
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     32
+
+   Chip area for module '\program_counter': 840.806400
+
+=== register_file ===
+
+   Number of wires:               1934
+   Number of wire bits:           3031
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2981
+     sky130_fd_sc_hd__a211oi_1      64
+     sky130_fd_sc_hd__a22o_1       992
+     sky130_fd_sc_hd__a41oi_1        4
+     sky130_fd_sc_hd__clkinv_1       2
+     sky130_fd_sc_hd__dfxtp_1     1024
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     32
+     sky130_fd_sc_hd__mux2i_1       64
+     sky130_fd_sc_hd__mux4_2       640
+     sky130_fd_sc_hd__nand2_1        2
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand3_1        1
+     sky130_fd_sc_hd__nand3b_1       3
+     sky130_fd_sc_hd__nand4_1        3
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nand4bb_1      2
+     sky130_fd_sc_hd__nor2_1        46
+     sky130_fd_sc_hd__nor3_1         3
+     sky130_fd_sc_hd__nor3b_1        1
+     sky130_fd_sc_hd__nor4_1        69
+     sky130_fd_sc_hd__o21a_1         7
+     sky130_fd_sc_hd__o31a_1         1
+     sky130_fd_sc_hd__o31ai_1        1
+     sky130_fd_sc_hd__or3_1          5
+     sky130_fd_sc_hd__or3b_1         3
+     sky130_fd_sc_hd__xnor2_1        8
+     sky130_fd_sc_hd__xor2_1         2
+
+   Chip area for module '\register_file': 45897.769600
+
+=== riscv_cpu ===
+
+   Number of wires:               1857
+   Number of wire bits:           3322
+   Number of public wires:         124
+   Number of public wire bits:    1589
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2490
+     $paramod$bb888dca39aca7be47862f86cbddea435c8f5fef\bambu_mem_adapter      1
+     $paramod\accel_ex_controller\DMEM_BYTES=s32'00000000000000000000010000000000      1
+     $paramod\dual_port_data_memory\WORDS=s32'00000000000000000000000100000000      1
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     dot_product                     1
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+     sky130_fd_sc_hd__a2111oi_0      1
+     sky130_fd_sc_hd__a211oi_1      35
+     sky130_fd_sc_hd__a21o_1         2
+     sky130_fd_sc_hd__a21oi_1      121
+     sky130_fd_sc_hd__a221o_1       15
+     sky130_fd_sc_hd__a221oi_1      34
+     sky130_fd_sc_hd__a222oi_1       8
+     sky130_fd_sc_hd__a22o_1       112
+     sky130_fd_sc_hd__a22oi_1       13
+     sky130_fd_sc_hd__a311oi_1       1
+     sky130_fd_sc_hd__a31oi_1        4
+     sky130_fd_sc_hd__a32o_1       163
+     sky130_fd_sc_hd__and2_0        23
+     sky130_fd_sc_hd__and3_1        19
+     sky130_fd_sc_hd__and4_1         3
+     sky130_fd_sc_hd__clkinv_1     494
+     sky130_fd_sc_hd__dfrtp_1      443
+     sky130_fd_sc_hd__dfstp_2        2
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      2
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     10
+     sky130_fd_sc_hd__maj3_1        59
+     sky130_fd_sc_hd__mux2_1        78
+     sky130_fd_sc_hd__mux2i_1       34
+     sky130_fd_sc_hd__mux4_2         1
+     sky130_fd_sc_hd__nand2_1      206
+     sky130_fd_sc_hd__nand2b_1       7
+     sky130_fd_sc_hd__nand3_1        8
+     sky130_fd_sc_hd__nand4_1        9
+     sky130_fd_sc_hd__nor2_1       179
+     sky130_fd_sc_hd__nor3_1        11
+     sky130_fd_sc_hd__nor4_1         4
+     sky130_fd_sc_hd__nor4b_1        2
+     sky130_fd_sc_hd__o21a_1         2
+     sky130_fd_sc_hd__o21ai_0      183
+     sky130_fd_sc_hd__o21bai_1       1
+     sky130_fd_sc_hd__o22ai_1        2
+     sky130_fd_sc_hd__o2bb2ai_1      1
+     sky130_fd_sc_hd__o311a_1        2
+     sky130_fd_sc_hd__o31a_1         1
+     sky130_fd_sc_hd__o31ai_1       21
+     sky130_fd_sc_hd__or3_1          5
+     sky130_fd_sc_hd__xnor2_1       71
+     sky130_fd_sc_hd__xor2_1        87
+
+   Area for cell type \alu is unknown!
+   Area for cell type \branch_unit is unknown!
+   Area for cell type \control_unit is unknown!
+   Area for cell type \immediate_generator is unknown!
+   Area for cell type \instruction_memory is unknown!
+   Area for cell type \program_counter is unknown!
+   Area for cell type \register_file is unknown!
+   Area for cell type \dot_product is unknown!
+   Area for cell type $paramod$bb888dca39aca7be47862f86cbddea435c8f5fef\bambu_mem_adapter is unknown!
+   Area for cell type $paramod\dual_port_data_memory\WORDS=s32'00000000000000000000000100000000 is unknown!
+   Area for cell type $paramod\accel_ex_controller\DMEM_BYTES=s32'00000000000000000000010000000000 is unknown!
+
+   Chip area for module '\riscv_cpu': 23596.380800
+
+=== design hierarchy ===
+
+   riscv_cpu                         1
+     $paramod$bb888dca39aca7be47862f86cbddea435c8f5fef\bambu_mem_adapter      1
+     $paramod\accel_ex_controller\DMEM_BYTES=s32'00000000000000000000010000000000      1
+     $paramod\dual_port_data_memory\WORDS=s32'00000000000000000000000100000000      1
+     alu                             1
+     branch_unit                     1
+     control_unit                    1
+     dot_product                     1
+       $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\ui_view_convert_expr_FU      1
+       _dot_product                  1
+         $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\flipflop_AR      1
+         controller_dot_product      1
+         datapath_dot_product        1
+           $paramod$03387698bbaa723118bd005ad0c0da850a18f958\ui_eq_expr_FU      1
+           $paramod$0cf4e1451774bb1d0b8af1650912819bb1fcfd58\ui_lshift_expr_FU      2
+           $paramod$10d669d14f4cd518cfcf7d6ea78907c8cdb81bb4\constant_value      1
+           $paramod$1244ffb1f73da70fb702c665a122c4b1666378e6\ui_plus_expr_FU      2
+           $paramod$16b7500519c8921ffd38478a94638e1d10737251\ui_extract_bit_expr_FU      4
+           $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_SE      2
+           $paramod$17ee67bc8ba965367dd31e1d72cca514ff6a5a4e\register_STD     11
+           $paramod$1fd0e38750a5f72c89ce6106cc587a2407ccd4ab\constant_value      1
+           $paramod$200ec4a854461caeb2edc6095273b5b851bbfbdb\constant_value      1
+           $paramod$2116ef1e45d0bcadf0761ca17ae79ec7d5d349c0\ui_bit_ior_expr_FU      1
+           $paramod$218549e42a0a94e821da23fc3388020f1634c727\ui_extract_bit_expr_FU      2
+           $paramod$22e2baa4a1bf20aebea83f63469185c3c8c7547b\constant_value      1
+           $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\UUdata_converter_FU      1
+           $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_SE     19
+           $paramod$2ffd7c677e7710ef2c2b2ae10f27557639ad878e\register_STD     16
+           $paramod$30e7708cc2366d0393e38e123243fd20ff5e7bd2\constant_value      1
+           $paramod$312f50ee7a197dab9ca53afcdadf6e6773f95b9b\constant_value      1
+           $paramod$31377c15e065a4408eb9d0409cb4778b9f7b4bc1\constant_value      1
+           $paramod$331ba3603dde71c313e8d9f56948a8d8b7c3c92f\ui_extract_bit_expr_FU      8
+           $paramod$338d1c85e5382ec569bc3792466a7593effd3a9d\constant_value      1
+           $paramod$33b76ea897c434d41a1c3104865da18363d93427\constant_value      1
+           $paramod$377dfa95f9152ea67c5616f95e3d8049e52c4e1c\constant_value      1
+           $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_bit_and_expr_FU      1
+           $paramod$41d8a1432fcaee703b1c8e8779a10148818e9a91\ui_plus_expr_FU      1
+           $paramod$4a1dfdfacf1e4658251c3c91344399091344e8db\ui_plus_expr_FU      2
+           $paramod$54f00274f92b2b795a3e79807c3e61404d6d0442\UUdata_converter_FU      1
+           $paramod$5512c8d5d0208d18a7577f0fd00de293bab8c927\constant_value      1
+           $paramod$5b0ae83409daf22aeb2f245975e9e43d2640eb91\ui_extract_bit_expr_FU      2
+           $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\MUX_GATE     19
+           $paramod$5e567bc1f24086dd8eefb1ece4d88a0c5bb6306e\ui_plus_expr_FU      3
+           $paramod$5fe6716c790dca69ba7ef3ceff3fd0c9ec76d9ca\ui_ternary_plus_expr_FU      1
+           $paramod$66c0207b5a0b70b5030f7d7d4545997cc4f9d9f3\constant_value      1
+           $paramod$68e21b922d35df422b8637e461c9b16753d90a1f\constant_value      1
+           $paramod$6e37fe2f223807473d4ae6b034d13e94d074c07c\constant_value      1
+           $paramod$73ab725424f4bad1eb913ed04da21bea756be682\constant_value      1
+           $paramod$7840f9638e6b04fa94b2e3fce20f1aa7cd785734\constant_value      1
+           $paramod$794de6657b80a5e3cea3f9b63021a2161580e07c\ui_extract_bit_expr_FU     16
+           $paramod$854f183d5f6ab9c88a191025a56c8ffe9757a339\ui_eq_expr_FU      1
+           $paramod$880e72277719dce82ff3a3589294635d22ef51b6\lut_expr_FU      5
+           $paramod$8a01078a8f379acae9563ec7f228672db0a8c759\constant_value      1
+           $paramod$8ad395c14b20d875357cfab78f86438257268c25\constant_value      1
+           $paramod$8eef565c484191fa60acc9219d0dbf17a8049f5d\constant_value      1
+           $paramod$907ad41a7ffefb88ad581288bdf3f19a35842f27\ui_bit_and_expr_FU      1
+           $paramod$91b424f87690e76c372bbf87351580a7fb14217e\BMEMORY_CTRL      1
+           $paramod$93a0c8d7101c049bfb20b4b27c4dd338c5eab10e\ui_lshift_expr_FU      8
+           $paramod$94418b2aa8ddf62a94da5a2c314c13e2a575fb84\ui_rshift_expr_FU      6
+           $paramod$94d5232d573a4c6d621ced99a30da0de27cdfecb\constant_value      1
+           $paramod$954600d312a820d4b282603fd4f7941b8327fd3b\ui_pointer_plus_expr_FU     10
+           $paramod$9b623c32e657e98e8c0ad109025014cb68c06d62\register_SE      1
+           $paramod$a14ab04785bd4fc3bd09a07c9a6977c20bb0b142\constant_value      1
+           $paramod$a8ba4303ab2ab1377883d0904d612ecd84e6bc69\constant_value      1
+           $paramod$af05bcd9fbaef4c73f1f976e99e22e8f5d51bf81\constant_value      1
+           $paramod$b0b63a608f8ff13f57533132ae679045f11a487a\UUdata_converter_FU      1
+           $paramod$b4ecc811071112dd951612adc0921823e8210187\constant_value      1
+           $paramod$bd3cad443e60ffddd48d8616497e4398c9206b2f\constant_value      1
+           $paramod$bf281d266350d62c155b4b44a129ff425be08996\constant_value      1
+           $paramod$c39463a5e329c1d73cf408bbc0cd8ca9346b920b\constant_value      1
+           $paramod$c534c0c43cc6209a7910b638536476900ef70928\constant_value      1
+           $paramod$cd1d19e6ac759591cfc2441232165de105ab5ca8\constant_value      1
+           $paramod$d078e210fd69251e8976144b7c107ad2b612cd39\constant_value      1
+           $paramod$d2229631ece225c992962869f69af4e0a4a1dc57\ui_mult_expr_FU      5
+           $paramod$ec356b937b05f660eda2443f4f9fe2045cc65449\constant_value      1
+           $paramod$ecab3637654a61270fa44fd07a178e6bf9b439e0\constant_value      1
+           $paramod$f0799ee500c44b0234b58c716617b1bee8275c75\ui_lt_expr_FU      1
+           $paramod$f0ee684a1967aa630655d717f24764bc9632bc11\ui_bit_ior_expr_FU      2
+           $paramod$f5001a04e7728062cecd752a8b6040626a3599c7\constant_value      1
+           $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\UUdata_converter_FU      5
+           $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\lut_expr_FU      3
+           $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_SE     30
+           $paramod$fc3fa4d18590dca89fecb28708dcece7161e0e58\register_STD     18
+           $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'0      1
+           $paramod\constant_value\BITSIZE_out1=s32'00000000000000000000000000000001\value=1'1      1
+           $paramod\read_cond_FU\BITSIZE_in1=s32'00000000000000000000000000000001      5
+     immediate_generator             1
+     instruction_memory              1
+     program_counter                 1
+     register_file                   1
+
+   Number of wires:              48253
+   Number of wire bits:          77045
+   Number of public wires:        2328
+   Number of public wire bits:   31120
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              60039
+     sky130_fd_sc_hd__a2111o_1       2
+     sky130_fd_sc_hd__a2111oi_0      5
+     sky130_fd_sc_hd__a211o_1        4
+     sky130_fd_sc_hd__a211oi_1     122
+     sky130_fd_sc_hd__a21bo_1        7
+     sky130_fd_sc_hd__a21boi_0      17
+     sky130_fd_sc_hd__a21o_1        41
+     sky130_fd_sc_hd__a21oi_1     1691
+     sky130_fd_sc_hd__a221o_1       20
+     sky130_fd_sc_hd__a221oi_1      40
+     sky130_fd_sc_hd__a222oi_1    1032
+     sky130_fd_sc_hd__a22o_1      1130
+     sky130_fd_sc_hd__a22oi_1      614
+     sky130_fd_sc_hd__a2bb2oi_1      1
+     sky130_fd_sc_hd__a311o_1        3
+     sky130_fd_sc_hd__a311oi_1       4
+     sky130_fd_sc_hd__a31o_1         4
+     sky130_fd_sc_hd__a31oi_1      287
+     sky130_fd_sc_hd__a32o_1       166
+     sky130_fd_sc_hd__a32oi_1        7
+     sky130_fd_sc_hd__a41oi_1        4
+     sky130_fd_sc_hd__and2_0       335
+     sky130_fd_sc_hd__and3_1        36
+     sky130_fd_sc_hd__and3b_1        3
+     sky130_fd_sc_hd__and4_1       460
+     sky130_fd_sc_hd__clkinv_1     977
+     sky130_fd_sc_hd__dfrtp_1      613
+     sky130_fd_sc_hd__dfstp_2        2
+     sky130_fd_sc_hd__dfxtp_1    10880
+     sky130_fd_sc_hd__lpflow_inputiso1p_1     77
+     sky130_fd_sc_hd__lpflow_isobufsrc_1    571
+     sky130_fd_sc_hd__maj3_1      1664
+     sky130_fd_sc_hd__mux2_1     17930
+     sky130_fd_sc_hd__mux2i_1     1061
+     sky130_fd_sc_hd__mux4_2      5003
+     sky130_fd_sc_hd__nand2_1     3637
+     sky130_fd_sc_hd__nand2b_1     162
+     sky130_fd_sc_hd__nand3_1      138
+     sky130_fd_sc_hd__nand3b_1      68
+     sky130_fd_sc_hd__nand4_1     1295
+     sky130_fd_sc_hd__nand4b_1      10
+     sky130_fd_sc_hd__nand4bb_1      3
+     sky130_fd_sc_hd__nor2_1      1708
+     sky130_fd_sc_hd__nor2b_1       47
+     sky130_fd_sc_hd__nor3_1       243
+     sky130_fd_sc_hd__nor3b_1       22
+     sky130_fd_sc_hd__nor4_1       465
+     sky130_fd_sc_hd__nor4b_1       13
+     sky130_fd_sc_hd__nor4bb_1       1
+     sky130_fd_sc_hd__o2111ai_1      8
+     sky130_fd_sc_hd__o211ai_1      21
+     sky130_fd_sc_hd__o21a_1       255
+     sky130_fd_sc_hd__o21ai_0     1687
+     sky130_fd_sc_hd__o21ba_1       10
+     sky130_fd_sc_hd__o21bai_1      64
+     sky130_fd_sc_hd__o221a_1        2
+     sky130_fd_sc_hd__o221ai_1      17
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1      107
+     sky130_fd_sc_hd__o2bb2ai_1      2
+     sky130_fd_sc_hd__o311a_1        2
+     sky130_fd_sc_hd__o311ai_0      10
+     sky130_fd_sc_hd__o31a_1        34
+     sky130_fd_sc_hd__o31ai_1       34
+     sky130_fd_sc_hd__o32a_1         5
+     sky130_fd_sc_hd__o41ai_1        2
+     sky130_fd_sc_hd__or3_1         44
+     sky130_fd_sc_hd__or3b_1         8
+     sky130_fd_sc_hd__or4_1         15
+     sky130_fd_sc_hd__or4b_1        12
+     sky130_fd_sc_hd__xnor2_1     2871
+     sky130_fd_sc_hd__xnor3_1      211
+     sky130_fd_sc_hd__xor2_1      1652
+     sky130_fd_sc_hd__xor3_1       340
+
+   Chip area for top module '\riscv_cpu': 729188.099200
+

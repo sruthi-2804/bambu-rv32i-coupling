@@ -34,5 +34,5 @@ trailing transfers : 1108 (program flushes) - 991 (effective) = 117 ; programs w
 CPU_RANDOM_TB: ALL PASS
 - /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:848: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 710us; walltime 0.077 s; speed 9.185 ms/s
-- Verilator: cpu 0.077 s on 1 threads; alloced 31 MB
+- Verilator: $finish at 710us; walltime 0.074 s; speed 9.610 ms/s
+- Verilator: cpu 0.074 s on 1 threads; alloced 31 MB

@@ -1,0 +1,9 @@
+read_verilog -sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/accel_ex_controller.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/alu.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/branch.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/control_unit.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/data_memory.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/immediate.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/instruction_memory.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/program_counter.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/register_file.sv /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv  /home/sruthia/bambu_rv32i/feasibility/shared_memory/dual_port_data_memory.sv /home/sruthia/bambu_rv32i/feasibility/shared_memory/bambu_mem_adapter.sv
+read_verilog /home/sruthia/bambu_rv32i/feasibility/stage_d/c3_nochain/dot_product.v
+hierarchy -check -top riscv_cpu
+synth -top riscv_cpu
+dfflibmap -liberty /home/sruthia/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/sruthia/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean
+tee -o /home/sruthia/bambu_rv32i/physical/out/c3_nochain.stat.txt stat -liberty /home/sruthia/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog /home/sruthia/bambu_rv32i/physical/out/c3_nochain.netlist.v

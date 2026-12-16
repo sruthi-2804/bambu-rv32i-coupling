@@ -1,11 +1,83 @@
-%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:567:9: Instance has missing pin: 'zero'
-  567 |     alu alu_inst (
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:585:9: Instance has missing pin: 'zero'
+  585 |     alu alu_inst (
       |         ^~~~~~~~
                      /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/alu.sv:27:25: ... Location of port declaration
    27 |     output logic        zero
       |                         ^~~~
                      ... For warning description see https://verilator.org/warn/PINMISSING?v=5.040
                      ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_data'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:37:25: ... Location of port declaration
+   37 |     output logic [31:0] obs_wb_data,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_rd'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:38:25: ... Location of port declaration
+   38 |     output logic [4:0]  obs_wb_rd,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_en'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:39:25: ... Location of port declaration
+   39 |     output logic        obs_wb_en,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_dmem_we'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:40:25: ... Location of port declaration
+   40 |     output logic        obs_dmem_we,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_accel_state'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:41:25: ... Location of port declaration
+   41 |     output logic [2:0]  obs_accel_state,
+      |                         ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_pc_par'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:42:25: ... Location of port declaration
+   42 |     output logic        obs_pc_par
+      |                         ^~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_wb_data'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:37:25: ... Location of port declaration
+   37 |     output logic [31:0] obs_wb_data,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_wb_rd'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:38:25: ... Location of port declaration
+   38 |     output logic [4:0]  obs_wb_rd,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_wb_en'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:39:25: ... Location of port declaration
+   39 |     output logic        obs_wb_en,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_dmem_we'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:40:25: ... Location of port declaration
+   40 |     output logic        obs_dmem_we,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_accel_state'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:41:25: ... Location of port declaration
+   41 |     output logic [2:0]  obs_accel_state,
+      |                         ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/random/tb_cpu_random_check.sv:37:15: Instance has missing pin: 'obs_pc_par'
+   37 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:42:25: ... Location of port declaration
+   42 |     output logic        obs_pc_par
+      |                         ^~~~~~~~~~
 %Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c1_base/dot_product.v:129:15: Operator ASSIGNW expects 1 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
                                                                                                : ... note: In instance 'tb_cpu_random_check.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_429165'
   129 |   assign out1 = (in1 >> in2)&1;
@@ -306,5 +378,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_cpu_r
 rm Vtb_cpu_random_check__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/integration/v2_ex/stage_c/obj_tb_cpu_random_check.seed1'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 1.355 MB sources in 42 modules, into 1.614 MB in 9 C++ files needing 0.000 MB
-- Verilator: Walltime 0.940 s (elab=0.019, cvt=0.203, bld=0.617); cpu 0.340 s on 4 threads; alloced 58.680 MB
+- Verilator: Built from 1.361 MB sources in 42 modules, into 1.613 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 0.838 s (elab=0.019, cvt=0.214, bld=0.529); cpu 0.350 s on 4 threads; alloced 57.688 MB

@@ -86,5 +86,5 @@ SVA: riscv_cpu_sva bound at tb_cpu_cpi_bench.dut.sva_inst
 CPI_BENCH_TB: ALL PASS
 - /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/perf/tb_cpu_cpi_bench.sv:493: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 16us; walltime 0.002 s; speed 7.675 ms/s
-- Verilator: cpu 0.002 s on 1 threads; alloced 30 MB
+- Verilator: $finish at 16us; walltime 0.003 s; speed 6.325 ms/s
+- Verilator: cpu 0.003 s on 1 threads; alloced 30 MB

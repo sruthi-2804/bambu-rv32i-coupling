@@ -44,5 +44,5 @@ PASS: failures to resume the cycle after the stall (0)
 CPU_ALU_HAZARD_TB: ALL PASS
 - /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/regression/tb_cpu_alu_hazard_check.sv:312: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 2us; walltime 0.000 s; speed 3.663 ms/s
+- Verilator: $finish at 2us; walltime 0.001 s; speed 2.225 ms/s
 - Verilator: cpu 0.001 s on 1 threads; alloced 30 MB
