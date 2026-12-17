@@ -40,6 +40,32 @@ Removing the reset clear in Stage A was necessary for RAM inference but is not
 sufficient, which is what the audit was asked to check. The blocking property
 is the asynchronous read port, not the reset.
 
+### Correction: a generated macro is possible, a shipped one is not
+
+An earlier version of this section concluded that flip-flops were unavoidable.
+That was too strong, and the correction came from ORFS itself. Synthesis refuses
+by default to blast a memory larger than 4096 bits into flops:
+
+```
+ERROR: Memories over SYNTH_MEMORY_MAX_BITS=4096, which would go into
+flip-flops: riscv_cpu/dmem_inst.memory 256 x 32 = 8192. Put them in macros
+(AUTO_MEMORIES, fakeram), mock them (SYNTH_MOCK_LARGE_MEMORIES=1) or raise
+the limit.
+```
+
+All three options exist in this tree. `tools/FakeRAM2.0/` is present and
+generates abstract macros at arbitrary dimensions, and the flow Makefile
+supports `AUTO_MEMORIES=1` plus `AUTO_MEMORIES_REGFILES` with `--regfile-spec`,
+which exists precisely for arrays that cannot be an SRAM because they are
+multi-ported or read asynchronously.
+
+So the accurate statement is narrower than the original claim: **none of the
+macros shipped with the platform fits**, for the three reasons above. Whether a
+*generated* register-file macro can serve a dual-port array with a
+combinational read has not been tested here. The current runs keep the memory
+as flip-flops by raising the limit, which is recorded in the config rather than
+passed on the command line.
+
 ## 3. `--disable-reg-init-value` is not indicated
 
 Nine `init` attributes survive into the mapped netlist. They were inspected

@@ -27,6 +27,13 @@ export SDC_FILE = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
 # 30% is below the 35 that sky130hd/aes uses and well below ibex's 50. The cell
 # padding spreads cells so the detail router can get into them; 1 site is the
 # value the one ORFS design that uses this knob sets, rather than a guess.
+# ORFS refuses by default to blast a memory larger than 4096 bits into
+# flip-flops, and the data memory is 256 x 32 = 8192. Raising the limit is the
+# deliberate choice to keep the memory as flops for now, so it belongs here
+# rather than on the command line where it can be forgotten between runs.
+# AUTO_MEMORIES is the alternative and is discussed in STAGE_E_FINDINGS.md.
+export SYNTH_MEMORY_MAX_BITS              = 16384
+
 export CORE_UTILIZATION                   = 30
 export PLACE_DENSITY_LB_ADDON             = 0.2
 export CELL_PAD_IN_SITES_GLOBAL_PLACEMENT = 1
