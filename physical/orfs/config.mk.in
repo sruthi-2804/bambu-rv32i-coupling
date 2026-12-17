@@ -39,3 +39,12 @@ export PLACE_DENSITY_LB_ADDON             = 0.2
 export CELL_PAD_IN_SITES_GLOBAL_PLACEMENT = 1
 export CELL_PAD_IN_SITES_DETAIL_PLACEMENT = 1
 export SETUP_REPAIR_PHASES                = PARALLEL_EVAL
+
+# OpenROAD crashes in the antenna-repair re-route. The first detailed_route
+# pass reached 0 DRC violations in 14 iterations, then repair_antennas inserted
+# diodes for 123 antenna violations and the follow-up detailed_route aborted in
+# drt::gcNet::~gcNet() under FlexDR::searchRepair, losing the routed database.
+# Skipping that block keeps the clean DRC result at the cost of leaving the
+# antenna violations unrepaired, which is a manufacturability caveat that has
+# to be stated in the report rather than quietly dropped.
+export SKIP_ANTENNA_REPAIR_POST_DRT       = 1
