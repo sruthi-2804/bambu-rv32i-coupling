@@ -96,6 +96,47 @@ measured inside the V2 CPU in Stage D and this variant's achieved period.
 | 8 | 31 | **273.4 ns** |
 | 16 | 53 | **467.3 ns** |
 
+## c2_o0
+
+Full flow completed. Same settings, same flow, same checks.
+
+| quantity | value |
+|---|---|
+| die area | 1,653,670 um^2 |
+| standard-cell area, excluding fill | 560,210 um^2 |
+| of which sequential cells | 294,773 um^2 |
+| instances, excluding fill | 64,452 |
+| instance utilisation | 34.07% |
+| **WNS** | **0.00 ns** |
+| **worst slack** | **+1.24 ns (MET)** |
+| setup / hold violations | **0 / 0** |
+| **DRC violations** | **0** |
+| antenna violations | 85, unrepaired |
+| logical equivalence | **passed** |
+| total power | 98.3 mW |
+| **minimum clock period** | **8.757 ns** |
+| **estimated Fmax** | **114.20 MHz** |
+
+| n | cycles | latency at 8.757 ns |
+|---|---|---|
+| 1 | 12 | 105.1 ns |
+| 8 | 47 | **411.6 ns** |
+| 16 | 87 | **761.8 ns** |
+
+## Comparison so far
+
+| variant | min period | Fmax | n=8 cycles | n=8 ns | n=16 cycles | n=16 ns |
+|---|---|---|---|---|---|---|
+| c1_base | 8.818 ns | 113.41 MHz | 31 | 273.4 | 53 | 467.3 |
+| c2_o0 | 8.757 ns | 114.20 MHz | 47 | 411.6 | 87 | 761.8 |
+
+The two achieved periods differ by 0.7%. That is the structural prediction from
+the Stage E audit holding up: the CPU and the accelerator share one clock, so
+the period is set by the whole design rather than by the accelerator variant,
+and the nanosecond ratio therefore tracks the cycle ratio almost exactly.
+
+Ratio so far, two of four distinct variants: 1.51x at n=8 and 1.63x at n=16.
+
 ## Remaining variants
 
 c2_o0, c3_nochain and c5_fastclk still to run. c4_serial is a confirmed
