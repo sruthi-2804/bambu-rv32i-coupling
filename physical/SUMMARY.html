@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset='utf-8'><title>RV32I-Bambu Coupling: Feasibility Gate Results</title><style>
+@page { size: A4; margin: 17mm 15mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.2pt; line-height: 1.48;
+       color: #1a1a1a; max-width: 185mm; margin: 0 auto; }
+h1 { font-size: 20pt; line-height: 1.25; border-bottom: 2.5px solid #2d6cb5;
+     padding-bottom: 7px; margin: 0 0 4px; }
+h2 { font-size: 14pt; color: #1b4a7a; border-bottom: 1px solid #c8d4e0;
+     padding-bottom: 3px; margin: 22px 0 9px; page-break-after: avoid; }
+h3 { font-size: 11.4pt; color: #2d3b48; margin: 15px 0 6px; page-break-after: avoid; }
+h4 { font-size: 10.4pt; color: #2d3b48; margin: 12px 0 5px; }
+p { margin: 7px 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 11px 0; font-size: 8.7pt;
+        page-break-inside: avoid; font-family: "DejaVu Sans", Arial, sans-serif; }
+th { background: #eef3f8; border: 1px solid #b9c7d4; padding: 5px 6px; text-align: left;
+     font-weight: 600; }
+td { border: 1px solid #ccd6e0; padding: 4px 6px; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt;
+       background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f7f9fb; border: 1px solid #d8e0e8; border-left: 3px solid #2d6cb5;
+      padding: 9px 11px; overflow-x: auto; page-break-inside: avoid; margin: 10px 0; }
+pre code { background: none; padding: 0; font-size: 8.1pt; line-height: 1.32; }
+ul, ol { margin: 7px 0 7px 20px; padding: 0; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8e0e8; margin: 18px 0; }
+strong { color: #10263a; }
+.chart { width: 100%; height: auto; margin: 13px 0; page-break-inside: avoid; }
+.ct { font: 600 12px "DejaVu Sans", Arial; fill: #1b4a7a; text-anchor: middle; }
+.yl { font: 9px "DejaVu Sans", Arial; fill: #5a6672; text-anchor: end; }
+.xl { font: 9.5px "DejaVu Sans", Arial; fill: #2d3b48; text-anchor: middle; }
+.vl { font: 600 9px "DejaVu Sans", Arial; fill: #1a1a1a; text-anchor: middle; }
+.lg { font: 9.5px "DejaVu Sans", Arial; fill: #2d3b48; }
+.ax { font: 9.5px "DejaVu Sans", Arial; fill: #5a6672; text-anchor: middle; }
+.grid { stroke: #e2e8ee; stroke-width: 1; }
+.axis { stroke: #8c99a6; stroke-width: 1.2; }
+.banner { background: #fff8e8; border: 1px solid #e0c78a; border-left: 4px solid #d79a21;
+          padding: 9px 13px; margin: 13px 0; font-size: 9.4pt; }
+.figure { margin: 14px 0; page-break-inside: avoid; text-align: center; }
+.figure svg { width: 100%; max-width: 175mm; height: auto; }
+h2 + p + p { }
+.figcap { font-size: 8.6pt; color: #5a6672; text-align: center; margin: -4px 0 14px;
+          font-family: "DejaVu Sans", Arial, sans-serif; }
+
+@page { margin: 15mm 14mm; }
+body { font-size: 9.4pt; line-height: 1.36; }
+h1 { font-size: 17pt; margin-bottom: 2px; }
+h2 { font-size: 12.2pt; margin: 12px 0 6px; }
+h3 { font-size: 10.6pt; margin: 11px 0 5px; }
+p { margin: 5px 0; }
+table { font-size: 7.8pt; margin: 7px 0; }
+th, td { padding: 2.5px 5px; }
+pre { padding: 6px 9px; margin: 7px 0; }
+pre code { font-size: 7.6pt; line-height: 1.26; }
+ol, ul { margin: 5px 0 5px 18px; }
+li { margin: 2px 0; }
+hr { margin: 10px 0; }
+</style></head><body><h1>RV32I–Bambu Coupling: Feasibility Gate Results</h1>
+<p><strong>Sruthi A. · 18 December 2026</strong></p>
+<p>Response to the feasibility gate set out on 1 December. Stages 3 and 4 of the earlier plan are set aside. Every figure below is measured; supporting detail is in the 16-page technical report accompanying this note.</p>
+<p>Source revision: branch <code>v2-shared-memory</code>, commit <code>0166934</code> — regenerating from it reproduces this document and its dataset.</p>
+<hr/>
+<h2>1. Feasibility gate</h2>
+<table><thead><tr><th>requirement</th><th>status</th><th>evidence</th></tr></thead><tbody>
+<tr><td>Working implementation flow with real Fmax and area</td><td><strong>met</strong></td><td>OpenROAD on Sky130HD, TT 25 °C 1.8 V. Seven configurations taken through to GDS. All seven reach timing closure — WNS 0.00, TNS 0.00, zero setup and zero hold violations — with <strong>zero routing DRC violations</strong>.</td></tr>
+<tr><td>Accelerator on the shared data-memory port, not a scratchpad</td><td><strong>met</strong></td><td>One <code>dual_port_data_memory</code>, 256 × 32 bits. CPU owns port A, accelerator owns port B through an adapter. The V1 16-word scratchpad is removed.</td></tr>
+<tr><td>At least four Bambu variants of one kernel, in-situ latency spanning 2×</td><td><strong>met</strong></td><td>Eight configurations generated, <strong>six distinct designs</strong>. CPU-integrated latency spread <strong>4.03× at n=8 and 4.40× at n=16</strong>, computed from post-route clock periods.</td></tr>
+</tbody></table>
+<p>The kernel is unchanged throughout: a signed integer dot product with the element count as a runtime argument. <code>DOTACC rd, rs1, rs2</code> passes a pointer to an argument block in <code>rs1</code> and the element count in <code>rs2</code>, and blocks in the EX stage for the whole accelerator run.</p>
+<hr/>
+<h2>2. Results</h2>
+<p>Six distinct designs. Cycles are CPU-integrated, measured from the cycle <code>DOTACC</code> is first seen in EX to the cycle its result is written to <code>rd</code>, inclusive.</p>
+<table><thead><tr><th>variant</th><th>HLS options (all with <code>--channels-type=MEM_ACC_11</code>)</th><th>cycles n=8</th><th>cycles n=16</th><th>area µm²</th><th>Fmax MHz</th></tr></thead><tbody>
+<tr><td>c1_base</td><td><code>-O2 --clock-period=10</code></td><td>31</td><td>53</td><td>590,748</td><td>113.41</td></tr>
+<tr><td>c2_o0</td><td><code>-O0 --clock-period=10</code></td><td>47</td><td>87</td><td>560,210</td><td>114.20</td></tr>
+<tr><td>c3_nochain</td><td><code>-O2 -cp=10 --no-chaining --do-not-chain-memories</code></td><td>49</td><td>79</td><td>600,297</td><td>115.29</td></tr>
+<tr><td>c5_fastclk</td><td><code>-O3 --clock-period=5 --speculative-sdc-scheduling</code></td><td>41</td><td>73</td><td>585,963</td><td>113.34</td></tr>
+<tr><td>c6_o0slow</td><td><code>-O0 -cp=10 --no-chaining --do-not-chain-memories --serialize-memory-accesses</code></td><td>72</td><td>128</td><td>561,356</td><td>113.71</td></tr>
+<tr><td>c7_o0tight</td><td>as c6 with <code>--clock-period=2</code></td><td>120</td><td>224</td><td>563,547</td><td>108.78</td></tr>
+</tbody></table>
+<p>Two further configurations were generated and are excluded as non-independent: <strong>c4_serial</strong> is identical to c1_base in cycles, area and Fmax, because <code>--serialize-memory-accesses</code> at <code>-O2</code> has nothing to serialise on a single channel; <strong>c8_ostight</strong> produces RTL byte-identical to c7_o0tight once comments are stripped, so <code>-O0</code> and <code>-Os</code> emit the same netlist here.</p>
+<p>Latency, cycles × post-route minimum period:</p>
+<table><thead><tr><th></th><th>n=8</th><th>n=16</th></tr></thead><tbody>
+<tr><td>fastest</td><td>c1_base, <strong>273.4 ns</strong></td><td>c1_base, <strong>467.5 ns</strong></td></tr>
+<tr><td>slowest</td><td>c7_o0tight, <strong>1102.8 ns</strong></td><td>c7_o0tight, <strong>2058.6 ns</strong></td></tr>
+<tr><td><strong>spread</strong></td><td><strong>4.03×</strong></td><td><strong>4.40×</strong></td></tr>
+</tbody></table>
+<p>The spread is obtained by configurations that are slower, not faster. c1_base is the fastest design at n=8 and n=16 and already sits at 1.56× and 1.47× of the bandwidth floor derived in §3b, so there is little room to move in that direction. At n=1 the ordering differs and c2_o0 is fastest, because fixed scheduling overhead rather than bandwidth decides that case.</p>
+<hr/>
+<h2>3. Technical explanations</h2>
+<h3>a. Why V1 DRAIN cost 3 cycles, and what changes in EX</h3>
+<p><code>S_DRAIN</code> contains no counter. It waits on one signal, which the V1 pipeline defines as the OR of the three valid bits downstream of ID:</p>
+<pre><code>
+older_busy = id_ex_valid || ex_mem_valid || mem_wb_valid
+</code></pre>
+<p><code>cpu_hold</code> freezes the PC and IF/ID while <code>cpu_bubble</code> kills only the ID/EX input, so older instructions keep shifting and one valid bit clears per cycle. <strong>Three is the pipeline depth behind ID, not a constant.</strong> Measured against the unmodified V1 controller, from a full pipeline:</p>
+<pre><code>
+ t  state   older_busy  id_ex ex_mem mem_wb
+ 0  DRAIN   1           0     1      1
+ 1  DRAIN   1           0     0      1
+ 2  DRAIN   0           0     0      0
+ 3  LAUNCH  0           0     0      0
+</code></pre>
+<p>In EX the drain is <strong>1 cycle</strong>, and structurally cannot be longer. Operands now arrive already forwarded, so the register-correctness obligation moves to the forwarding network and only memory ordering remains: the drain waits on <code>ex_mem_valid</code> alone. Because the EX/MEM bubble is asserted in the detection cycle, <code>ex_mem_valid</code> is already clear when the FSM reaches <code>DRAIN</code>. Traced on the real V2 CPU at n=8:</p>
+<table><thead><tr><th>cycle</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10–34</th><th>35</th></tr></thead><tbody>
+<tr><td>state</td><td>IDLE</td><td>DRAIN</td><td>ARG0</td><td>ARG1</td><td>LAUNCH</td><td>WAIT ×25</td><td>COMMIT</td></tr>
+<tr><td><code>ex_mem_valid</code></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>Residency 1/1/1/1/1/25/1 sums to 31, the measured figure.</p>
+<p><strong>The total CPU-side cost does not fall.</strong> EX-stage blocking trades variable drain for fixed argument fetch:</p>
+<table><thead><tr><th></th><th>V1</th><th>V2</th></tr></thead><tbody>
+<tr><td>detection</td><td>1</td><td>1</td></tr>
+<tr><td>pipeline drain</td><td><strong>1–3</strong>, program-dependent</td><td><strong>1</strong>, fixed</td></tr>
+<tr><td>argument fetch</td><td>— (operands read from register ports)</td><td><strong>2</strong></td></tr>
+<tr><td>launch, commit</td><td>1 + 1</td><td>1 + 1</td></tr>
+<tr><td><strong>CPU-side total</strong></td><td><strong>4–6</strong></td><td><strong>6, constant</strong></td></tr>
+</tbody></table>
+<p>What improves is determinism: V1&#x27;s cost depended on what was in flight at the call site, V2&#x27;s does not. No cycle saving is claimed.</p>
+<h3>b. What limits the latency spread on a single shared port</h3>
+<p>The kernel loads two words per multiply-accumulate — arithmetic intensity 0.5 MAC per word. With one 32-bit channel delivering one word per cycle, <strong>2n cycles is a floor no scheduling option can cross</strong>. At n=16 the floor is 32 accelerator cycles; the measured values are 47, 67, 73, 81, 122 and 218, that is <strong>1.47× to 6.81× of the floor</strong>.</p>
+<p>Configurations can therefore be made arbitrarily slower by lengthening the schedule, but none approaches the floor more closely than c1_base already does. The spread exists because the slow end is open, not because the fast end moved.</p>
+<p>Two further effects compress the ratio. The clock period is nearly constant across variants, 8.67 to 9.19 ns, because in every design the critical path lies in the CPU, the adapter or the port B read register rather than inside the accelerator datapath — so HLS options cannot reach the structures that set the frequency. And the constant 6-cycle CPU-side overhead is added to both ends, pulling every ratio toward 1: at n=8 the accelerator-only ratio is 4.56× while the integrated ratio is 4.03×.</p>
+<h3>c. How Fmax was obtained</h3>
+<ol><li>Constrain at <strong>10.0 ns</strong>, identical SDC for every variant.</li><li>Run OpenROAD to completion and read the <strong>worst setup slack</strong> from <code>6_finish.rpt</code>, the final stage. No intermediate-stage timing is used.</li><li><strong>Minimum period = 10.0 ns − worst setup slack.</strong></li><li><strong>Fmax = 1 / minimum period</strong>, cross-checked against OpenROAD&#x27;s own <code>finish__timing__fmax__clock:core_clock</code> metric.</li></ol>
+<p>Both figures derive from the same post-route timing. Quoted to two decimals they are not exact reciprocals of one another: c1_base is 8.8178 ns and 113.407 MHz at full precision, printed as 8.82 ns and 113.41 MHz.</p>
+<p>A negative WNS would have been reported as &quot;routed, timing not met&quot;, not as closure. None occurred: all seven designs show WNS 0.00 with positive worst slack.</p>
+<hr/>
+<h2>4. Limitations</h2>
+<p><strong>The memory-channel configuration was held fixed.</strong> Every variant uses <code>--channels-type=MEM_ACC_11</code> and nothing else; <code>--channels-number</code>, <code>--memory-allocation-policy</code> and <code>--memory-ctrl-type</code> were not used. The spread in §2 comes from scheduling options — optimisation level, chaining, memory-access serialisation and clock target — <strong>not from exploring Bambu&#x27;s memory-channel options</strong>, and the two should not be conflated.</p>
+<p>This follows from the second gate requirement. <code>dual_port_data_memory</code> gives the accelerator exactly one port, so <code>MEM_ACC_11</code> is the only channel type the architecture admits; <code>MEM_ACC_N1</code> and <code>MEM_ACC_NN</code> with more than one channel would require additional accelerator-side memory ports and a multi-channel adapter. Whether a second channel breaks the 2n floor is therefore an open question, answerable only by changing the memory architecture.</p>
+<p><strong>Antenna violations remain</strong>, 56 to 154 violating nets and 85 to 210 violating pins per design, every one a met1 side-area ratio violation concentrated in the memory&#x27;s local wiring. Diodes were inserted by the global-route repair; the post-detailed-route repair is disabled because OpenROAD crashes in it. The designs are timing-closed and DRC-clean but <strong>not antenna-clean</strong>, so no tapeout readiness is claimed.</p>
+<p><strong>Memory is flip-flops, not an SRAM macro.</strong> Zero macros were inferred: port A reads combinationally while every available <code>sky130_sram_1rw1r_*</code> macro is synchronous, port B can write so two write ports are needed, and no 32-bit-wide part exists. The 8,192-bit array accounts for 52% of non-fill cell area, so the <strong>absolute</strong> areas above should be read with that in mind; the <strong>relative</strong> comparison between variants is the meaningful figure.</p>
+<hr/>
+<h2>Note on verification scope</h2>
+<p>Verification exceeded the requested minimum in one respect, and the excess was load-bearing. Characterising the generated memory interface showed that the accelerator <strong>takes <code>M_DataRdy</code> as an input and never references it</strong>: it is statically scheduled against a one-cycle memory. No Bambu option documents this. Had the shared memory been built with arbitration or variable latency, the accelerator would have returned <strong>wrong answers silently</strong> — an injected 2-cycle latency yields 294 instead of the correct 240, with no stall, no hang and no error flag.</p>
+<p>That finding determined three decisions: port B is registered at a fixed one-cycle latency, the adapter adds zero cycles on both the address and read-data paths, and the CPU is held for the entire accelerator run. The last is a correctness requirement rather than only a register-semantics one. The post-route critical path in three of the six designs terminates at the port B read register with 1.18 to 1.33 ns of margin, confirming the one-cycle contract is physically realisable rather than assumed.</p>
+<p>Remaining verification was kept to the regression suites needed to show the integration is correct under the tested hazard and memory-access scenarios.</p></body></html>

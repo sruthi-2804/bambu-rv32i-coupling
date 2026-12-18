@@ -268,7 +268,7 @@ IDLE  --custom_valid--&gt;  DRAIN  --!ex_mem_valid--&gt;  ARG0  --&gt;  ARG1
 </tbody></table>
 <p><strong>Eight configurations, six distinct designs.</strong></p>
 <h3>4.1 c4_serial is equivalent to c1_base</h3>
-<p><code>--serialize-memory-accesses</code> at <code>-O2</code> changed nothing. Identical CPU-integrated cycle counts at every element count, and after place-and-route identical cell area (590,748 µm²), minimum period (8.82 ns) and Fmax (113.40 MHz) to the digit.</p>
+<p><code>--serialize-memory-accesses</code> at <code>-O2</code> changed nothing. Identical CPU-integrated cycle counts at every element count, and after place-and-route identical cell area (590,748 µm²), minimum period (8.82 ns) and Fmax (113.41 MHz) to the digit.</p>
 <p>The reason is architectural: with a single 32-bit channel the memory accesses were <strong>already serial</strong>, so the option had nothing to serialise.</p>
 <h3>4.2 c8_ostight is behaviourally equivalent to c7_o0tight</h3>
 <p>This was checked rather than assumed, because different compiler flags do not imply different hardware. The two generated files differ by <strong>six lines, all header comments</strong> holding a timestamp, the AppImage mount path and the recorded command line. With comments stripped:</p>
@@ -315,11 +315,11 @@ diff → no difference
 <h2>6. Physical Implementation Results</h2>
 <p>Sky130HD, TT 25 °C 1.8 V, 10 ns constraint, identical settings throughout. Minimum period is <code>10.0 − worst setup slack</code>, read from <code>6_finish.rpt</code>.</p>
 <table><thead><tr><th>config</th><th>cell area µm²</th><th>die µm²</th><th>min period</th><th>Fmax MHz</th><th>WNS</th><th>TNS</th><th>setup/hold</th><th>DRC</th><th>antenna net/pin</th><th>LEC</th></tr></thead><tbody>
-<tr><td>c1_base</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.40</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
-<tr><td>c2_o0</td><td>560,210</td><td>1,653,670</td><td>8.76 ns</td><td>114.19</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>65 / 85</td><td>pass</td></tr>
-<tr><td>c3_nochain</td><td>600,297</td><td>1,733,630</td><td>8.67 ns</td><td>115.28</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>154 / 210</td><td>pass</td></tr>
-<tr><td>c4_serial</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.40</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
-<tr><td>c5_fastclk</td><td>585,963</td><td>1,711,780</td><td>8.82 ns</td><td>113.33</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>100 / 150</td><td>pass</td></tr>
+<tr><td>c1_base</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.41</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
+<tr><td>c2_o0</td><td>560,210</td><td>1,653,670</td><td>8.76 ns</td><td>114.20</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>65 / 85</td><td>pass</td></tr>
+<tr><td>c3_nochain</td><td>600,297</td><td>1,733,630</td><td>8.67 ns</td><td>115.29</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>154 / 210</td><td>pass</td></tr>
+<tr><td>c4_serial</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.41</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
+<tr><td>c5_fastclk</td><td>585,963</td><td>1,711,780</td><td>8.82 ns</td><td>113.34</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>100 / 150</td><td>pass</td></tr>
 <tr><td>c6_o0slow</td><td>561,356</td><td>1,655,820</td><td>8.79 ns</td><td>113.71</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>56 / 85</td><td>pass</td></tr>
 <tr><td>c7_o0tight</td><td>563,547</td><td>1,646,680</td><td>9.19 ns</td><td>108.78</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>78 / 116</td><td>pass</td></tr>
 </tbody></table>
@@ -437,7 +437,7 @@ drt::gcNet::~gcNet() → FlexGCWorker::Impl::~Impl() → FlexDRWorker::~FlexDRWo
 <table><thead><tr><th>item</th><th>value</th></tr></thead><tbody>
 <tr><td>repository</td><td><code>bambu-rv32i-coupling</code></td></tr>
 <tr><td>branch</td><td><code>v2-shared-memory</code></td></tr>
-<tr><td>commit this document was generated from</td><td><code>276e0de</code></td></tr>
+<tr><td>commit this document was generated from</td><td><code>0166934</code></td></tr>
 </tbody></table>
 <p>The commit is stamped at generation time by <code>make_pdf.py</code>, so it names the state of the sources and the dataset that produced this PDF. Regenerating from that commit reproduces this document.</p>
 <h3>11.2 Paths</h3>
