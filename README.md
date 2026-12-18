@@ -12,9 +12,15 @@ get to the accelerator, who stalls and for how long, and whether the thing still
 behaves the same after synthesis. Every number below came out of a simulation or a
 Yosys run in this repository. Nothing is estimated.
 
-This is **V1**. It deliberately takes the simplest option at every decision point so
-the cost of the coupling itself is visible. [V2](#v1-versus-planned-v2) is the
-version that matches my research proposal.
+This README describes **V1**, which deliberately takes the simplest option at every
+decision point so the cost of the coupling itself is visible.
+
+**V2 is complete.** It implements the interface in the research proposal — argument
+block in memory, runtime element count, shared dual-port memory, blocking in EX —
+and carries it through Sky130HD place-and-route. It lives on the
+[`v2-shared-memory`](../../tree/v2-shared-memory) branch, summarised in
+[V1 versus V2](#v1-versus-v2) below. V1 is preserved unchanged on `main` and in
+`integration/cpu/` on both branches.
 
 ---
 
@@ -342,22 +348,60 @@ without a Vivado licence.
 
 ---
 
-## V1 versus planned V2
+## V1 versus V2
 
-V1 is the simplest thing that works, chosen so the handoff cost is measurable. V2 is
-the version that matches the research proposal.
+V1 is the simplest thing that works, chosen so the handoff cost is measurable. V2
+implements the interface in the research proposal and takes it through to silicon
+layout.
 
-| | **V1 (this repository)** | **V2 (planned)** |
+| | **V1 (`main`)** | **V2 (`v2-shared-memory`)** |
 |---|---|---|
-| Operand passing | two base addresses in `rs1`/`rs2` | argument block in memory, per the proposal's interface |
-| Element count | fixed at 8, compiled into the kernel | configurable, passed through the argument block |
-| Memory | separate 16-word scratchpad at `0x40`–`0x7F` | shared data memory, no separate scratchpad |
+| Operand passing | two base addresses in `rs1`/`rs2` | argument block in memory, pointer in `rs1` |
+| Element count | fixed at 8, compiled into the kernel | runtime, passed in `rs2` |
+| Memory | separate 16-word scratchpad at `0x40`–`0x7F` | shared dual-port data memory, no scratchpad |
 | Blocking point | decode side — PC and `IF/ID` freeze | EX stage |
-| Status | verified, results above | not started |
+| Accelerator `M_DataRdy` | tied to a constant | driven by the adapter from a real access |
+| Physical implementation | none, generic Yosys cell counts only | Sky130HD place-and-route, 7 configurations routed |
+| Status | **verified**, results above | **complete**, see below |
+
+### What V2 adds
+
+Eight Bambu configurations of the same dot-product kernel, of which six are distinct
+designs; seven taken through OpenROAD on Sky130HD. All seven reach timing closure
+with zero routing DRC violations. Integrated `DOTACC` latency, computed from
+post-route clock periods rather than requested ones, spans **4.03× at n=8 and 4.40×
+at n=16**.
+
+The designs retain antenna violations and implement memory in flip-flops rather than
+an SRAM macro, so V2 is a **feasibility demonstration, not a tapeout-ready result**.
+The autonomous architecture-exploration framework in the research proposal is **not
+implemented**; V2 establishes the substrate it would operate on.
+
+| V2 deliverable | path on `v2-shared-memory` |
+|---|---|
+| technical report | [`physical/REPORT.pdf`](../../blob/v2-shared-memory/physical/REPORT.pdf), [`REPORT.md`](../../blob/v2-shared-memory/physical/REPORT.md) |
+| measurement dataset | [`physical/results.csv`](../../blob/v2-shared-memory/physical/results.csv) |
+| findings and limitations | [`physical/FINDINGS.md`](../../blob/v2-shared-memory/physical/FINDINGS.md) |
+| V2 CPU RTL | `integration/v2_ex/rtl/` |
+| shared memory and adapter | `feasibility/shared_memory/` |
+| generated accelerators | `feasibility/stage_d/c*/dot_product.v` |
+| OpenROAD configuration | `physical/orfs/` |
+
+Verification entry points, all runnable from a clone:
+
+```sh
+feasibility/shared_memory/run_tests.sh      # shared memory and adapter, 8 checks
+feasibility/stage_d/verify_variants.sh      # each accelerator, 10 checks
+integration/cpu/run_step7_regressions.sh    # V1 preserved, 3 testbenches, 87 checks
+integration/v2_ex/run_tests.sh              # V2 CPU integration, 9 suites
+integration/v2_ex/run_stage_c.sh --random   # full RV32I regression, 15 suites
+integration/v2_ex/run_stage_d.sh            # CPU-integrated cycle measurement
+physical/collect_results.sh                 # regenerate results.csv
+```
 
 `integration/decoupled/` and `integration/proposal_blocking/` were created as
-starting points for this work but are still byte-identical copies of
-`integration/cpu/`, so they are not tracked here.
+starting points and remain byte-identical copies of `integration/cpu/`, so they are
+not tracked. The V2 work lives in `integration/v2_ex/` instead.
 
 ---
 
@@ -376,10 +420,11 @@ Scope boundaries and known gaps, not a to-do list:
 - **Formal equivalence covers the controller only.** The whole-design check is a
   cycle-exact trace comparison under one stimulus. No formal equivalence of the
   integrated CPU is claimed.
-- **No FPGA implementation.** No place-and-route, no Fmax, no timing closure, no
-  post-route numbers, no board-level top or pin assignment. Cell counts are generic
-  Yosys only. The clock period given to Bambu (10 ns) is an HLS scheduling
-  constraint, not a validated frequency.
+- **No physical implementation in V1.** No place-and-route, no Fmax, no timing
+  closure, no post-route numbers, no board-level top or pin assignment. Cell counts
+  are generic Yosys only, and the clock period given to Bambu (10 ns) is an HLS
+  scheduling constraint rather than a validated frequency. V2 closes this gap on
+  Sky130HD; see [V1 versus V2](#v1-versus-v2).
 - **Timing instrumentation samples on rising edges** before non-blocking assignments
   settle, so all cycle counts follow that convention. Comparing them to numbers
   measured under a different convention is not meaningful.
@@ -393,9 +438,11 @@ Scope boundaries and known gaps, not a to-do list:
 
 ## Third-party content
 
-`hls_out/dot_product.v` is generated by Bambu and includes components from the
-BAMBU/PANDA IP library that are tagged `PANDA_LGPLv3` and licensed under the GNU
-LGPL v3. Those headers are preserved in the file as generated. See
+`hls_out/dot_product.v`, and on the `v2-shared-memory` branch the eight generated
+accelerators under `feasibility/stage_d/c*/dot_product.v` and the earlier ones under
+`feasibility/bambu_*/`, are produced by Bambu and include components from the
+BAMBU/PANDA IP library tagged `PANDA_LGPLv3` and licensed under the GNU LGPL v3.
+Those headers are preserved in the files as generated. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The Bambu tool itself is not redistributed here.
