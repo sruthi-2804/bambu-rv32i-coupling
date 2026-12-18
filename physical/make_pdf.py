@@ -164,7 +164,7 @@ def md_to_html(md):
             i += 1
             continue
         if in_code:
-            out.append(html.escape(ln) + "\n")
+            out.append(html.escape(ln))
             i += 1
             continue
         if ln.strip() == "---":

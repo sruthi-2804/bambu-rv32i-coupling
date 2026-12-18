@@ -30,10 +30,11 @@ and measured end to end in nanoseconds.
 
 **How the latency spread was obtained, stated plainly.** The >=2x objective was
 met by generating configurations that are **substantially slower**, not by
-making any configuration faster than the baseline. `c1_base` at 273.42 ns
-(n=8) is the fastest design in the study and sits within 1.47x of the
-single-channel bandwidth floor; `c7_o0tight` reaches 1102.80 ns by lengthening
-the HLS schedule. The spread is therefore evidence that **the design space is
+making any configuration faster than the baseline. `c1_base` is the fastest
+design in the study at every element count, at 273.42 ns for n=8 and 467.46 ns
+for n=16, and it already sits close to the single-channel bandwidth floor:
+**1.56x of the floor at n=8 and 1.47x at n=16** (section 8.4). `c7_o0tight`
+reaches 1102.80 ns at n=8 by lengthening the HLS schedule. The spread is therefore evidence that **the design space is
 measurable**, which is what a future exploration framework would need, and not
 evidence of a performance improvement. Section 8.4 quantifies why no
 configuration can move much in the fast direction.
@@ -152,8 +153,20 @@ a vector result does not require a contract change. Verified by the
 DOTACC blocks in the **EX stage**. The controller sequence is
 
 ```
-IDLE ──custom_valid──▶ DRAIN ──!ex_mem_valid──▶ ARG0 ──▶ ARG1 ──▶ LAUNCH ──▶ WAIT ──accel_done──▶ COMMIT ──▶ IDLE
+IDLE  --custom_valid-->  DRAIN  --!ex_mem_valid-->  ARG0  -->  ARG1
+                                                                 |
+      IDLE  <--  COMMIT  <--accel_done--  WAIT  <--  LAUNCH  <---+
 ```
+
+| state | action |
+|---|---|
+| `IDLE` | wait for `custom_valid`, latch `rd`, `rs1`, `rs2` |
+| `DRAIN` | wait for `ex_mem_valid` to clear so older stores have committed |
+| `ARG0` | read `[rs1]`, latch the A base address |
+| `ARG1` | read `[rs1+4]`, latch the B base address |
+| `LAUNCH` | assert `accel_start` for exactly one cycle |
+| `WAIT` | hold the pipeline until `accel_done` |
+| `COMMIT` | write the result to `rd`, release the hold |
 
 Two control signals do distinct jobs, and both are load-bearing:
 
@@ -458,6 +471,16 @@ Arithmetic check: 1102.80 / 273.42 = 4.0333; 2058.56 / 467.46 = 4.4037.
 **Six distinct configurations** against a requirement of four, and the spread
 exceeds 2× at every element count including the meaningful n=8 and n=16.
 
+**How the spread was obtained.** It comes from configurations that are slower,
+not from any configuration that is faster. `c1_base` is the fastest design in
+the study at every element count and already sits at 1.56× of the single-channel
+bandwidth floor at n=8 and 1.47× at n=16 (section 8.4), so there is very little
+room to move in that direction. `c7_o0tight` is 4.03× slower at n=8 because its
+HLS schedule is longer and because its post-route period is 9.19 ns against
+c1_base's 8.82 ns. The result demonstrates that the configuration space is
+**measurable and well separated**, which is the prerequisite an exploration
+framework needs; it is not a demonstration of improved performance.
+
 ### 7.4 An interim negative result, recorded
 
 With c1–c5 alone the spread was **1.55× at n=8 and 1.63× at n=16** — the
@@ -659,8 +682,16 @@ The three no-op or duplicate configurations found here are exactly what an
 automated explorer must learn to avoid, and they were only detectable by
 generating the RTL and comparing it. A useful first automation step is therefore
 a **cheap equivalence filter** — compare generated netlists before committing to
-a two-hour physical run — since in this study 2 of 8 configurations were
-redundant and would have wasted 25 % of the implementation effort.
+a two-hour physical run. In this study such a comparison identified **25 %
+redundancy among the eight HLS candidates**: `c4_serial` duplicates `c1_base`
+and `c8_ostight` duplicates `c7_o0tight`.
+
+The two were caught at different points, which is itself the argument for the
+filter. `c8_ostight` was identified **before** place-and-route by comparing the
+generated RTL, so no implementation time was spent on it. `c4_serial` was not,
+and was routed in full before its duplication became evident — roughly two
+hours of place-and-route that produced numbers identical to `c1_base` in every
+digit. An automated filter applied at generation time would have caught both.
 
 **Toward a stronger benchmark.**
 The dot product is bandwidth-bound at intensity 0.5, so scheduling options can
