@@ -296,10 +296,15 @@ def git_commit():
     try:
         h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
                            capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+        # Scoped to this directory, which holds everything the document is
+        # built from: REPORT.md, results.csv, figures/ and this script.
+        # Unrelated churn elsewhere in the repository, such as regenerated test
+        # logs, does not change what was rendered and must not flag the stamp.
+        dirty = subprocess.run(["git", "status", "--porcelain",
+                                "--untracked-files=no", "--", "."],
                                cwd=HERE, capture_output=True, text=True,
                                check=True).stdout.strip()
-        return f"{h} (working tree has uncommitted changes)" if dirty else h
+        return f"{h} (report sources have uncommitted changes)" if dirty else h
     except Exception:
         return "unknown"
 
