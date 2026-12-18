@@ -12,9 +12,45 @@ get to the accelerator, who stalls and for how long, and whether the thing still
 behaves the same after synthesis. Every number below came out of a simulation or a
 Yosys run in this repository. Nothing is estimated.
 
-This is **V1**. It deliberately takes the simplest option at every decision point so
-the cost of the coupling itself is visible. [V2](#v1-versus-planned-v2) is the
-version that matches my research proposal.
+> ## Latest research: V2 shared-memory feasibility study
+>
+> V2 extends this five-stage RV32I processor with a blocking `DOTACC` custom
+> instruction and a Bambu-generated accelerator that accesses the CPU's **shared
+> dual-port data memory**, replacing V1's separate scratchpad.
+>
+> **Experimental results (Sky130HD, OpenROAD):**
+>
+> - Eight HLS configurations explored; **six distinct designs** obtained.
+> - **Seven configurations physically implemented**, all with timing closure and
+>   zero routing DRC violations.
+> - CPU-integrated latency spread: **4.03× at n=8 and 4.40× at n=16**, computed
+>   from post-route clock periods.
+> - Functional verification passed under the tested hazard and memory-access
+>   scenarios.
+>
+> **Limitations.** The physical implementations retain antenna-rule violations,
+> and the shared memory is implemented with flip-flops rather than an SRAM macro,
+> so this is a feasibility demonstration and not a tapeout-ready result. The
+> autonomous architecture-exploration framework remains future work.
+>
+> **Artifacts:**
+>
+> - [V2 shared-memory branch](https://github.com/sruthi-2804/bambu-rv32i-coupling/tree/v2-shared-memory)
+> - [Technical feasibility report (PDF)](https://github.com/sruthi-2804/bambu-rv32i-coupling/blob/v2-shared-memory/physical/REPORT.pdf)
+> - [Experimental results (CSV)](https://github.com/sruthi-2804/bambu-rv32i-coupling/blob/v2-shared-memory/physical/results.csv)
+> - [Findings and limitations](https://github.com/sruthi-2804/bambu-rv32i-coupling/blob/v2-shared-memory/physical/FINDINGS.md)
+>
+> **This `main` branch preserves the earlier V1 scratchpad implementation**, which
+> the rest of this README documents. The V2 branch carries the current
+> shared-memory feasibility demonstration.
+
+---
+
+This README documents **V1**. It deliberately takes the simplest option at every
+decision point so the cost of the coupling itself is visible. V2, which matches the
+research proposal, is complete and lives on the
+[`v2-shared-memory`](https://github.com/sruthi-2804/bambu-rv32i-coupling/tree/v2-shared-memory) branch; see
+[V1 versus V2](#v1-versus-v2) below.
 
 ---
 
@@ -342,18 +378,22 @@ without a Vivado licence.
 
 ---
 
-## V1 versus planned V2
+## V1 versus V2
 
-V1 is the simplest thing that works, chosen so the handoff cost is measurable. V2 is
-the version that matches the research proposal.
+V1 is the simplest thing that works, chosen so the handoff cost is measurable. V2
+implements the interface in the research proposal and carries it through to silicon
+layout. V1 is on this `main` branch; V2 is on
+[`v2-shared-memory`](https://github.com/sruthi-2804/bambu-rv32i-coupling/tree/v2-shared-memory).
 
-| | **V1 (this repository)** | **V2 (planned)** |
+| | **V1 (`main`, this branch)** | **V2 (`v2-shared-memory`)** |
 |---|---|---|
-| Operand passing | two base addresses in `rs1`/`rs2` | argument block in memory, per the proposal's interface |
-| Element count | fixed at 8, compiled into the kernel | configurable, passed through the argument block |
-| Memory | separate 16-word scratchpad at `0x40`–`0x7F` | shared data memory, no separate scratchpad |
+| Operand passing | two base addresses in `rs1`/`rs2` | argument block in memory, pointer in `rs1` |
+| Element count | fixed at 8, compiled into the kernel | runtime, passed in `rs2` |
+| Memory | separate 16-word scratchpad at `0x40`–`0x7F` | shared dual-port data memory, no scratchpad |
 | Blocking point | decode side — PC and `IF/ID` freeze | EX stage |
-| Status | verified, results above | not started |
+| Accelerator `M_DataRdy` | tied to a constant | driven by the adapter from a real access |
+| Physical implementation | none; generic Yosys cell counts only | Sky130HD place-and-route, 7 configurations routed |
+| Status | **verified**, results above | **complete** — 4.03× / 4.40× latency spread, [report](https://github.com/sruthi-2804/bambu-rv32i-coupling/blob/v2-shared-memory/physical/REPORT.pdf) |
 
 `integration/decoupled/` and `integration/proposal_blocking/` were created as
 starting points for this work but are still byte-identical copies of
@@ -376,10 +416,12 @@ Scope boundaries and known gaps, not a to-do list:
 - **Formal equivalence covers the controller only.** The whole-design check is a
   cycle-exact trace comparison under one stimulus. No formal equivalence of the
   integrated CPU is claimed.
-- **No FPGA implementation.** No place-and-route, no Fmax, no timing closure, no
-  post-route numbers, no board-level top or pin assignment. Cell counts are generic
-  Yosys only. The clock period given to Bambu (10 ns) is an HLS scheduling
-  constraint, not a validated frequency.
+- **No physical implementation in V1.** No place-and-route, no Fmax, no timing
+  closure, no post-route numbers, no board-level top or pin assignment. Cell counts
+  are generic Yosys only, and the clock period given to Bambu (10 ns) is an HLS
+  scheduling constraint rather than a validated frequency. V2 closes this gap on
+  Sky130HD; see the
+  [technical report](https://github.com/sruthi-2804/bambu-rv32i-coupling/blob/v2-shared-memory/physical/REPORT.pdf).
 - **Timing instrumentation samples on rising edges** before non-blocking assignments
   settle, so all cycle counts follow that convention. Comparing them to numbers
   measured under a different convention is not meaningful.
@@ -393,9 +435,10 @@ Scope boundaries and known gaps, not a to-do list:
 
 ## Third-party content
 
-`hls_out/dot_product.v` is generated by Bambu and includes components from the
-BAMBU/PANDA IP library that are tagged `PANDA_LGPLv3` and licensed under the GNU
-LGPL v3. Those headers are preserved in the file as generated. See
+`hls_out/dot_product.v` on this branch, and the eight generated accelerators under
+`feasibility/stage_d/` on the `v2-shared-memory` branch, are produced by Bambu and
+include components from the BAMBU/PANDA IP library that are tagged `PANDA_LGPLv3`
+and licensed under the GNU LGPL v3. Those headers are preserved in the file as generated. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The Bambu tool itself is not redistributed here.
