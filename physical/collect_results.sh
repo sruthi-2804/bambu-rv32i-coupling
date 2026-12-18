@@ -26,6 +26,9 @@ declare -A HLS_OPTS=(
   [c3_nochain]="-O2 --clock-period=10 --no-chaining --do-not-chain-memories"
   [c4_serial]="-O2 --clock-period=10 --serialize-memory-accesses"
   [c5_fastclk]="-O3 --clock-period=5 --speculative-sdc-scheduling"
+  [c6_o0slow]="-O0 --clock-period=10 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
+  [c7_o0tight]="-O0 --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
+  [c8_ostight]="-Os --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
 )
 
 cycles_for() {   # cycles_for <variant> <n>
@@ -34,7 +37,7 @@ cycles_for() {   # cycles_for <variant> <n>
 
 echo "config,hls_options,n,cpu_integrated_cycles,cell_area_um2,min_period_ns,fmax_mhz,integrated_latency_ns,wns_ns,tns_ns,setup_violations,hold_violations,drc_violations,antenna_violations,lec,status"
 
-for v in c1_base c2_o0 c3_nochain c4_serial c5_fastclk; do
+for v in c1_base c2_o0 c3_nochain c4_serial c5_fastclk c6_o0slow c7_o0tight c8_ostight; do
     L=$FLOW/logs/sky130hd/rv32i_dotacc_$v/base
     R=$FLOW/reports/sky130hd/rv32i_dotacc_$v/base
     opts=${HLS_OPTS[$v]}
