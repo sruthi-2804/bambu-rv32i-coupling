@@ -171,6 +171,18 @@ def md_to_html(md):
             out.append("<hr/>")
             i += 1
             continue
+        # ![alt](path.svg) -> the SVG inlined, so the PDF carries no external refs
+        m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", ln)
+        if m:
+            src = HERE / m.group(2)
+            if src.exists():
+                svg = src.read_text()
+                svg = re.sub(r"<\?xml[^>]*\?>", "", svg)
+                out.append(f'<div class="figure">{svg}</div>')
+            else:
+                out.append(f'<p><em>missing figure: {html.escape(m.group(2))}</em></p>')
+            i += 1
+            continue
         m = re.match(r"^(#{1,4})\s+(.*)", ln)
         if m:
             lv = len(m.group(1))
@@ -266,6 +278,9 @@ strong { color: #10263a; }
 .axis { stroke: #8c99a6; stroke-width: 1.2; }
 .banner { background: #fff8e8; border: 1px solid #e0c78a; border-left: 4px solid #d79a21;
           padding: 9px 13px; margin: 13px 0; font-size: 9.4pt; }
+.figure { margin: 14px 0; page-break-inside: avoid; text-align: center; }
+.figure svg { width: 100%; max-width: 175mm; height: auto; }
+h2 + p + p { }
 .figcap { font-size: 8.6pt; color: #5a6672; text-align: center; margin: -4px 0 14px;
           font-family: "DejaVu Sans", Arial, sans-serif; }
 """
@@ -278,16 +293,16 @@ def main():
     figs = (
         '<h3>Figures</h3>'
         + bar_chart(lat, "8", "Integrated DOTACC latency at n=8")
-        + '<div class="figcap">Figure 1. Measured latency at n=8. '
+        + '<div class="figcap">Figure 2. Measured latency at n=8. '
           'c7_o0tight is 4.03x c1_base.</div>'
         + bar_chart(lat, "16", "Integrated DOTACC latency at n=16")
-        + '<div class="figcap">Figure 2. Measured latency at n=16. '
+        + '<div class="figcap">Figure 3. Measured latency at n=16. '
           'c7_o0tight is 4.40x c1_base.</div>'
         + scaling_chart(lat)
-        + '<div class="figcap">Figure 3. Latency against element count. The ordering changes '
+        + '<div class="figcap">Figure 4. Latency against element count. The ordering changes '
           'between n=1 and n=8 because fixed overhead dominates at n=1.</div>'
         + period_chart(per)
-        + '<div class="figcap">Figure 4. Minimum clock period varies by only 6 percent across '
+        + '<div class="figcap">Figure 5. Minimum clock period varies by only 6 percent across '
           'configurations, because the critical path belongs to the CPU and memory rather than '
           'the accelerator.</div>'
     )

@@ -372,7 +372,8 @@ The consolidated technical report for Prof. Pilato is in this directory:
 |---|---|
 | `REPORT.md` | editable Markdown source |
 | `REPORT.html` | styled HTML with inline SVG figures |
-| `REPORT.pdf` | 20-page print version |
+| `figures/architecture.svg` | Figure 1, the block diagram |
+| `REPORT.pdf` | 16-page print version |
 | `make_pdf.py` | regenerates HTML and PDF from REPORT.md and results.csv |
 
 The HTML and PDF are generated from `REPORT.md`, and the four figures are built

@@ -1,0 +1,130 @@
+<svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="7" refX="8.5" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#44525f"/>
+    </marker>
+    <marker id="ahb" markerWidth="9" markerHeight="7" refX="8.5" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#2d6cb5"/>
+    </marker>
+    <marker id="ahr" markerWidth="9" markerHeight="7" refX="8.5" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#c0392b"/>
+    </marker>
+    <style>
+      .blk  { fill:#ffffff; stroke:#44525f; stroke-width:1.5; rx:4; }
+      .cpu  { fill:#eef3f8; stroke:#2d6cb5; stroke-width:1.5; rx:4; }
+      .acc  { fill:#f3eef8; stroke:#7a4fa3; stroke-width:1.5; rx:4; }
+      .mem  { fill:#eef8f1; stroke:#3f8f5e; stroke-width:1.5; rx:4; }
+      .ctl  { fill:#fdf4e6; stroke:#b5862d; stroke-width:1.5; rx:4; }
+      .t    { font-size:13px; fill:#15222e; text-anchor:middle; }
+      .tb   { font-size:13px; font-weight:600; fill:#15222e; text-anchor:middle; }
+      .ts   { font-size:10.5px; fill:#55626e; text-anchor:middle; }
+      .lbl  { font-size:10px; fill:#44525f; }
+      .lblb { font-size:10px; fill:#2d6cb5; font-weight:600; }
+      .lblr { font-size:10px; fill:#c0392b; font-weight:600; }
+      .ln   { stroke:#44525f; stroke-width:1.4; fill:none; }
+      .lnb  { stroke:#2d6cb5; stroke-width:1.8; fill:none; }
+      .lnr  { stroke:#c0392b; stroke-width:1.8; fill:none; }
+      .dash { stroke-dasharray:4 3; }
+      .ttl  { font-size:14px; font-weight:600; fill:#1b4a7a; }
+    </style>
+  </defs>
+
+  <rect x="18" y="14" width="864" height="632" fill="none" stroke="#c8d4e0" stroke-width="1" rx="6"/>
+  <text x="34" y="38" class="ttl">riscv_cpu  (V2 integrated design, synthesis top level)</text>
+
+  <!-- instruction memory -->
+  <rect class="blk" x="36" y="62" width="112" height="52"/>
+  <text class="tb" x="92" y="83">instruction</text>
+  <text class="tb" x="92" y="99">memory</text>
+
+  <!-- pipeline -->
+  <rect class="cpu" x="186" y="62" width="88" height="52"/>
+  <text class="tb" x="230" y="86">IF</text>
+  <text class="ts" x="230" y="102">fetch</text>
+
+  <rect class="cpu" x="294" y="62" width="88" height="52"/>
+  <text class="tb" x="338" y="86">ID</text>
+  <text class="ts" x="338" y="102">decode</text>
+
+  <rect class="cpu" x="402" y="62" width="100" height="52" stroke-width="2.4"/>
+  <text class="tb" x="452" y="86">EX</text>
+  <text class="ts" x="452" y="102">DOTACC blocks</text>
+
+  <rect class="cpu" x="522" y="62" width="88" height="52"/>
+  <text class="tb" x="566" y="86">MEM</text>
+  <text class="ts" x="566" y="102">load/store</text>
+
+  <rect class="cpu" x="630" y="62" width="88" height="52"/>
+  <text class="tb" x="674" y="86">WB</text>
+  <text class="ts" x="674" y="102">writeback</text>
+
+  <line class="ln" x1="148" y1="88" x2="184" y2="88" marker-end="url(#ah)"/>
+  <line class="ln" x1="274" y1="88" x2="292" y2="88" marker-end="url(#ah)"/>
+  <line class="ln" x1="382" y1="88" x2="400" y2="88" marker-end="url(#ah)"/>
+  <line class="ln" x1="502" y1="88" x2="520" y2="88" marker-end="url(#ah)"/>
+  <line class="ln" x1="610" y1="88" x2="628" y2="88" marker-end="url(#ah)"/>
+
+  <!-- controller -->
+  <rect class="ctl" x="330" y="176" width="244" height="110"/>
+  <text class="tb" x="452" y="198">accel_ex_controller</text>
+  <text class="ts" x="452" y="220">IDLE → DRAIN → ARG0 → ARG1</text>
+  <text class="ts" x="452" y="236">→ LAUNCH → WAIT → COMMIT</text>
+  <text class="ts" x="452" y="258">cpu_hold freezes PC, IF/ID, ID/EX</text>
+  <text class="ts" x="452" y="272">ex_bubble blocks EX/MEM</text>
+
+  <line class="lnb" x1="452" y1="116" x2="452" y2="174" marker-end="url(#ahb)"/>
+  <text class="lblb" x="458" y="142">custom_valid</text>
+  <text class="lbl" x="458" y="156">id_ex_valid &amp; id_ex_accel</text>
+
+  <path class="ln" d="M 574 220 L 700 220 L 700 116" marker-end="url(#ah)"/>
+  <text class="lbl" x="606" y="214">commit_valid → rd</text>
+
+  <!-- accelerator -->
+  <rect class="acc" x="636" y="314" width="222" height="76"/>
+  <text class="tb" x="747" y="338">dot_product</text>
+  <text class="ts" x="747" y="356">Bambu HLS accelerator</text>
+  <text class="ts" x="747" y="372">statically scheduled, ignores M_DataRdy</text>
+
+  <path class="lnb" d="M 574 250 L 606 250 L 606 338 L 634 338" marker-end="url(#ahb)"/>
+  <text class="lblb" x="580" y="300">a, b, n</text>
+  <text class="lblb" x="580" y="314">start_port</text>
+
+  <path class="ln dash" d="M 858 352 L 878 352 L 878 160 L 566 160 L 566 192 L 572 192" marker-end="url(#ah)"/>
+  <text class="lbl" x="700" y="154">done_port, return_port</text>
+
+  <!-- adapter -->
+  <rect class="acc" x="636" y="424" width="222" height="58"/>
+  <text class="tb" x="747" y="447">bambu_mem_adapter</text>
+  <text class="ts" x="747" y="465">size decode, range check, zero added cycles</text>
+
+  <line class="lnr" x1="747" y1="390" x2="747" y2="422" marker-end="url(#ahr)"/>
+  <text class="lblr" x="733" y="404" text-anchor="end">MEM_ACC_11</text>
+  <text class="lbl" x="733" y="417" text-anchor="end">one 32-bit channel</text>
+
+  <!-- memory -->
+  <rect class="mem" x="150" y="520" width="708" height="104"/>
+  <text class="tb" x="504" y="544">dual_port_data_memory — 256 × 32 bits, no private scratchpad</text>
+
+  <rect class="blk" x="186" y="558" width="286" height="48" fill="#ffffff"/>
+  <text class="tb" x="329" y="578">Port A — CPU</text>
+  <text class="ts" x="329" y="595">combinational read</text>
+
+  <rect class="blk" x="536" y="558" width="286" height="48" fill="#ffffff"/>
+  <text class="tb" x="679" y="578">Port B — accelerator</text>
+  <text class="ts" x="679" y="595">registered, fixed 1-cycle latency</text>
+
+  <line class="lnr" x1="747" y1="482" x2="747" y2="556" marker-end="url(#ahr)"/>
+
+  <path class="ln" d="M 566 116 L 566 140 L 120 140 L 120 582 L 184 582" marker-end="url(#ah)"/>
+  <text class="lbl" x="128" y="360">MEM-stage</text>
+  <text class="lbl" x="128" y="374">load / store</text>
+
+  <path class="lnb" d="M 330 286 L 330 516" marker-end="url(#ahb)"/>
+  <text class="lblb" x="240" y="420">argument-block</text>
+  <text class="lblb" x="240" y="434">fetch via port A</text>
+  <text class="lbl" x="240" y="450">[rs1], [rs1+4]</text>
+
+  <text class="ts" x="504" y="640" style="font-size:10px; fill:#55626e;">
+    Port B must never be stalled or arbitrated: the accelerator is statically scheduled, so any latency other than one cycle corrupts the result silently.
+  </text>
+</svg>

@@ -3,6 +3,66 @@
 **Sky130HD physical implementation of a blocking custom instruction driving an HLS-generated accelerator over shared memory**
 
 Prepared for review by Prof. Christian Pilato.
+Author: Sruthi A. · Date: 18 December 2026 · Repository: `bambu-rv32i-coupling`, branch `v2-shared-memory`, commit `9edb77c`.
+
+---
+
+## Abstract
+
+A five-stage RV32I core was extended with a blocking custom instruction,
+`DOTACC`, that drives a Bambu-generated dot-product accelerator sharing the
+CPU's data memory through a second port. Eight HLS configurations of the same
+kernel were generated, of which six proved to be distinct designs; seven were
+taken through Sky130HD place-and-route. All seven achieved timing closure with
+zero routing DRC violations. Integrated instruction latency, derived from
+post-route clock periods rather than requested ones, spans **4.03x at n=8 and
+4.40x at n=16** across six distinct configurations, satisfying the >=2x
+objective. The designs retain 56 to 154 antenna-violating nets and implement
+memory in flip-flops rather than an SRAM macro, so this is a feasibility
+demonstration and not a tapeout-ready result. The proposed autonomous
+architecture-exploration framework is not implemented.
+
+## Executive summary
+
+**What was achieved.** A working CPU-accelerator coupling over shared memory,
+verified under all tested hazard conditions, implemented in a real technology,
+and measured end to end in nanoseconds.
+
+**How the latency spread was obtained, stated plainly.** The >=2x objective was
+met by generating configurations that are **substantially slower**, not by
+making any configuration faster than the baseline. `c1_base` at 273.42 ns
+(n=8) is the fastest design in the study and sits within 1.47x of the
+single-channel bandwidth floor; `c7_o0tight` reaches 1102.80 ns by lengthening
+the HLS schedule. The spread is therefore evidence that **the design space is
+measurable**, which is what a future exploration framework would need, and not
+evidence of a performance improvement. Section 8.4 quantifies why no
+configuration can move much in the fast direction.
+
+**What limits the design.** The clock period is set by the CPU and the memory
+interface, not by the accelerator, so HLS options cannot move frequency; they
+can only move cycle counts. Area is dominated by the flip-flop data memory,
+which is near-constant across configurations.
+
+**What is not claimed.** Not tapeout readiness, not exhaustive architectural
+correctness, and not any part of the autonomous exploration framework.
+
+---
+
+## Contents
+
+1. Research Objective
+2. System Architecture
+3. Implementation Methodology
+4. Experimental Configurations
+5. Functional Verification
+6. Physical Implementation Results
+7. Latency Results
+8. Critical-Path Analysis
+9. Key Findings and Limitations
+10. Conclusions and Future Work
+11. Artifacts and Evidence Paths
+
+---
 
 This document reports a **feasibility demonstration**. It is not an
 implementation of the proposed autonomous architecture-exploration framework,
@@ -37,8 +97,11 @@ prerequisites:
 
 1. **A real coupling.** An HLS-generated accelerator driven by a custom RISC-V
    instruction, sharing the CPU's data memory rather than a private scratchpad.
-2. **Architectural correctness.** The custom instruction preserves register and
-   memory semantics under forwarding, hazards, branches and flushes.
+2. **Architectural correctness under the tested scenarios.** The custom
+   instruction preserves register and memory semantics under forwarding,
+   load-use hazards, branches and flushes, across the directed and random
+   tests listed in section 5. This is simulation evidence over a finite test
+   set, not an exhaustive proof.
 3. **A measurable design space.** Different HLS configurations of the *same*
    kernel produce genuinely different hardware with measurably different
    latency.
@@ -55,44 +118,12 @@ met, with the margins reported in section 7.
 
 ### 2.1 Overview
 
-```
-                    ┌──────────────────────────────────────────────┐
-                    │              riscv_cpu (V2)                  │
-                    │                                              │
-   ┌────────┐       │  IF → ID → EX → MEM → WB   5-stage pipeline  │
-   │ instr  │──────▶│            │                                 │
-   │ memory │       │            │ DOTACC detected in EX           │
-   └────────┘       │            ▼                                 │
-                    │   ┌──────────────────────┐                   │
-                    │   │ accel_ex_controller  │                   │
-                    │   │  IDLE → DRAIN →      │                   │
-                    │   │  ARG0 → ARG1 →       │                   │
-                    │   │  LAUNCH → WAIT →     │                   │
-                    │   │  COMMIT              │                   │
-                    │   └───┬─────────┬────────┘                   │
-                    │       │         │ a, b, n, start             │
-                    │  arg  │         ▼                            │
-                    │  fetch│   ┌──────────────┐                   │
-                    │       │   │ dot_product  │ Bambu HLS         │
-                    │       │   │ (accelerator)│                   │
-                    │       │   └──────┬───────┘                   │
-                    │       │          │ MEM_ACC_11                │
-                    │       │          │ single 32-bit channel     │
-                    │       │          ▼                           │
-                    │       │   ┌──────────────────┐               │
-                    │       │   │ bambu_mem_adapter│               │
-                    │       │   └──────┬───────────┘               │
-                    │       │          │                           │
-                    │   ┌───▼──────────▼───────────────────┐       │
-                    │   │   dual_port_data_memory          │       │
-                    │   │   256 x 32 bits                  │       │
-                    │   │                                  │       │
-                    │   │  Port A: CPU      combinational  │       │
-                    │   │  Port B: accel    registered,    │       │
-                    │   │                   fixed 1 cycle  │       │
-                    │   └──────────────────────────────────┘       │
-                    └──────────────────────────────────────────────┘
-```
+![Figure 1](figures/architecture.svg)
+
+**Figure 1.** Integrated V2 design. The CPU owns port A of the shared memory;
+the accelerator owns port B through the adapter. There is no private
+scratchpad. DOTACC is detected in EX, where the controller holds the pipeline
+for the whole accelerator run.
 
 ### 2.2 The DOTACC instruction
 
@@ -296,7 +327,9 @@ have changed the external protocol. It did not.
 ### 5.3 Negative controls
 
 An all-pass suite proves nothing without evidence that it can fail. Four
-deliberate defects were injected and all were caught:
+deliberate defects were injected. **Three were caught. The fourth was not, and
+it is reported because it exposes a limitation of that particular test rather
+than a property of the design:**
 
 | injected defect | detected by |
 |---|---|
@@ -305,7 +338,8 @@ deliberate defects were injected and all were caught:
 | DOTACC allowed into EX/MEM | deadlock, zero launches |
 | FSM reset removed, registers powered up X | *not* detected — see below |
 
-The fourth is reported because it **failed to discriminate**. The accelerator
+The fourth case is a **negative result about the test, not about the design**.
+The accelerator
 recovers from an all-X power-up with or without its FSM reset, because the FSM
 walks back to idle long before the first DOTACC. The protective mechanism is
 therefore not the reset, and the evidence that the walk is harmless is a
@@ -495,8 +529,11 @@ the one near the architectural limit.
 
 ### 9.1 Findings
 
-**The coupling works and is architecturally correct.** DOTACC executes in EX
-with correct register and memory semantics under forwarding, load-use hazards,
+**The coupling works and is correct under every scenario tested.** The claim is
+bounded by the test set in section 5 and by the fact that synthesis itself is
+not formally verified; it is not a proof of architectural correctness in
+general. DOTACC executes in EX with correct register and memory semantics
+under forwarding, load-use hazards,
 stores immediately before the instruction, dependent instructions immediately
 after, back-to-back issue, and branch flushes. 15 regression suites covering the
 unmodified RV32I core pass against the V2 CPU with **identical aggregate CPI**
@@ -584,8 +621,9 @@ step for reducing area.
 
 1. An HLS-generated accelerator can be coupled to an RV32I pipeline through a
    custom blocking instruction sharing the CPU's data memory, with **no private
-   scratchpad** and with architectural semantics preserved under all tested
-   hazard conditions.
+   scratchpad**, and architectural semantics are preserved **under every hazard
+   condition tested**. The evidence is simulation over the directed and random
+   suites of section 5; no exhaustive or formal correctness claim is made.
 2. The coupling survives physical implementation: seven configurations routed on
    Sky130HD with **timing closure and zero routing DRC violations**.
 3. Different HLS configurations of the same kernel produce measurably different
