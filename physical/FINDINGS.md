@@ -251,10 +251,31 @@ Six distinct configurations against a requirement of four, and the spread
 exceeds 2x at every element count including the meaningful n=8 and n=16.
 
 c7_o0tight is the one configuration whose clock period moved materially, 9.19 ns
-against the 8.67 to 8.82 ns the others share. Its 2 ns HLS target produced a
-deeper accelerator datapath, enough that the accelerator rather than the
-CPU-adapter-memory path became critical. So it is slower on both axes, cycles
-and frequency, and both contribute to its latency.
+against the 8.67 to 8.82 ns the others share, so it is slower on both axes.
+
+An earlier note here claimed its accelerator datapath had become critical. That
+was wrong, and the timing reports say otherwise. The worst setup paths are:
+
+| config | worst setup path | nature |
+|---|---|---|
+| c1_base | `Controller_i._present_state[18]` -> `dmem_inst.accel_rdata[11]` | accelerator to memory |
+| c3_nochain | `Controller_i._present_state[14]` -> `dmem_inst.accel_rdata[25]` | accelerator to memory |
+| c5_fastclk | `Controller_i._present_state[14]` -> `dmem_inst.accel_rdata[17]` | accelerator to memory |
+| c2_o0 | `ex_mem_valid` -> `ex_mem_alu_result[30]` | CPU internal |
+| c6_o0slow | `mem_wb_rd[3]` -> `ex_mem_alu_result[28]` | CPU internal |
+| c7_o0tight | `mem_wb_rd[3]` -> `instruction[26]` | CPU writeback to fetch |
+
+No configuration is limited by logic inside the accelerator's datapath. Three
+are limited by the accelerator-to-memory handoff, which is the adapter and the
+port B read register, and three by CPU paths. c7's critical path is the
+writeback-to-fetch loop through the forwarding network, branch resolution and
+the instruction memory, which belongs entirely to the CPU.
+
+The remaining variation, 8.67 to 9.19 ns, is therefore a layout effect rather
+than a logic-depth effect: as the accelerator's size and shape change, CPU
+logic is displaced and its wire delays change. That reinforces rather than
+weakens the conclusion in section 3, since it means HLS options still cannot
+reach the structures that set the period.
 
 Nothing architectural changed. Kernel, CPU, memory, adapter, single 32-bit
 channel and the one-cycle read contract are as verified in Stages A to D, and
@@ -342,3 +363,18 @@ cd ~/bambu_rv32i/physical && ./collect_results.sh > results.csv
 
 Evidence paths are in section 8. Per-configuration archived reports are under
 `physical/orfs/results_*/` and `physical/orfs/run2_util30_routed/`.
+
+## 13. Technical report
+
+The consolidated technical report for Prof. Pilato is in this directory:
+
+| file | content |
+|---|---|
+| `REPORT.md` | editable Markdown source |
+| `REPORT.html` | styled HTML with inline SVG figures |
+| `REPORT.pdf` | 20-page print version |
+| `make_pdf.py` | regenerates HTML and PDF from REPORT.md and results.csv |
+
+The HTML and PDF are generated from `REPORT.md`, and the four figures are built
+from `results.csv` at generation time, so neither the prose nor the charts can
+drift from the measured data. Regenerate with `python3 make_pdf.py`.

@@ -1,0 +1,380 @@
+<!doctype html><html><head><meta charset='utf-8'><title>RV32I-Bambu Accelerator Coupling: Feasibility Study</title><style>
+@page { size: A4; margin: 17mm 15mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.2pt; line-height: 1.48;
+       color: #1a1a1a; max-width: 185mm; margin: 0 auto; }
+h1 { font-size: 20pt; line-height: 1.25; border-bottom: 2.5px solid #2d6cb5;
+     padding-bottom: 7px; margin: 0 0 4px; }
+h2 { font-size: 14pt; color: #1b4a7a; border-bottom: 1px solid #c8d4e0;
+     padding-bottom: 3px; margin: 22px 0 9px; page-break-after: avoid; }
+h3 { font-size: 11.4pt; color: #2d3b48; margin: 15px 0 6px; page-break-after: avoid; }
+h4 { font-size: 10.4pt; color: #2d3b48; margin: 12px 0 5px; }
+p { margin: 7px 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 11px 0; font-size: 8.7pt;
+        page-break-inside: avoid; font-family: "DejaVu Sans", Arial, sans-serif; }
+th { background: #eef3f8; border: 1px solid #b9c7d4; padding: 5px 6px; text-align: left;
+     font-weight: 600; }
+td { border: 1px solid #ccd6e0; padding: 4px 6px; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt;
+       background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f7f9fb; border: 1px solid #d8e0e8; border-left: 3px solid #2d6cb5;
+      padding: 9px 11px; overflow-x: auto; page-break-inside: avoid; margin: 10px 0; }
+pre code { background: none; padding: 0; font-size: 8.1pt; line-height: 1.32; }
+ul, ol { margin: 7px 0 7px 20px; padding: 0; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #d8e0e8; margin: 18px 0; }
+strong { color: #10263a; }
+.chart { width: 100%; height: auto; margin: 13px 0; page-break-inside: avoid; }
+.ct { font: 600 12px "DejaVu Sans", Arial; fill: #1b4a7a; text-anchor: middle; }
+.yl { font: 9px "DejaVu Sans", Arial; fill: #5a6672; text-anchor: end; }
+.xl { font: 9.5px "DejaVu Sans", Arial; fill: #2d3b48; text-anchor: middle; }
+.vl { font: 600 9px "DejaVu Sans", Arial; fill: #1a1a1a; text-anchor: middle; }
+.lg { font: 9.5px "DejaVu Sans", Arial; fill: #2d3b48; }
+.ax { font: 9.5px "DejaVu Sans", Arial; fill: #5a6672; text-anchor: middle; }
+.grid { stroke: #e2e8ee; stroke-width: 1; }
+.axis { stroke: #8c99a6; stroke-width: 1.2; }
+.banner { background: #fff8e8; border: 1px solid #e0c78a; border-left: 4px solid #d79a21;
+          padding: 9px 13px; margin: 13px 0; font-size: 9.4pt; }
+.figcap { font-size: 8.6pt; color: #5a6672; text-align: center; margin: -4px 0 14px;
+          font-family: "DejaVu Sans", Arial, sans-serif; }
+</style></head><body><h1>RV32I–Bambu Accelerator Coupling: A Feasibility Study</h1>
+<p><strong>Sky130HD physical implementation of a blocking custom instruction driving an HLS-generated accelerator over shared memory</strong></p>
+<p>Prepared for review by Prof. Christian Pilato.</p>
+<p>This document reports a <strong>feasibility demonstration</strong>. It is not an implementation of the proposed autonomous architecture-exploration framework, and it does not claim tapeout readiness. Section 10 states explicitly what has and has not been demonstrated.</p>
+<p>Every number is taken from a log or report in this repository or in the OpenROAD output tree. Paths are cited in section 11. All measurements are reproducible with the commands in <code>FINDINGS.md</code> section 12.</p>
+<div class="banner"><strong>Scope.</strong> This is a feasibility demonstration. The designs are timing-closed and routing-DRC-clean but retain antenna violations, so no tapeout readiness is claimed. The proposed autonomous architecture-exploration framework is not implemented.</div><hr/>
+<h2>1. Research Objective</h2>
+<h3>1.1 The longer-term proposal</h3>
+<p>The research proposal is an <strong>agent-guided architecture exploration framework</strong>: a system that would search the HLS configuration space automatically, use models to decide which configurations are worth synthesising, and close the loop with RTL-level verification so that each candidate is both measured and proven correct before the next decision is made.</p>
+<p><strong>None of that automation exists yet.</strong> Every configuration in this study was chosen by hand, every verification run was launched explicitly, and every physical implementation was started manually.</p>
+<h3>1.2 What this study set out to demonstrate</h3>
+<p>Before an exploration framework is worth building, the thing it would explore has to be shown to exist and to be measurable. This study establishes four prerequisites:</p>
+<ol><li><strong>A real coupling.</strong> An HLS-generated accelerator driven by a custom RISC-V instruction, sharing the CPU&#x27;s data memory rather than a private scratchpad.</li><li><strong>Architectural correctness.</strong> The custom instruction preserves register and memory semantics under forwarding, hazards, branches and flushes.</li><li><strong>A measurable design space.</strong> Different HLS configurations of the <em>same</em> kernel produce genuinely different hardware with measurably different latency.</li><li><strong>Physically grounded measurement.</strong> Latency in nanoseconds from post-route timing, not cycle counts multiplied by a requested clock period.</li></ol>
+<p>The quantitative objective was a <strong>≥2× spread in full CPU-integrated latency</strong> across at least four configurations of the same kernel. That objective has been met, with the margins reported in section 7.</p>
+<hr/>
+<h2>2. System Architecture</h2>
+<h3>2.1 Overview</h3>
+<pre><code>
+                    ┌──────────────────────────────────────────────┐
+
+                    │              riscv_cpu (V2)                  │
+
+                    │                                              │
+
+   ┌────────┐       │  IF → ID → EX → MEM → WB   5-stage pipeline  │
+
+   │ instr  │──────▶│            │                                 │
+
+   │ memory │       │            │ DOTACC detected in EX           │
+
+   └────────┘       │            ▼                                 │
+
+                    │   ┌──────────────────────┐                   │
+
+                    │   │ accel_ex_controller  │                   │
+
+                    │   │  IDLE → DRAIN →      │                   │
+
+                    │   │  ARG0 → ARG1 →       │                   │
+
+                    │   │  LAUNCH → WAIT →     │                   │
+
+                    │   │  COMMIT              │                   │
+
+                    │   └───┬─────────┬────────┘                   │
+
+                    │       │         │ a, b, n, start             │
+
+                    │  arg  │         ▼                            │
+
+                    │  fetch│   ┌──────────────┐                   │
+
+                    │       │   │ dot_product  │ Bambu HLS         │
+
+                    │       │   │ (accelerator)│                   │
+
+                    │       │   └──────┬───────┘                   │
+
+                    │       │          │ MEM_ACC_11                │
+
+                    │       │          │ single 32-bit channel     │
+
+                    │       │          ▼                           │
+
+                    │       │   ┌──────────────────┐               │
+
+                    │       │   │ bambu_mem_adapter│               │
+
+                    │       │   └──────┬───────────┘               │
+
+                    │       │          │                           │
+
+                    │   ┌───▼──────────▼───────────────────┐       │
+
+                    │   │   dual_port_data_memory          │       │
+
+                    │   │   256 x 32 bits                  │       │
+
+                    │   │                                  │       │
+
+                    │   │  Port A: CPU      combinational  │       │
+
+                    │   │  Port B: accel    registered,    │       │
+
+                    │   │                   fixed 1 cycle  │       │
+
+                    │   └──────────────────────────────────┘       │
+
+                    └──────────────────────────────────────────────┘
+
+</code></pre>
+<h3>2.2 The DOTACC instruction</h3>
+<p><code>DOTACC rd, rs1, rs2</code>, opcode <code>0001011</code>, funct3 <code>000</code>, funct7 <code>0000000</code>.</p>
+<table><thead><tr><th>field</th><th>meaning</th></tr></thead><tbody>
+<tr><td><code>rs1</code></td><td>pointer to an argument block in shared memory</td></tr>
+<tr><td><code>rs2</code></td><td>element count</td></tr>
+<tr><td><code>rd</code></td><td>destination for the scalar dot-product result</td></tr>
+</tbody></table>
+<p>Argument block layout:</p>
+<pre><code>
+[rs1 + 0]   base address of operand array A
+
+[rs1 + 4]   base address of operand array B
+
+[rs1 + 8]   result address — reserved, not read by this kernel
+
+</code></pre>
+<p>The reserved third word is defined but never read, so a future kernel producing a vector result does not require a contract change. Verified by the <code>reserved word never read</code> check in <code>tb_accel_ex_controller.sv</code>.</p>
+<h3>2.3 Blocking execution in EX</h3>
+<p>DOTACC blocks in the <strong>EX stage</strong>. The controller sequence is</p>
+<pre><code>
+IDLE ──custom_valid──▶ DRAIN ──!ex_mem_valid──▶ ARG0 ──▶ ARG1 ──▶ LAUNCH ──▶ WAIT ──accel_done──▶ COMMIT ──▶ IDLE
+
+</code></pre>
+<p>Two control signals do distinct jobs, and both are load-bearing:</p>
+<ul><li><strong><code>cpu_hold</code></strong> freezes the PC, IF/ID and ID/EX, so DOTACC stays in EX.</li><li><strong><code>ex_bubble</code></strong> keeps DOTACC out of EX/MEM.</li></ul>
+<p>Bubbling ID/EX in the manner of the earlier ID-stage design would clear <code>id_ex_valid</code>, and with it <code>custom_valid</code>, losing the instruction. Letting DOTACC propagate into EX/MEM would hold <code>ex_mem_valid</code> high so the drain never releases, deadlocking. Both failure modes were confirmed by deliberately removing each control: the second produces zero launches.</p>
+<p>The drain was <strong>re-pointed, not removed</strong>. The earlier ID-stage design waited on all three downstream valid bits because its operands came from the register file&#x27;s combinational read ports with no forwarding. In EX the operands arrive already forwarded, so that obligation moves to the forwarding network, and what remains is memory ordering: an older store in EX/MEM commits on the edge out of that stage, so <code>S_DRAIN</code> waits on <code>ex_mem_valid</code> alone.</p>
+<h3>2.4 Shared memory, and why port B is what it is</h3>
+<p>The CPU owns port A; the accelerator owns port B through the adapter. There is <strong>no private scratchpad</strong>.</p>
+<p><strong>Port A reads combinationally</strong> because the MEM stage consumes load data in the same cycle it drives the address.</p>
+<p><strong>Port B reads registered with a fixed one-cycle latency</strong> because the generated accelerator is statically scheduled and <em>ignores its own <code>M_DataRdy</code> input</em>. This was established by inspection and by measurement: <code>BMEMORY_CTRL</code> takes <code>M_DataRdy</code> as an input and never references it in any expression, and an injected-latency sweep shows the FSM never stalls. Any latency other than one silently returns a wrong answer — 2 cycles yields 294 instead of 240 with no error, no hang and no flag.</p>
+<p><strong>This is the single most important architectural constraint in the design.</strong> It is why port B must never be arbitrated or stalled, why the adapter adds zero cycles on both the address and read-data paths, and why the CPU must be held for the entire accelerator run — a correctness requirement, not merely a register-semantics one.</p>
+<p>The array is deliberately <strong>not reset-cleared</strong>: clearing 8192 bits in one cycle infers a flop array rather than a RAM. A simulation-only clear exists behind `<code> </code>ifdef DMEM_SIM_CLEAR_ON_RESET `` for the random regression, which compares against a reference model cleared per program; it is never defined for synthesis.</p>
+<hr/>
+<h2>3. Implementation Methodology</h2>
+<table><thead><tr><th>stage</th><th>content</th><th>outcome</th></tr></thead><tbody>
+<tr><td>A</td><td>shared dual-port memory and Bambu adapter</td><td>8 checks</td></tr>
+<tr><td>B</td><td>EX-stage DOTACC integration</td><td>9 suites, 39 checks each</td></tr>
+<tr><td>C</td><td>full V2 regression against the RV32I suites</td><td>15 suites</td></tr>
+<tr><td>D</td><td>CPU-integrated cycle measurement</td><td>8 configs × 3 counts</td></tr>
+<tr><td>E</td><td>Sky130HD physical implementation</td><td>7 configs routed</td></tr>
+</tbody></table>
+<p><strong>HLS generation.</strong> Bambu/PandA 2024.10, <code>--channels-type=MEM_ACC_11</code>, kernel <code>src/dot_product_n.c</code>, top function <code>dot_product</code>. The element count is a real argument so <code>rs2</code> can carry it. Every configuration holds the channel type and 32-bit width constant; only internal scheduling options vary.</p>
+<p><strong>Protocol facts established empirically</strong>, not assumed: active-low reset, access size encoded in <strong>bits</strong> not bytes, mutually exclusive <code>Mout_oe_ram</code> and <code>Mout_we_ram</code>, no back-pressure input, and the base address <code>0x40000000</code> seen in Bambu&#x27;s testbench being an artifact of that testbench rather than of the accelerator.</p>
+<p><strong>Physical implementation.</strong> OpenROAD-flow-scripts with Sky130HD, TT 25 °C 1.8 V, 10 ns constraint, <code>CORE_UTILIZATION=30</code>, 1-site cell padding on global and detail placement, <code>SYNTH_MEMORY_MAX_BITS=16384</code>, <code>SKIP_ANTENNA_REPAIR_POST_DRT=1</code>. All configurations are generated from a single template so settings are identical by construction; this was verified by hashing the <code>export</code> lines of every generated config.</p>
+<p>Two settings required experiment. At the default <code>CORE_UTILIZATION=45</code> without padding the design <strong>did not route</strong>: 67,974 violations falling only ~13 % per iteration. Global route was completely clean and timing had over a nanosecond of slack, which localised the problem to detailed-route pin access inside the dense flip-flop memory. Dropping utilisation to 30 % and padding cells by one site converged in 14 iterations.</p>
+<hr/>
+<h2>4. Experimental Configurations</h2>
+<table><thead><tr><th>config</th><th>HLS options</th><th>HLS cycles</th><th>distinct?</th></tr></thead><tbody>
+<tr><td>c1_base</td><td><code>-O2 --clock-period=10</code></td><td>26</td><td>yes</td></tr>
+<tr><td>c2_o0</td><td><code>-O0 --clock-period=10</code></td><td>42</td><td>yes</td></tr>
+<tr><td>c3_nochain</td><td><code>-O2 --clock-period=10 --no-chaining --do-not-chain-memories</code></td><td>44</td><td>yes</td></tr>
+<tr><td>c4_serial</td><td><code>-O2 --clock-period=10 --serialize-memory-accesses</code></td><td>26</td><td><strong>≡ c1_base</strong></td></tr>
+<tr><td>c5_fastclk</td><td><code>-O3 --clock-period=5 --speculative-sdc-scheduling</code></td><td>36</td><td>yes</td></tr>
+<tr><td>c6_o0slow</td><td><code>-O0 --clock-period=10 --no-chaining --do-not-chain-memories --serialize-memory-accesses</code></td><td>67</td><td>yes</td></tr>
+<tr><td>c7_o0tight</td><td><code>-O0 --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses</code></td><td>115</td><td>yes</td></tr>
+<tr><td>c8_ostight</td><td><code>-Os --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses</code></td><td>115</td><td><strong>≡ c7_o0tight</strong></td></tr>
+</tbody></table>
+<p><strong>Eight configurations, six distinct designs.</strong></p>
+<h3>4.1 c4_serial is equivalent to c1_base</h3>
+<p><code>--serialize-memory-accesses</code> at <code>-O2</code> changed nothing. Identical CPU-integrated cycle counts at every element count, and after place-and-route identical cell area (590,748 µm²), minimum period (8.82 ns) and Fmax (113.40 MHz) to the digit.</p>
+<p>The reason is architectural: with a single 32-bit channel the memory accesses were <strong>already serial</strong>, so the option had nothing to serialise.</p>
+<h3>4.2 c8_ostight is behaviourally equivalent to c7_o0tight</h3>
+<p>This was checked rather than assumed, because different compiler flags do not imply different hardware. The two generated files differ by <strong>six lines, all header comments</strong> holding a timestamp, the AppImage mount path and the recorded command line. With comments stripped:</p>
+<pre><code>
+3b03c4a11ac8e5a4cc43e7ea0352ad41   c7_o0tight/dot_product.v  (stripped)
+
+3b03c4a11ac8e5a4cc43e7ea0352ad41   c8_ostight/dot_product.v  (stripped)
+
+diff → no difference
+
+</code></pre>
+<p><code>-O0</code> and <code>-Os</code> emit the <strong>same netlist</strong> for this kernel once the other options are fixed. c6 differs from both, confirming the comparison method discriminates. c8 was therefore not implemented; <code>results.csv</code> marks it <code>skipped_duplicate</code> rather than <code>incomplete</code>, since a run would reproduce c7&#x27;s numbers rather than add evidence.</p>
+<h3>4.3 Why c6 and c7 succeeded where c1–c5 did not</h3>
+<p>c1–c5 varied options the single channel had already neutralised, which is why c4 came out bit-identical to c1. c6 and c7 stack <code>-O0</code> with disabled chaining <strong>and</strong> serialised accesses, where the scheduler finally has enough separate operations for the options to <strong>compose rather than overlap</strong>. c7 adds a 2 ns target, forcing remaining chains into more pipeline stages.</p>
+<hr/>
+<h2>5. Functional Verification</h2>
+<h3>5.1 Suites and counts</h3>
+<table><thead><tr><th>suite</th><th>content</th><th>result</th></tr></thead><tbody>
+<tr><td>Stage A</td><td>memory, adapter, real accelerator over shared memory</td><td><strong>8/8 pass</strong></td></tr>
+<tr><td>V1 preservation</td><td>3 original testbenches, 87 checks</td><td><strong>3/3 pass</strong></td></tr>
+<tr><td>Stage B</td><td>controller unit test + 8 variants × 39 checks</td><td><strong>9/9 pass</strong></td></tr>
+<tr><td>Stage C</td><td>2 module + 1 memory + 8 CPU + 4 random seeds</td><td><strong>15/15 pass</strong></td></tr>
+<tr><td>verify_variants</td><td>per-accelerator, 10 checks each</td><td><strong>pass, all 8</strong></td></tr>
+</tbody></table>
+<p>Stage B covers: n=8 giving 240; n = 0, 1, 2, 3, 16; forwarding into both <code>rs1</code> and <code>rs2</code> including from a load; stores to the argument block and to an operand immediately before DOTACC; a dependent instruction immediately after; back-to-back DOTACC; a taken branch over a DOTACC that must not launch; an untaken branch; and exactly one launch and one writeback throughout.</p>
+<h3>5.2 Memory-latency verification</h3>
+<p>The critical property — that port B must deliver exactly one cycle of read latency — is verified by sweeping injected latency and checking that the test is <strong>sensitive</strong>, not merely permissive:</p>
+<table><thead><tr><th>injected latency</th><th>1</th><th>2</th><th>3</th><th>4</th><th>8</th></tr></thead><tbody>
+<tr><td>every configuration</td><td><strong>PASS</strong></td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>FAIL</td></tr>
+</tbody></table>
+<p>This matters especially for c7, whose <code>--clock-period=2</code> target could plausibly have changed the external protocol. It did not.</p>
+<h3>5.3 Negative controls</h3>
+<p>An all-pass suite proves nothing without evidence that it can fail. Four deliberate defects were injected and all were caught:</p>
+<table><thead><tr><th>injected defect</th><th>detected by</th></tr></thead><tbody>
+<tr><td>extra register in port B read path</td><td>result 294 instead of 240, exit 1</td></tr>
+<tr><td><code>accel_start</code> asserted in <code>S_WAIT</code> as well as <code>S_LAUNCH</code></td><td>5 checks fail, 6 launches instead of 1</td></tr>
+<tr><td>DOTACC allowed into EX/MEM</td><td>deadlock, zero launches</td></tr>
+<tr><td>FSM reset removed, registers powered up X</td><td><em>not</em> detected — see below</td></tr>
+</tbody></table>
+<p>The fourth is reported because it <strong>failed to discriminate</strong>. The accelerator recovers from an all-X power-up with or without its FSM reset, because the FSM walks back to idle long before the first DOTACC. The protective mechanism is therefore not the reset, and the evidence that the walk is harmless is a separate counter showing zero accelerator writes to shared memory before the first launch.</p>
+<h3>5.4 A testbench defect found by the extension configurations</h3>
+<p>The Stage B testbench used fixed cycle budgets of 80–140, written when the slowest variant took 87 cycles. c7 needs 224, so every check read <code>0</code>. Raising the budget to a fixed 600 then broke the original five in the opposite direction: the PC runs off the end of the 256-word instruction memory, wraps to zero and executes the program again, appearing as 2–3 launches instead of 1.</p>
+<p>The budget is now <strong>completion-driven</strong> — run until the expected writebacks arrive, with a 2000-cycle timeout that still fails the checks if they never do. This was a genuine defect in the test, not an accommodation of the new configurations.</p>
+<h3>5.5 RTL identity</h3>
+<p>The RTL used for place-and-route was diffed file by file against the repository: <code>riscv_cpu.sv</code>, <code>accel_ex_controller.sv</code>, <code>alu.sv</code>, <code>control_unit.sv</code>, <code>register_file.sv</code>, <code>dual_port_data_memory.sv</code>, <code>bambu_mem_adapter.sv</code> and the generated <code>dot_product.v</code> are <strong>identical</strong>. There is no drift between what was verified and what was implemented.</p>
+<hr/>
+<h2>6. Physical Implementation Results</h2>
+<p>Sky130HD, TT 25 °C 1.8 V, 10 ns constraint, identical settings throughout. Minimum period is <code>10.0 − worst setup slack</code>, read from <code>6_finish.rpt</code>.</p>
+<table><thead><tr><th>config</th><th>cell area µm²</th><th>die µm²</th><th>min period</th><th>Fmax MHz</th><th>WNS</th><th>TNS</th><th>setup/hold</th><th>DRC</th><th>antenna net/pin</th><th>LEC</th></tr></thead><tbody>
+<tr><td>c1_base</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.40</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
+<tr><td>c2_o0</td><td>560,210</td><td>1,653,670</td><td>8.76 ns</td><td>114.19</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>65 / 85</td><td>pass</td></tr>
+<tr><td>c3_nochain</td><td>600,297</td><td>1,733,630</td><td>8.67 ns</td><td>115.28</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>154 / 210</td><td>pass</td></tr>
+<tr><td>c4_serial</td><td>590,748</td><td>1,723,720</td><td>8.82 ns</td><td>113.40</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>123 / 170</td><td>pass</td></tr>
+<tr><td>c5_fastclk</td><td>585,963</td><td>1,711,780</td><td>8.82 ns</td><td>113.33</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>100 / 150</td><td>pass</td></tr>
+<tr><td>c6_o0slow</td><td>561,356</td><td>1,655,820</td><td>8.79 ns</td><td>113.71</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>56 / 85</td><td>pass</td></tr>
+<tr><td>c7_o0tight</td><td>563,547</td><td>1,646,680</td><td>9.19 ns</td><td>108.78</td><td>0.00</td><td>0.00</td><td>0 / 0</td><td><strong>0</strong></td><td>78 / 116</td><td>pass</td></tr>
+</tbody></table>
+<p><strong>Timing closure achieved</strong> for all seven: WNS 0.00 with positive worst slack, TNS 0.00, zero setup and zero hold violations.</p>
+<p><strong>Routing DRC clean</strong> for all seven: <code>5_route_drc.rpt</code> is empty.</p>
+<p><strong>Antenna signoff not achieved.</strong> See section 9.3.</p>
+<h3>6.1 Area composition</h3>
+<p>Cell area is dominated by sequential logic, because the 256×32 data memory is implemented in flip-flops. For c1_base:</p>
+<table><thead><tr><th>class</th><th>count</th><th>area µm²</th><th>share</th></tr></thead><tbody>
+<tr><td>sequential</td><td>10,426</td><td>308,214</td><td><strong>52 %</strong></td></tr>
+<tr><td>multi-input combinational</td><td>29,624</td><td>193,101</td><td>33 %</td></tr>
+<tr><td>clock buffer</td><td>1,652</td><td>35,084</td><td>6 %</td></tr>
+<tr><td>tap</td><td>22,701</td><td>28,403</td><td>5 %</td></tr>
+<tr><td>timing repair buffer</td><td>2,206</td><td>19,082</td><td>3 %</td></tr>
+</tbody></table>
+<p>Of the 10,426 flip-flops, 8,192 are the data memory array. <strong>Absolute area values in this report must be read with that in mind</strong> — a design using an SRAM macro would be substantially smaller, and the relative comparison between configurations is far more meaningful than the absolute numbers.</p>
+<hr/>
+<h2>7. Latency Results</h2>
+<h3>7.1 CPU-integrated cycles</h3>
+<p>Measured inside the V2 CPU from the cycle DOTACC is first seen in EX to the cycle its result is written to <code>rd</code>, inclusive. The CPU-side overhead is a constant <strong>6 cycles</strong> in every run: 2 to reach the argument fetch, 2 for the two argument words, 1 to launch, 1 to commit.</p>
+<table><thead><tr><th>config</th><th>n=1</th><th>n=8</th><th>n=16</th></tr></thead><tbody>
+<tr><td>c1_base</td><td>14</td><td>31</td><td>53</td></tr>
+<tr><td>c2_o0</td><td>12</td><td>47</td><td>87</td></tr>
+<tr><td>c3_nochain</td><td>26</td><td>49</td><td>79</td></tr>
+<tr><td>c4_serial</td><td>14</td><td>31</td><td>53</td></tr>
+<tr><td>c5_fastclk</td><td>17</td><td>41</td><td>73</td></tr>
+<tr><td>c6_o0slow</td><td>23</td><td>72</td><td>128</td></tr>
+<tr><td>c7_o0tight</td><td>29</td><td>120</td><td>224</td></tr>
+</tbody></table>
+<h3>7.2 Physically derived latency</h3>
+<p><code>latency = cycles × post-route minimum period</code>.</p>
+<table><thead><tr><th>config</th><th>n=1</th><th>n=8</th><th>n=16</th></tr></thead><tbody>
+<tr><td>c1_base</td><td>123.48 ns</td><td>273.42 ns</td><td>467.46 ns</td></tr>
+<tr><td>c2_o0</td><td>105.12 ns</td><td>411.72 ns</td><td>762.12 ns</td></tr>
+<tr><td>c3_nochain</td><td>225.42 ns</td><td>424.83 ns</td><td>684.93 ns</td></tr>
+<tr><td>c5_fastclk</td><td>149.94 ns</td><td>361.62 ns</td><td>643.86 ns</td></tr>
+<tr><td>c6_o0slow</td><td>202.17 ns</td><td>632.88 ns</td><td>1125.12 ns</td></tr>
+<tr><td>c7_o0tight</td><td>266.51 ns</td><td><strong>1102.80 ns</strong></td><td><strong>2058.56 ns</strong></td></tr>
+</tbody></table>
+<h3>7.3 Spread</h3>
+<table><thead><tr><th>n</th><th>fastest</th><th>slowest</th><th>ratio</th><th>≥2×</th></tr></thead><tbody>
+<tr><td>1</td><td>c2_o0, 105.12 ns</td><td>c7_o0tight, 266.51 ns</td><td><strong>2.535×</strong></td><td>met</td></tr>
+<tr><td>8</td><td>c1_base, 273.42 ns</td><td>c7_o0tight, 1102.80 ns</td><td><strong>4.033×</strong></td><td>met</td></tr>
+<tr><td>16</td><td>c1_base, 467.46 ns</td><td>c7_o0tight, 2058.56 ns</td><td><strong>4.404×</strong></td><td>met</td></tr>
+</tbody></table>
+<p>Arithmetic check: 1102.80 / 273.42 = 4.0333; 2058.56 / 467.46 = 4.4037. 120 × 9.19 = 1102.8; 224 × 9.19 = 2058.56; 31 × 8.82 = 273.42; 53 × 8.82 = 467.46.</p>
+<p><strong>Six distinct configurations</strong> against a requirement of four, and the spread exceeds 2× at every element count including the meaningful n=8 and n=16.</p>
+<h3>Figures</h3><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" class="chart"><text x="380.0" y="20" class="ct">Integrated DOTACC latency at n=8</text><line x1="95" y1="246.0" x2="736" y2="246.0" class="grid"/><text x="87" y="250.0" class="yl">0</text><line x1="95" y1="193.0" x2="736" y2="193.0" class="grid"/><text x="87" y="197.0" class="yl">276</text><line x1="95" y1="140.0" x2="736" y2="140.0" class="grid"/><text x="87" y="144.0" class="yl">551</text><line x1="95" y1="87.0" x2="736" y2="87.0" class="grid"/><text x="87" y="91.0" class="yl">827</text><line x1="95" y1="34.0" x2="736" y2="34.0" class="grid"/><text x="87" y="38.0" class="yl">1,103</text><text x="22" y="140.0" class="ax" transform="rotate(-90 22 140.0)">latency (ns)</text><rect x="115.3" y="193.4" width="66.2" height="52.6" fill="#2d6cb5" rx="2"/><text x="148.4" y="187.4" class="vl">273.4</text><text x="148.4" y="262.0" class="xl">c1_base</text><rect x="222.1" y="166.9" width="66.2" height="79.1" fill="#3f8f5e" rx="2"/><text x="255.2" y="160.9" class="vl">411.7</text><text x="255.2" y="262.0" class="xl">c2_o0</text><rect x="329.0" y="164.3" width="66.2" height="81.7" fill="#b5862d" rx="2"/><text x="362.1" y="158.3" class="vl">424.8</text><text x="362.1" y="262.0" class="xl">c3_nochain</text><rect x="435.8" y="176.5" width="66.2" height="69.5" fill="#8f5e3f" rx="2"/><text x="468.9" y="170.5" class="vl">361.6</text><text x="468.9" y="262.0" class="xl">c5_fastclk</text><rect x="542.6" y="124.3" width="66.2" height="121.7" fill="#7a4fa3" rx="2"/><text x="575.7" y="118.3" class="vl">632.9</text><text x="575.7" y="262.0" class="xl">c6_o0slow</text><rect x="649.5" y="34.0" width="66.2" height="212.0" fill="#c0392b" rx="2"/><text x="682.6" y="28.0" class="vl">1,102.8</text><text x="682.6" y="262.0" class="xl">c7_o0tight</text><line x1="95" y1="246" x2="736" y2="246" class="axis"/></svg><div class="figcap">Figure 1. Measured latency at n=8. c7_o0tight is 4.03x c1_base.</div><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" class="chart"><text x="380.0" y="20" class="ct">Integrated DOTACC latency at n=16</text><line x1="95" y1="246.0" x2="736" y2="246.0" class="grid"/><text x="87" y="250.0" class="yl">0</text><line x1="95" y1="193.0" x2="736" y2="193.0" class="grid"/><text x="87" y="197.0" class="yl">515</text><line x1="95" y1="140.0" x2="736" y2="140.0" class="grid"/><text x="87" y="144.0" class="yl">1,029</text><line x1="95" y1="87.0" x2="736" y2="87.0" class="grid"/><text x="87" y="91.0" class="yl">1,544</text><line x1="95" y1="34.0" x2="736" y2="34.0" class="grid"/><text x="87" y="38.0" class="yl">2,059</text><text x="22" y="140.0" class="ax" transform="rotate(-90 22 140.0)">latency (ns)</text><rect x="115.3" y="197.9" width="66.2" height="48.1" fill="#2d6cb5" rx="2"/><text x="148.4" y="191.9" class="vl">467.5</text><text x="148.4" y="262.0" class="xl">c1_base</text><rect x="222.1" y="167.5" width="66.2" height="78.5" fill="#3f8f5e" rx="2"/><text x="255.2" y="161.5" class="vl">762.1</text><text x="255.2" y="262.0" class="xl">c2_o0</text><rect x="329.0" y="175.5" width="66.2" height="70.5" fill="#b5862d" rx="2"/><text x="362.1" y="169.5" class="vl">684.9</text><text x="362.1" y="262.0" class="xl">c3_nochain</text><rect x="435.8" y="179.7" width="66.2" height="66.3" fill="#8f5e3f" rx="2"/><text x="468.9" y="173.7" class="vl">643.9</text><text x="468.9" y="262.0" class="xl">c5_fastclk</text><rect x="542.6" y="130.1" width="66.2" height="115.9" fill="#7a4fa3" rx="2"/><text x="575.7" y="124.1" class="vl">1,125.1</text><text x="575.7" y="262.0" class="xl">c6_o0slow</text><rect x="649.5" y="34.0" width="66.2" height="212.0" fill="#c0392b" rx="2"/><text x="682.6" y="28.0" class="vl">2,058.6</text><text x="682.6" y="262.0" class="xl">c7_o0tight</text><line x1="95" y1="246" x2="736" y2="246" class="axis"/></svg><div class="figcap">Figure 2. Measured latency at n=16. c7_o0tight is 4.40x c1_base.</div><svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" class="chart"><text x="315.0" y="20" class="ct">Integrated latency scaling with element count</text><line x1="95" y1="274.0" x2="630" y2="274.0" class="grid"/><text x="87" y="278.0" class="yl">0</text><line x1="95" y1="214.0" x2="630" y2="214.0" class="grid"/><text x="87" y="218.0" class="yl">515</text><line x1="95" y1="154.0" x2="630" y2="154.0" class="grid"/><text x="87" y="158.0" class="yl">1,029</text><line x1="95" y1="94.0" x2="630" y2="94.0" class="grid"/><text x="87" y="98.0" class="yl">1,544</text><line x1="95" y1="34.0" x2="630" y2="34.0" class="grid"/><text x="87" y="38.0" class="yl">2,059</text><text x="95.0" y="292.0" class="xl">n=1</text><text x="344.7" y="292.0" class="xl">n=8</text><text x="630.0" y="292.0" class="xl">n=16</text><text x="22" y="154.0" class="ax" transform="rotate(-90 22 154.0)">latency (ns)</text><line x1="95" y1="274" x2="630" y2="274" class="axis"/><polyline points="95.0,259.6 344.7,242.1 630.0,219.5" fill="none" stroke="#2d6cb5" stroke-width="2.2"/><circle cx="95.0" cy="259.6" r="3.4" fill="#2d6cb5"/><circle cx="344.7" cy="242.1" r="3.4" fill="#2d6cb5"/><circle cx="630.0" cy="219.5" r="3.4" fill="#2d6cb5"/><line x1="644" y1="48" x2="664" y2="48" stroke="#2d6cb5" stroke-width="2.2"/><text x="669" y="52" class="lg">c1_base</text><polyline points="95.0,261.7 344.7,226.0 630.0,185.1" fill="none" stroke="#3f8f5e" stroke-width="2.2"/><circle cx="95.0" cy="261.7" r="3.4" fill="#3f8f5e"/><circle cx="344.7" cy="226.0" r="3.4" fill="#3f8f5e"/><circle cx="630.0" cy="185.1" r="3.4" fill="#3f8f5e"/><line x1="644" y1="65" x2="664" y2="65" stroke="#3f8f5e" stroke-width="2.2"/><text x="669" y="69" class="lg">c2_o0</text><polyline points="95.0,247.7 344.7,224.5 630.0,194.1" fill="none" stroke="#b5862d" stroke-width="2.2"/><circle cx="95.0" cy="247.7" r="3.4" fill="#b5862d"/><circle cx="344.7" cy="224.5" r="3.4" fill="#b5862d"/><circle cx="630.0" cy="194.1" r="3.4" fill="#b5862d"/><line x1="644" y1="82" x2="664" y2="82" stroke="#b5862d" stroke-width="2.2"/><text x="669" y="86" class="lg">c3_nochain</text><polyline points="95.0,256.5 344.7,231.8 630.0,198.9" fill="none" stroke="#8f5e3f" stroke-width="2.2"/><circle cx="95.0" cy="256.5" r="3.4" fill="#8f5e3f"/><circle cx="344.7" cy="231.8" r="3.4" fill="#8f5e3f"/><circle cx="630.0" cy="198.9" r="3.4" fill="#8f5e3f"/><line x1="644" y1="99" x2="664" y2="99" stroke="#8f5e3f" stroke-width="2.2"/><text x="669" y="103" class="lg">c5_fastclk</text><polyline points="95.0,250.4 344.7,200.2 630.0,142.8" fill="none" stroke="#7a4fa3" stroke-width="2.2"/><circle cx="95.0" cy="250.4" r="3.4" fill="#7a4fa3"/><circle cx="344.7" cy="200.2" r="3.4" fill="#7a4fa3"/><circle cx="630.0" cy="142.8" r="3.4" fill="#7a4fa3"/><line x1="644" y1="116" x2="664" y2="116" stroke="#7a4fa3" stroke-width="2.2"/><text x="669" y="120" class="lg">c6_o0slow</text><polyline points="95.0,242.9 344.7,145.4 630.0,34.0" fill="none" stroke="#c0392b" stroke-width="2.2"/><circle cx="95.0" cy="242.9" r="3.4" fill="#c0392b"/><circle cx="344.7" cy="145.4" r="3.4" fill="#c0392b"/><circle cx="630.0" cy="34.0" r="3.4" fill="#c0392b"/><line x1="644" y1="133" x2="664" y2="133" stroke="#c0392b" stroke-width="2.2"/><text x="669" y="137" class="lg">c7_o0tight</text></svg><div class="figcap">Figure 3. Latency against element count. The ordering changes between n=1 and n=8 because fixed overhead dominates at n=1.</div><svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" class="chart"><text x="380.0" y="20" class="ct">Post-route minimum clock period (range 8.67 to 9.19 ns)</text><line x1="95" y1="174.0" x2="736" y2="174.0" class="grid"/><text x="87" y="178.0" class="yl">8.0</text><line x1="95" y1="139.0" x2="736" y2="139.0" class="grid"/><text x="87" y="143.0" class="yl">8.4</text><line x1="95" y1="104.0" x2="736" y2="104.0" class="grid"/><text x="87" y="108.0" class="yl">8.8</text><line x1="95" y1="69.0" x2="736" y2="69.0" class="grid"/><text x="87" y="73.0" class="yl">9.2</text><line x1="95" y1="34.0" x2="736" y2="34.0" class="grid"/><text x="87" y="38.0" class="yl">9.6</text><text x="22" y="104.0" class="ax" transform="rotate(-90 22 104.0)">period (ns)</text><rect x="121.7" y="102.2" width="53.4" height="71.8" fill="#2d6cb5" rx="2"/><text x="148.4" y="96.2" class="vl">8.82</text><text x="148.4" y="190.0" class="xl">c1_base</text><rect x="228.5" y="107.5" width="53.4" height="66.5" fill="#3f8f5e" rx="2"/><text x="255.2" y="101.5" class="vl">8.76</text><text x="255.2" y="190.0" class="xl">c2_o0</text><rect x="335.4" y="115.4" width="53.4" height="58.6" fill="#b5862d" rx="2"/><text x="362.1" y="109.4" class="vl">8.67</text><text x="362.1" y="190.0" class="xl">c3_nochain</text><rect x="442.2" y="102.2" width="53.4" height="71.8" fill="#8f5e3f" rx="2"/><text x="468.9" y="96.2" class="vl">8.82</text><text x="468.9" y="190.0" class="xl">c5_fastclk</text><rect x="549.0" y="104.9" width="53.4" height="69.1" fill="#7a4fa3" rx="2"/><text x="575.8" y="98.9" class="vl">8.79</text><text x="575.8" y="190.0" class="xl">c6_o0slow</text><rect x="655.9" y="69.9" width="53.4" height="104.1" fill="#c0392b" rx="2"/><text x="682.6" y="63.9" class="vl">9.19</text><text x="682.6" y="190.0" class="xl">c7_o0tight</text><line x1="95" y1="174" x2="736" y2="174" class="axis"/></svg><div class="figcap">Figure 4. Minimum clock period varies by only 6 percent across configurations, because the critical path belongs to the CPU and memory rather than the accelerator.</div><h3>7.4 An interim negative result, recorded</h3>
+<p>With c1–c5 alone the spread was <strong>1.55× at n=8 and 1.63× at n=16</strong> — the objective was <em>not</em> met, and that was reported as a negative result before the extension configurations existed. It is retained here because the path from that result to the final one is the substance of the finding: the first five configurations varied options the architecture had already neutralised.</p>
+<hr/>
+<h2>8. Critical-Path Analysis</h2>
+<h3>8.1 Worst setup paths</h3>
+<table><thead><tr><th>config</th><th>worst setup path</th><th>nature</th></tr></thead><tbody>
+<tr><td>c1_base</td><td><code>Controller_i._present_state[18]</code> → <code>dmem_inst.accel_rdata[11]</code></td><td>accelerator → memory</td></tr>
+<tr><td>c3_nochain</td><td><code>Controller_i._present_state[14]</code> → <code>dmem_inst.accel_rdata[25]</code></td><td>accelerator → memory</td></tr>
+<tr><td>c5_fastclk</td><td><code>Controller_i._present_state[14]</code> → <code>dmem_inst.accel_rdata[17]</code></td><td>accelerator → memory</td></tr>
+<tr><td>c2_o0</td><td><code>ex_mem_valid</code> → <code>ex_mem_alu_result[30]</code></td><td>CPU internal</td></tr>
+<tr><td>c6_o0slow</td><td><code>mem_wb_rd[3]</code> → <code>ex_mem_alu_result[28]</code></td><td>CPU internal</td></tr>
+<tr><td>c7_o0tight</td><td><code>mem_wb_rd[3]</code> → <code>instruction[26]</code></td><td>CPU writeback → fetch</td></tr>
+</tbody></table>
+<p><strong>No configuration is limited by logic inside the accelerator&#x27;s datapath.</strong> Three are limited by the accelerator-to-memory handoff — the adapter and the port B read register — and three by CPU paths. c7&#x27;s is the writeback-to-fetch loop through the forwarding network, branch resolution and the instruction memory, which belongs entirely to the CPU.</p>
+<h3>8.2 Consequence: frequency is nearly a constant</h3>
+<p>Achieved periods span <strong>8.67 to 9.19 ns</strong>, a 6 % range, and five of the six fall within 8.67–8.82 ns, a 1.7 % range. The structures that set the period — the CPU pipeline, the adapter, the port B read register — do not change between configurations, so <strong>HLS options cannot reach them</strong>. The residual variation is a layout effect: as the accelerator&#x27;s size and shape change, CPU logic is displaced and its wire delays change with it.</p>
+<p>The practical consequence is that <strong>the nanosecond ratio tracks the cycle ratio</strong>, and the only lever the architecture leaves open for creating a latency spread is separating cycle counts. That is precisely what c6 and c7 do.</p>
+<h3>8.3 Validation of the memory timing model</h3>
+<p>The critical path in three configurations terminates at <code>dmem_inst.accel_rdata[*]</code>, the port B read register, closing with 1.18–1.33 ns of margin. This is direct evidence that the <strong>fixed one-cycle port B read latency established in Stage A is physically realisable</strong> at the achieved frequencies, rather than an assumption carried untested into the physical flow.</p>
+<h3>8.4 The bandwidth floor</h3>
+<p>The kernel loads two words per multiply-accumulate — arithmetic intensity 0.5 MAC per word. With one 32-bit channel at one word per cycle, <strong>2n cycles is a floor no scheduling option can cross</strong>. At n=16 the floor is 32 accelerator cycles; measured values are 47, 73, 67, 81, 122 and 218, that is 1.47× to 6.81× of the floor.</p>
+<p>This explains the shape of the whole experiment. Configurations can be made arbitrarily <em>slower</em> than the floor by lengthening the schedule, but none can approach it more closely than c1_base already does. The spread is therefore obtained by making configurations slower, not faster — a point worth being explicit about, since it means the fastest configuration, not the slowest, is the one near the architectural limit.</p>
+<hr/>
+<h2>9. Key Findings and Limitations</h2>
+<h3>9.1 Findings</h3>
+<p><strong>The coupling works and is architecturally correct.</strong> DOTACC executes in EX with correct register and memory semantics under forwarding, load-use hazards, stores immediately before the instruction, dependent instructions immediately after, back-to-back issue, and branch flushes. 15 regression suites covering the unmodified RV32I core pass against the V2 CPU with <strong>identical aggregate CPI</strong> to the V1 baseline on all four random seeds, confirming the changes are cycle-neutral on code containing no DOTACC.</p>
+<p><strong>The design space is real but narrower than the option list suggests.</strong> Eight configurations produced six distinct designs. Two options that appeared independent were not: <code>--serialize-memory-accesses</code> at <code>-O2</code> was a no-op, and <code>-O0</code> versus <code>-Os</code> produced byte-identical netlists.</p>
+<p><strong>Latency separation must come from cycles, not frequency.</strong> Shown in section 8.</p>
+<p><strong>Area is dominated by the memory, not the accelerator.</strong> The flip-flop data memory is a near-constant ~480,000 µm² at synthesis across configurations, varying by under 6 µm². Accelerator differences appear in the remaining logic.</p>
+<h3>9.2 Performance/area trade-off</h3>
+<p>The trade-off is weak and runs in an unexpected direction. c7_o0tight is <strong>4.03× slower</strong> than c1_base at n=8 but only <strong>4.6 % smaller</strong> in cell area (563,547 vs 590,748 µm²). Lengthening the schedule does not buy meaningful area, because the area is dominated by the memory and the CPU, neither of which the HLS configuration touches.</p>
+<h3>9.3 Antenna violations — unresolved</h3>
+<table><thead><tr><th>config</th><th>violating nets</th><th>violating pins</th></tr></thead><tbody>
+<tr><td>c1_base, c4_serial</td><td>123</td><td>170</td></tr>
+<tr><td>c2_o0</td><td>65</td><td>85</td></tr>
+<tr><td>c3_nochain</td><td>154</td><td>210</td></tr>
+<tr><td>c5_fastclk</td><td>100</td><td>150</td></tr>
+<tr><td>c6_o0slow</td><td>56</td><td>85</td></tr>
+<tr><td>c7_o0tight</td><td>78</td><td>116</td></tr>
+</tbody></table>
+<p>Every one is a <strong>met1 side-area ratio violation</strong>: the limit is 400 and measured partial area ratios run 465–590, so they exceed the limit by 16–48 %. met1 is the lowest routing metal and carries the dense local wiring of the 8,192-flop memory, which is where they concentrate.</p>
+<p>Diodes <em>were</em> inserted by the global-route antenna repair, which ran normally and drove its own count from 283 to 0. What is skipped is the <strong>post-detailed-route</strong> repair, because OpenROAD crashes in it:</p>
+<pre><code>
+drt::gcNet::~gcNet() → FlexGCWorker::Impl::~Impl() → FlexDRWorker::~FlexDRWorker()
+
+→ drt::FlexDR::searchRepair()
+
+</code></pre>
+<p>The crash destroyed a routed database once and cost a full re-run, so the repair is disabled by <code>SKIP_ANTENNA_REPAIR_POST_DRT=1</code>. The untested remedy is raising <code>MIN_ROUTING_LAYER</code> from met1 to met2; it was not attempted because it changes area and timing and would invalidate the comparison unless every configuration were re-run.</p>
+<h3>9.4 No SRAM macro</h3>
+<p><code>instance__count__macros</code> is 0 in all seven. None of the platform&#x27;s <code>sky130_sram_1rw1r_*</code> macros fits: <strong>port A reads combinationally while every macro is synchronous</strong>, port B can write so two write ports are needed, and there is no 32-bit-wide part. ORFS can generate macros through <code>AUTO_MEMORIES</code> and <code>tools/FakeRAM2.0</code>, including an <code>AUTO_MEMORIES_REGFILES</code> path intended for arrays that cannot be SRAM; <strong>this was not tested</strong> and is the most obvious next step for reducing area.</p>
+<h3>9.5 Boundaries of this demonstration</h3>
+<ul><li><strong>Not tapeout-ready.</strong> Timing-closed and DRC-clean, but not antenna-clean.</li><li><strong>One kernel.</strong> A dot product with arithmetic intensity 0.5, which is bandwidth-bound by construction.</li><li><strong>One memory configuration.</strong> A single 32-bit channel throughout, as the proposal specifies.</li><li><strong>Logical equivalence is partial.</strong> LEC passes on post-synthesis netlist versus final netlist, so place-and-route is proven to preserve logic. <strong>Synthesis itself is trusted, not formally verified</strong>; the RTL-level evidence is the simulation results in section 5.</li><li><strong>No automation.</strong> Every configuration, run and decision was manual.</li></ul>
+<hr/>
+<h2>10. Conclusions and Future Work</h2>
+<h3>10.1 What has been demonstrated</h3>
+<ol><li>An HLS-generated accelerator can be coupled to an RV32I pipeline through a custom blocking instruction sharing the CPU&#x27;s data memory, with <strong>no private scratchpad</strong> and with architectural semantics preserved under all tested hazard conditions.</li><li>The coupling survives physical implementation: seven configurations routed on Sky130HD with <strong>timing closure and zero routing DRC violations</strong>.</li><li>Different HLS configurations of the same kernel produce measurably different hardware, with a <strong>4.03× latency spread at n=8 and 4.40× at n=16</strong>, derived from post-route timing rather than requested clock periods.</li><li>The dominant architectural constraints were identified and measured: the statically scheduled accelerator&#x27;s fixed one-cycle memory latency, the single-channel bandwidth floor, and the fact that the clock period belongs to the CPU and memory rather than the accelerator.</li></ol>
+<h3>10.2 What has <strong>not</strong> been demonstrated</h3>
+<p>The proposed research — <strong>automated architecture exploration, model-guided configuration decisions, and RTL-verified closure of the exploration loop</strong> — is not implemented. This study provides the substrate such a framework would operate on, and evidence that the substrate behaves measurably, but the framework itself does not exist.</p>
+<p>Specifically absent: any automated search over the configuration space; any model that predicts which configurations are worth synthesising; any automated link between a verification outcome and the next exploration decision.</p>
+<h3>10.3 Future work</h3>
+<p><strong>Immediate, to complete physical signoff.</strong> Resolve the antenna violations, either by raising <code>MIN_ROUTING_LAYER</code> and re-running all configurations, or by fixing the OpenROAD crash. Evaluate <code>AUTO_MEMORIES_REGFILES</code> to replace the flip-flop memory with a generated macro, which would substantially reduce area and probably ease routing.</p>
+<p><strong>Toward the proposed framework.</strong> The three no-op or duplicate configurations found here are exactly what an automated explorer must learn to avoid, and they were only detectable by generating the RTL and comparing it. A useful first automation step is therefore a <strong>cheap equivalence filter</strong> — compare generated netlists before committing to a two-hour physical run — since in this study 2 of 8 configurations were redundant and would have wasted 25 % of the implementation effort.</p>
+<p><strong>Toward a stronger benchmark.</strong> The dot product is bandwidth-bound at intensity 0.5, so scheduling options can only make it slower. A kernel with reusable operands, such as matrix-vector multiplication, would let scheduling choices change the compute-to-load ratio and produce spread in both directions. That is a change of benchmark, not of architecture, and is deliberately left outside this study.</p>
+<hr/>
+<h2>11. Artifacts and Evidence Paths</h2>
+<table><thead><tr><th>item</th><th>path</th></tr></thead><tbody>
+<tr><td>V1 reference, preserved untouched</td><td><code>integration/cpu/</code></td></tr>
+<tr><td>V2 CPU RTL</td><td><code>integration/v2_ex/rtl/</code></td></tr>
+<tr><td>EX-stage controller</td><td><code>integration/v2_ex/rtl/accel_ex_controller.sv</code></td></tr>
+<tr><td>shared memory and adapter</td><td><code>feasibility/shared_memory/</code></td></tr>
+<tr><td>generated accelerators</td><td><code>feasibility/stage_d/c*/dot_product.v</code></td></tr>
+<tr><td>Bambu generation script</td><td><code>feasibility/stage_d/generate_configs.sh</code></td></tr>
+<tr><td>accelerator verification</td><td><code>feasibility/stage_d/verify_variants.sh</code></td></tr>
+<tr><td>Stage A regression</td><td><code>feasibility/shared_memory/run_tests.sh</code></td></tr>
+<tr><td>Stage B regression</td><td><code>integration/v2_ex/run_tests.sh</code></td></tr>
+<tr><td>Stage C regression</td><td><code>integration/v2_ex/run_stage_c.sh</code></td></tr>
+<tr><td>Stage D measurement</td><td><code>integration/v2_ex/run_stage_d.sh</code>, <code>stage_d_results.txt</code></td></tr>
+<tr><td>power-up check</td><td><code>integration/v2_ex/run_powerup_check.sh</code></td></tr>
+<tr><td>ORFS config template and installer</td><td><code>physical/orfs/</code></td></tr>
+<tr><td>results extractor</td><td><code>physical/collect_results.sh</code></td></tr>
+<tr><td>machine-readable dataset</td><td><code>physical/results.csv</code></td></tr>
+<tr><td>detailed findings</td><td><code>physical/FINDINGS.md</code></td></tr>
+<tr><td>archived per-config reports</td><td><code>physical/orfs/results_*/</code></td></tr>
+<tr><td>failed first route attempt, retained</td><td><code>physical/orfs/run1_util45_unrouted/</code></td></tr>
+<tr><td>OpenROAD outputs</td><td><code>~/OpenROAD-flow-scripts/flow/{logs,reports,results}/sky130hd/rv32i_dotacc_*/base/</code></td></tr>
+</tbody></table>
+<p>Key source reports: <code>6_report.json</code> (area, Fmax, violation counts), <code>6_finish.rpt</code> (WNS, TNS, worst slack, critical paths), <code>5_route_drc.rpt</code> (DRC, empty when clean), <code>drt_antennas.log</code> (antenna nets and pins), <code>6_final_lec.log</code> (logical equivalence).</p></body></html>
