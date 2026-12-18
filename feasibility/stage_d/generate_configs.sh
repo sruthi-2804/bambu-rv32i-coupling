@@ -55,6 +55,22 @@ CONFIGS=(
   "c3_nochain|chaining disabled, loads and stores not chained|-O2 --clock-period=10 --no-chaining --do-not-chain-memories"
   "c4_serial|memory accesses serialised via virtual use-def chains|-O2 --clock-period=10 --serialize-memory-accesses"
   "c5_fastclk|tighter clock target with speculative SDC scheduling|-O3 --clock-period=5 --speculative-sdc-scheduling"
+  # Extension configurations, added after c1-c5 measured only 1.55x at n=8 and
+  # 1.63x at n=16. The aim is a legitimately slower schedule on the same kernel
+  # and the same single 32-bit channel, by stacking the options that lengthen
+  # the schedule rather than by adding delays.
+  #
+  # The reasoning: --serialize-memory-accesses alone did nothing at -O2, since
+  # c4_serial is bit-identical to c1_base, but at -O0 the scheduler has far more
+  # separate operations to order, so serialisation and disabled chaining should
+  # compose rather than overlap. A tighter clock target then forces the
+  # remaining chains apart into more stages.
+  #
+  # To beat 2x at n=16 a configuration needs 106 or more CPU-integrated cycles,
+  # which is 100 or more accelerator cycles, against c2_o0's current 81.
+  "c6_o0slow|-O0 with chaining disabled and memory accesses serialised|-O0 --clock-period=10 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
+  "c7_o0tight|c6 plus a 2 ns clock target to force more pipeline stages|-O0 --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
+  "c8_ostight|size-optimised, chaining disabled, 2 ns target|-Os --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses"
 )
 
 want=${1:-all}
