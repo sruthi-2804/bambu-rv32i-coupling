@@ -274,7 +274,7 @@ converged in 14 iterations.
 
 `--serialize-memory-accesses` at `-O2` changed nothing. Identical CPU-integrated
 cycle counts at every element count, and after place-and-route identical cell
-area (590,748 µm²), minimum period (8.82 ns) and Fmax (113.40 MHz) to the digit.
+area (590,748 µm²), minimum period (8.82 ns) and Fmax (113.41 MHz) to the digit.
 
 The reason is architectural: with a single 32-bit channel the memory accesses
 were **already serial**, so the option had nothing to serialise.
@@ -391,11 +391,11 @@ Minimum period is `10.0 − worst setup slack`, read from `6_finish.rpt`.
 
 | config | cell area µm² | die µm² | min period | Fmax MHz | WNS | TNS | setup/hold | DRC | antenna net/pin | LEC |
 |---|---|---|---|---|---|---|---|---|---|---|
-| c1_base | 590,748 | 1,723,720 | 8.82 ns | 113.40 | 0.00 | 0.00 | 0 / 0 | **0** | 123 / 170 | pass |
-| c2_o0 | 560,210 | 1,653,670 | 8.76 ns | 114.19 | 0.00 | 0.00 | 0 / 0 | **0** | 65 / 85 | pass |
-| c3_nochain | 600,297 | 1,733,630 | 8.67 ns | 115.28 | 0.00 | 0.00 | 0 / 0 | **0** | 154 / 210 | pass |
-| c4_serial | 590,748 | 1,723,720 | 8.82 ns | 113.40 | 0.00 | 0.00 | 0 / 0 | **0** | 123 / 170 | pass |
-| c5_fastclk | 585,963 | 1,711,780 | 8.82 ns | 113.33 | 0.00 | 0.00 | 0 / 0 | **0** | 100 / 150 | pass |
+| c1_base | 590,748 | 1,723,720 | 8.82 ns | 113.41 | 0.00 | 0.00 | 0 / 0 | **0** | 123 / 170 | pass |
+| c2_o0 | 560,210 | 1,653,670 | 8.76 ns | 114.20 | 0.00 | 0.00 | 0 / 0 | **0** | 65 / 85 | pass |
+| c3_nochain | 600,297 | 1,733,630 | 8.67 ns | 115.29 | 0.00 | 0.00 | 0 / 0 | **0** | 154 / 210 | pass |
+| c4_serial | 590,748 | 1,723,720 | 8.82 ns | 113.41 | 0.00 | 0.00 | 0 / 0 | **0** | 123 / 170 | pass |
+| c5_fastclk | 585,963 | 1,711,780 | 8.82 ns | 113.34 | 0.00 | 0.00 | 0 / 0 | **0** | 100 / 150 | pass |
 | c6_o0slow | 561,356 | 1,655,820 | 8.79 ns | 113.71 | 0.00 | 0.00 | 0 / 0 | **0** | 56 / 85 | pass |
 | c7_o0tight | 563,547 | 1,646,680 | 9.19 ns | 108.78 | 0.00 | 0.00 | 0 / 0 | **0** | 78 / 116 | pass |
 

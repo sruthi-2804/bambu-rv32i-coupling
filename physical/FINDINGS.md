@@ -11,11 +11,11 @@ identical settings: TT 25C 1.8V, 10 ns constraint, `CORE_UTILIZATION=30`,
 
 | config | cell area um^2 | min period | Fmax | WNS | TNS | setup/hold viol | DRC | antenna | LEC |
 |---|---|---|---|---|---|---|---|---|---|
-| c1_base | 590,748 | 8.82 ns | 113.40 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 170 | pass |
-| c2_o0 | 560,210 | 8.76 ns | 114.19 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 85 | pass |
-| c3_nochain | 600,297 | 8.67 ns | 115.28 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 210 | pass |
-| c4_serial | 590,748 | 8.82 ns | 113.40 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 170 | pass |
-| c5_fastclk | 585,963 | 8.82 ns | 113.33 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 150 | pass |
+| c1_base | 590,748 | 8.82 ns | 113.41 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 170 | pass |
+| c2_o0 | 560,210 | 8.76 ns | 114.20 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 85 | pass |
+| c3_nochain | 600,297 | 8.67 ns | 115.29 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 210 | pass |
+| c4_serial | 590,748 | 8.82 ns | 113.41 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 170 | pass |
+| c5_fastclk | 585,963 | 8.82 ns | 113.34 MHz | 0.00 | 0.00 | 0 / 0 | **0** | 150 | pass |
 
 All five close timing: worst slack positive, WNS 0.00, TNS 0.00, zero setup and
 zero hold violations. Minimum period is the 10 ns constraint minus the reported
@@ -223,10 +223,10 @@ are excluded as duplicates, documented in section 10.
 
 | config | cell area um^2 | die um^2 | min period | Fmax | WNS | TNS | setup/hold | DRC | antenna net/pin | LEC |
 |---|---|---|---|---|---|---|---|---|---|---|
-| c1_base | 590,748 | 1,723,720 | 8.82 ns | 113.40 | 0.00 | 0.00 | 0/0 | **0** | 123 / 170 | pass |
-| c2_o0 | 560,210 | 1,653,670 | 8.76 ns | 114.19 | 0.00 | 0.00 | 0/0 | **0** | 65 / 85 | pass |
-| c3_nochain | 600,297 | 1,733,630 | 8.67 ns | 115.28 | 0.00 | 0.00 | 0/0 | **0** | 154 / 210 | pass |
-| c5_fastclk | 585,963 | 1,711,780 | 8.82 ns | 113.33 | 0.00 | 0.00 | 0/0 | **0** | 100 / 150 | pass |
+| c1_base | 590,748 | 1,723,720 | 8.82 ns | 113.41 | 0.00 | 0.00 | 0/0 | **0** | 123 / 170 | pass |
+| c2_o0 | 560,210 | 1,653,670 | 8.76 ns | 114.20 | 0.00 | 0.00 | 0/0 | **0** | 65 / 85 | pass |
+| c3_nochain | 600,297 | 1,733,630 | 8.67 ns | 115.29 | 0.00 | 0.00 | 0/0 | **0** | 154 / 210 | pass |
+| c5_fastclk | 585,963 | 1,711,780 | 8.82 ns | 113.34 | 0.00 | 0.00 | 0/0 | **0** | 100 / 150 | pass |
 | c6_o0slow | 561,356 | 1,655,820 | 8.79 ns | 113.71 | 0.00 | 0.00 | 0/0 | **0** | 56 / 85 | pass |
 | c7_o0tight | 563,547 | 1,646,680 | 9.19 ns | 108.78 | 0.00 | 0.00 | 0/0 | **0** | 78 / 116 | pass |
 

@@ -97,7 +97,11 @@ PY
     lec=$(grep -qc "No difference was found" "$L/6_final_lec.log" 2>/dev/null \
           && echo pass || echo unknown)
 
-    fmax_mhz=$(echo "scale=2; $fmax / 1000000" | bc 2>/dev/null)
+    # printf rounds; bc with scale=2 truncates, which reported 113.407 MHz as
+    # 113.40 instead of 113.41. Display only: integrated latency is computed
+    # from min_period_ns, never from this field, so the convention change moves
+    # no measurement.
+    fmax_mhz=$(printf "%.2f" "$(echo "$fmax / 1000000" | bc -l)" 2>/dev/null)
 
     for n in 1 8 16; do
         cyc=$(cycles_for "$v" "$n")
