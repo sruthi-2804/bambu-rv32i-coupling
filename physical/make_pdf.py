@@ -286,9 +286,27 @@ h2 + p + p { }
 """
 
 
+def git_commit():
+    """Short hash of HEAD, or a marker if the tree has uncommitted changes.
+
+    The report cites the commit it was generated from, so a dirty tree must be
+    visible rather than silently stamped with a hash that does not describe
+    what was rendered.
+    """
+    try:
+        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
+                           capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                               cwd=HERE, capture_output=True, text=True,
+                               check=True).stdout.strip()
+        return f"{h} (working tree has uncommitted changes)" if dirty else h
+    except Exception:
+        return "unknown"
+
+
 def main():
     lat, per = load()
-    body = md_to_html(MD.read_text())
+    body = md_to_html(MD.read_text().replace("@@COMMIT@@", git_commit()))
 
     figs = (
         '<h3>Figures</h3>'

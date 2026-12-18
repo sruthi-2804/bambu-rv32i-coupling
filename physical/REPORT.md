@@ -3,7 +3,7 @@
 **Sky130HD physical implementation of a blocking custom instruction driving an HLS-generated accelerator over shared memory**
 
 Prepared for review by Prof. Christian Pilato.
-Author: Sruthi A. · Date: 18 December 2026 · Repository: `bambu-rv32i-coupling`, branch `v2-shared-memory`, commit `9edb77c`.
+Author: Sruthi A. · Date: 18 December 2026
 
 ---
 
@@ -31,10 +31,12 @@ and measured end to end in nanoseconds.
 **How the latency spread was obtained, stated plainly.** The >=2x objective was
 met by generating configurations that are **substantially slower**, not by
 making any configuration faster than the baseline. `c1_base` is the fastest
-design in the study at every element count, at 273.42 ns for n=8 and 467.46 ns
-for n=16, and it already sits close to the single-channel bandwidth floor:
-**1.56x of the floor at n=8 and 1.47x at n=16** (section 8.4). `c7_o0tight`
-reaches 1102.80 ns at n=8 by lengthening the HLS schedule. The spread is therefore evidence that **the design space is
+configuration for the n=8 and n=16 workloads, at 273.42 ns and 467.46 ns, and
+already sits close to the single-channel bandwidth floor: **1.56x of the floor
+at n=8 and 1.47x at n=16** (section 8.4). `c2_o0` is fastest at n=1, at
+105.12 ns against c1_base's 123.48 ns, because at a single element the fixed
+scheduling overhead dominates and the memory floor is irrelevant.
+`c7_o0tight` reaches 1102.80 ns at n=8 by lengthening the HLS schedule. The spread is therefore evidence that **the design space is
 measurable**, which is what a future exploration framework would need, and not
 evidence of a performance improvement. Section 8.4 quantifies why no
 configuration can move much in the fast direction.
@@ -472,10 +474,12 @@ Arithmetic check: 1102.80 / 273.42 = 4.0333; 2058.56 / 467.46 = 4.4037.
 exceeds 2× at every element count including the meaningful n=8 and n=16.
 
 **How the spread was obtained.** It comes from configurations that are slower,
-not from any configuration that is faster. `c1_base` is the fastest design in
-the study at every element count and already sits at 1.56× of the single-channel
+not from any configuration that is faster. `c1_base` is the fastest
+configuration at n=8 and n=16 and already sits at 1.56× of the single-channel
 bandwidth floor at n=8 and 1.47× at n=16 (section 8.4), so there is very little
-room to move in that direction. `c7_o0tight` is 4.03× slower at n=8 because its
+room to move in that direction. At n=1 the fastest is `c2_o0` at 105.12 ns,
+where fixed scheduling overhead rather than memory bandwidth decides the
+ordering. `c7_o0tight` is 4.03× slower at n=8 because its
 HLS schedule is longer and because its post-route period is 9.19 ns against
 c1_base's 8.82 ns. The result demonstrates that the configuration space is
 **measurable and well separated**, which is the prerequisite an exploration
@@ -703,6 +707,20 @@ architecture, and is deliberately left outside this study.
 ---
 
 ## 11. Artifacts and Evidence Paths
+
+### 11.1 Repository state
+
+| item | value |
+|---|---|
+| repository | `bambu-rv32i-coupling` |
+| branch | `v2-shared-memory` |
+| commit this document was generated from | `@@COMMIT@@` |
+
+The commit is stamped at generation time by `make_pdf.py`, so it names the
+state of the sources and the dataset that produced this PDF. Regenerating from
+that commit reproduces this document.
+
+### 11.2 Paths
 
 | item | path |
 |---|---|
