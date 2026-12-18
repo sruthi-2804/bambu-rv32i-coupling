@@ -94,45 +94,41 @@
                                                                                                                       : ... note: In instance 'tb_cpu_dotacc.dut.bambu_inst._dot_product_i0.Datapath_i.BMEMORY_CTRL_48_i0'
   294 |   assign Mout_Wdata_ram = int_sel_STORE ? in1 : Min_Wdata_ram;
       |                                         ^
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:135:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:151:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  135 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+  151 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:152:39: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:168:39: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  152 |             dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+  168 |             dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                       ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:153:39: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'n' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:169:39: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'n' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  153 |             dut.imem_inst.memory[1] = enc_addi(5'd2, 5'd0, n);
+  169 |             dut.imem_inst.memory[1] = enc_addi(5'd2, 5'd0, n);
       |                                       ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:171:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's SUB generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:187:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's SUB generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  171 |         dut.imem_inst.memory[0] = enc_addi(5'd3, 5'd0, ARG_BLOCK - 4);
+  187 |         dut.imem_inst.memory[0] = enc_addi(5'd3, 5'd0, ARG_BLOCK - 4);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:196:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:212:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  196 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+  212 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:198:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'A_BASE' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:214:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'A_BASE' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  198 |         dut.imem_inst.memory[2] = enc_addi(5'd6, 5'd0, A_BASE);
+  214 |         dut.imem_inst.memory[2] = enc_addi(5'd6, 5'd0, A_BASE);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:207:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:223:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  207 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+  223 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:210:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'A_BASE' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:226:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'A_BASE' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  210 |         dut.imem_inst.memory[3] = enc_addi(5'd7, 5'd0, A_BASE);
+  226 |         dut.imem_inst.memory[3] = enc_addi(5'd7, 5'd0, A_BASE);
       |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:219:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:235:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
-  219 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
-      |                                   ^~~~~~~~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:231:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
-                                                                                        : ... note: In instance 'tb_cpu_dotacc'
-  231 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+  235 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                   ^~~~~~~~
 %Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:247:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
@@ -141,6 +137,10 @@
 %Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:263:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                         : ... note: In instance 'tb_cpu_dotacc'
   263 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
+      |                                   ^~~~~~~~
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_cpu_dotacc.sv:279:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
+                                                                                        : ... note: In instance 'tb_cpu_dotacc'
+  279 |         dut.imem_inst.memory[0] = enc_addi(5'd1, 5'd0, ARG_BLOCK);
       |                                   ^~~~~~~~
 make: Entering directory '/home/sruthia/bambu_rv32i/integration/v2_ex/obj_c2_o0'
 ccache g++ -Os  -I.  -MMD -I/home/sruthia/tools/verilator/5.040/share/verilator/include -I/home/sruthia/tools/verilator/5.040/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /home/sruthia/tools/verilator/5.040/share/verilator/include/verilated.cpp
@@ -153,5 +153,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_cpu_d
 rm Vtb_cpu_dotacc__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/integration/v2_ex/obj_c2_o0'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 1.071 MB sources in 35 modules, into 0.533 MB in 8 C++ files needing 0.001 MB
-- Verilator: Walltime 3.146 s (elab=0.010, cvt=0.087, bld=3.017); cpu 0.129 s on 1 threads; alloced 40.664 MB
+- Verilator: Built from 1.077 MB sources in 35 modules, into 0.590 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 2.766 s (elab=0.007, cvt=0.067, bld=2.668); cpu 0.098 s on 1 threads; alloced 40.664 MB

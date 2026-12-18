@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<bambu_results bambu_args="/tmp/.mount_bambu0TWL3n/usr/bin/bambu -I/home/sruthia/bambu_rv32i/src --top-fname=dot_product --channels-type=MEM_ACC_11 -O0 --clock-period=2 --no-chaining --do-not-chain-memories --serialize-memory-accesses --generate-tb=/home/sruthia/bambu_rv32i/src/main_n.c --tb-param-size=a:32,b:32 --simulate --simulator=VERILATOR --no-clean /home/sruthia/bambu_rv32i/src/dot_product_n.c " bambu_version="Version: PandA 2024.10 - Revision c2ba6936ca2ed63137095fea0b630a1c66e20e63-main" timestamp="2026-12-18T08:02:11" benchmark_name="dot_product_0">
+  <CYCLES value="115"/>
+  <HLS_execution_time value="2.53999999999999999997"/>
+</bambu_results>

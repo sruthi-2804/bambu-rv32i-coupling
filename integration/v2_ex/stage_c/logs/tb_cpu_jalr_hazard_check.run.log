@@ -54,5 +54,5 @@ PASS: [P5: branch -> JALR -> JAL back to back] valid/bubble invariant violations
 CPU_JALR_HAZARD_TB: ALL PASS
 - /home/sruthia/bambu_rv32i/references/rv32i_core/riscv/riscv.srcs/sim_1/new/regression/tb_cpu_jalr_hazard_check.sv:401: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 10us; walltime 0.001 s; speed 6.899 ms/s
+- Verilator: $finish at 10us; walltime 0.001 s; speed 11.983 ms/s
 - Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

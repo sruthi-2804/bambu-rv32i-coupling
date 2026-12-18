@@ -65,5 +65,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_varia
 rm Vtb_variant_shared_memory__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/feasibility/stage_d/obj_c5_fastclk_n16'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 0.243 MB sources in 31 modules, into 0.335 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.231 s (elab=0.014, cvt=0.061, bld=0.127); cpu 0.104 s on 1 threads; alloced 39.660 MB
+- Verilator: Built from 0.244 MB sources in 31 modules, into 0.335 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 1.842 s (elab=0.007, cvt=0.047, bld=1.772); cpu 0.070 s on 1 threads; alloced 39.668 MB

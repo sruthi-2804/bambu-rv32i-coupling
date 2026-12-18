@@ -1,0 +1,125 @@
+ ==  Bambu executed with: /tmp/.mount_bambuqdlH03/usr/bin/bambu -I/home/sruthia/bambu_rv32i/src --top-fname=dot_product --channels-type=MEM_ACC_11 -O0 --clock-period=10 --no-chaining --do-not-chain-memories --serialize-memory-accesses --generate-tb=/home/sruthia/bambu_rv32i/src/main_n.c --tb-param-size=a:32,b:32 --simulate --simulator=VERILATOR --no-clean /home/sruthia/bambu_rv32i/src/dot_product_n.c 
+
+
+********************************************************************************
+                    ____                  _
+                   | __ )  __ _ _ __ ___ | |_   _   _
+                   |  _ \ / _` | '_ ` _ \| '_ \| | | |
+                   | |_) | (_| | | | | | | |_) | |_| |
+                   |____/ \__,_|_| |_| |_|_.__/ \__,_|
+
+********************************************************************************
+                         High-Level Synthesis Tool
+
+                         Politecnico di Milano - DEIB
+                          System Architectures Group
+********************************************************************************
+                Copyright (C) 2004-2024 Politecnico di Milano
+ Version: PandA 2024.10 - Revision c2ba6936ca2ed63137095fea0b630a1c66e20e63-main
+
+  Analyzing function dot_product
+    Parameter @428533 a
+    Interface specification:
+      Parameter : a
+      Protocol  : default
+      Direction : IN
+      Bundle    : a
+      Bitwidth  : 32
+      Alignment : 4
+    Parameter @428534 b
+    Interface specification:
+      Parameter : b
+      Protocol  : default
+      Direction : IN
+      Bundle    : b
+      Bitwidth  : 32
+      Alignment : 4
+    Parameter @428535 n
+    Interface specification:
+      Parameter : n
+      Protocol  : default
+      Direction : IN
+      Bundle    : n
+      Bitwidth  : 32
+      Alignment : 4
+  Analyzed function dot_product
+
+  Functions to be synthesized:
+    dot_product
+
+
+  Memory allocation information:
+Warning: This function uses unknown addresses: dot_product
+    BRAM bitsize: 16
+    Spec may not exploit DATA bus width
+    Spec accesses data having an address unknown at compile time
+    Internal data is not externally accessible
+    DATA bus bitsize: 32
+    ADDRESS bus bitsize: 32
+    SIZE bus bitsize: 6
+    Internally allocated memory (no private memories): 0
+    Internally allocated memory: 0
+  Time to perform memory allocation: 0.00 seconds
+
+
+  Module allocation information for function dot_product:
+    Number of complex operations: 3
+    Number of complex operations: 3
+  Time to perform module allocation: 0.01 seconds
+
+
+  Scheduling Information of function dot_product:
+    Number of control steps: 21
+    Minimum slack: 1.5110000000000039
+    Estimated max frequency (MHz): 117.79950524207804
+  Time to perform scheduling: 0.00 seconds
+
+
+  State Transition Graph Information of function dot_product:
+    Number of states: 19
+    Done port is registered
+  Time to perform creation of STG: 0.00 seconds
+
+
+  Easy binding information for function dot_product:
+    Bound operations:54/58
+  Time to perform easy binding: 0.00 seconds
+
+
+  Storage Value Information of function dot_product:
+    Number of storage values inserted: 52
+  Time to compute storage value information: 0.00 seconds
+
+  Slack computed in 0.00 seconds
+  Weight computation completed in 0.00 seconds
+  False-loop computation completed in 0.00 seconds
+
+  Register binding information for function dot_product:
+    Register allocation algorithm obtains a sub-optimal result: 50 registers(LB:32)
+  Time to perform register binding: 0.01 seconds
+
+  Clique covering computation completed in 0.01 seconds
+
+  Module binding information for function dot_product:
+    Number of modules instantiated: 57
+    Number of performance conflicts: 0
+    Estimated resources area (no Muxes and address logic): 699
+    Estimated area of MUX21: 34
+    Total estimated area: 733
+    Estimated number of DSPs: 3
+  Time to perform module binding: 0.01 seconds
+
+
+  Register binding information for function dot_product:
+    Register allocation algorithm obtains a sub-optimal result: 50 registers(LB:32)
+  Time to perform register binding: 0.00 seconds
+
+
+  Connection Binding Information for function dot_product:
+    Number of allocated multiplexers (2-to-1 equivalent): 4
+  Time to perform interconnection binding: 0.00 seconds
+
+  Total number of flip-flops in function dot_product: 298
+  Total cycles             : 67 cycles
+  Number of executions     : 1
+  Average execution        : 67 cycles

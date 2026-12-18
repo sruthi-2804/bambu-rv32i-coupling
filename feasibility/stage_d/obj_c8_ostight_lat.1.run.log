@@ -1,0 +1,6 @@
+latency=1 n=8 cycles=113 issued=16 result=240 expected=240
+PASS: latency=1 tolerated
+- /home/sruthia/bambu_rv32i/feasibility/stage_d/tb_variant_latency.sv:170: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
+- Verilator: $finish at 1us; walltime 0.000 s; speed 3.742 ms/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

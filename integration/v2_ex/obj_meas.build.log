@@ -1,62 +1,98 @@
-%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:567:9: Instance has missing pin: 'zero'
-  567 |     alu alu_inst (
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_wb_data'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:37:25: ... Location of port declaration
+   37 |     output logic [31:0] obs_wb_data,
+      |                         ^~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.040
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_wb_rd'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:38:25: ... Location of port declaration
+   38 |     output logic [4:0]  obs_wb_rd,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_wb_en'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:39:25: ... Location of port declaration
+   39 |     output logic        obs_wb_en,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_dmem_we'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:40:25: ... Location of port declaration
+   40 |     output logic        obs_dmem_we,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_accel_state'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:41:25: ... Location of port declaration
+   41 |     output logic [2:0]  obs_accel_state,
+      |                         ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:35:15: Instance has missing pin: 'obs_pc_par'
+   35 |     riscv_cpu dut (.clk(clk), .reset(reset));
+      |               ^~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:42:25: ... Location of port declaration
+   42 |     output logic        obs_pc_par
+      |                         ^~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:585:9: Instance has missing pin: 'zero'
+  585 |     alu alu_inst (
       |         ^~~~~~~~
                      /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/alu.sv:27:25: ... Location of port declaration
    27 |     output logic        zero
       |                         ^~~~
-                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.040
-                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:129:15: Operator ASSIGNW expects 1 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
-                                                                                                  : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_429165'
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_data'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:37:25: ... Location of port declaration
+   37 |     output logic [31:0] obs_wb_data,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_rd'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:38:25: ... Location of port declaration
+   38 |     output logic [4:0]  obs_wb_rd,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_wb_en'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:39:25: ... Location of port declaration
+   39 |     output logic        obs_wb_en,
+      |                         ^~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_dmem_we'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:40:25: ... Location of port declaration
+   40 |     output logic        obs_dmem_we,
+      |                         ^~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_accel_state'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:41:25: ... Location of port declaration
+   41 |     output logic [2:0]  obs_accel_state,
+      |                         ^~~~~~~~~~~~~~~
+%Warning-PINMISSING: /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu_synth_top.sv:54:15: Instance has missing pin: 'obs_pc_par'
+   54 |     riscv_cpu u_cpu (
+      |               ^~~~~
+                     /home/sruthia/bambu_rv32i/integration/v2_ex/rtl/riscv_cpu.sv:42:25: ... Location of port declaration
+   42 |     output logic        obs_pc_par
+      |                         ^~~~~~~~~~
+%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c8_ostight/dot_product.v:129:15: Operator ASSIGNW expects 1 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
+                                                                                                  : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428931'
   129 |   assign out1 = (in1 >> in2)&1;
       |               ^
                      ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.040
                      ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:510:21: Operator ADD expects 30 bits on the RHS, but RHS's VARREF 'in2' generates 1 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428874'
-  510 |   assign out1 = in1 + in2;
+%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c8_ostight/dot_product.v:437:21: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 1 bits.
+                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428576'
+  437 |   assign out1 = in1 + in2;
       |                     ^
                       ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.040
                       ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:375:21: Operator EQ expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 2 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428816'
-  375 |   assign out1 = in1 == in2;
-      |                     ^~
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:574:19: Operator ASSIGNW expects 30 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
-                                                                                                  : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428872'
-  574 |       assign out1 = in1 >> in2;
-      |                   ^
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:415:25: Operator SHIFTL expects 32 bits on the LHS, but LHS's VARREF 'in1' generates 30 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428877'
-  415 |       assign out1 = in1 << in2;
-      |                         ^~
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:510:21: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 1 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428746'
-  510 |   assign out1 = in1 + in2;
-      |                     ^
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:356:21: Operator OR expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 2 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428680'
-  356 |   assign out1 = in1 | in2;
-      |                     ^
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:356:15: Operator ASSIGNW expects 30 bits on the Assign RHS, but Assign RHS's OR generates 32 bits.
-                                                                                                  : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428680'
-  356 |   assign out1 = in1 | in2;
-      |               ^
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:356:21: Operator OR expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 1 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428613'
-  356 |   assign out1 = in1 | in2;
-      |                     ^
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:337:21: Operator AND expects 32 bits on the RHS, but RHS's VARREF 'in2' generates 2 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428568'
-  337 |   assign out1 = in1 & in2;
-      |                     ^
-%Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:337:15: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
-                                                                                                  : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.fu_dot_product_428532_428568'
-  337 |   assign out1 = in1 & in2;
-      |               ^
-%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c5_fastclk/dot_product.v:310:41: Operator COND expects 32 bits on the Conditional True, but Conditional True's VARREF 'in1' generates 1 bits.
-                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.BMEMORY_CTRL_60_i0'
-  310 |   assign Mout_Wdata_ram = int_sel_STORE ? in1 : Min_Wdata_ram;
+%Warning-WIDTHEXPAND: /home/sruthia/bambu_rv32i/feasibility/stage_d/c8_ostight/dot_product.v:294:41: Operator COND expects 32 bits on the Conditional True, but Conditional True's VARREF 'in1' generates 1 bits.
+                                                                                                   : ... note: In instance 'tb_dotacc_latency.dut.bambu_inst._dot_product_i0.Datapath_i.BMEMORY_CTRL_48_i0'
+  294 |   assign Mout_Wdata_ram = int_sel_STORE ? in1 : Min_Wdata_ram;
       |                                         ^
 %Warning-WIDTHTRUNC: /home/sruthia/bambu_rv32i/integration/v2_ex/tb_dotacc_latency.sv:78:35: Operator FUNCREF 'enc_addi' expects 12 bits on the Function Argument, but Function Argument's VARREF 'ARG_BLOCK' generates 32 bits.
                                                                                            : ... note: In instance 'tb_dotacc_latency'
@@ -77,5 +113,5 @@ g++ -fuse-ld=mold   verilated.o verilated_timing.o verilated_threads.o Vtb_dotac
 rm Vtb_dotacc_latency__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/integration/v2_ex/obj_meas'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
-- Verilator: Built from 1.002 MB sources in 41 modules, into 0.488 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 2.695 s (elab=0.019, cvt=0.105, bld=2.530); cpu 0.165 s on 1 threads; alloced 43.660 MB
+- Verilator: Built from 0.978 MB sources in 35 modules, into 0.421 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 0.141 s (elab=0.008, cvt=0.060, bld=0.051); cpu 0.089 s on 1 threads; alloced 41.664 MB

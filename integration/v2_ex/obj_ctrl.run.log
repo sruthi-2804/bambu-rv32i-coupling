@@ -47,5 +47,5 @@ ok   fault raised                                 1
 PASS tb_accel_ex_controller
 - /home/sruthia/bambu_rv32i/integration/v2_ex/tb_accel_ex_controller.sv:240: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 325ns; walltime 0.000 s; speed 799.089 us/s
+- Verilator: $finish at 325ns; walltime 0.000 s; speed 885.549 us/s
 - Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

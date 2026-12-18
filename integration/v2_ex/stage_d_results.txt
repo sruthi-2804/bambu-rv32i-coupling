@@ -14,3 +14,12 @@ c4_serial 16 47 53
 c5_fastclk 1 11 17
 c5_fastclk 8 35 41
 c5_fastclk 16 67 73
+c6_o0slow 1 17 23
+c6_o0slow 8 66 72
+c6_o0slow 16 122 128
+c7_o0tight 1 23 29
+c7_o0tight 8 114 120
+c7_o0tight 16 218 224
+c8_ostight 1 23 29
+c8_ostight 8 114 120
+c8_ostight 16 218 224

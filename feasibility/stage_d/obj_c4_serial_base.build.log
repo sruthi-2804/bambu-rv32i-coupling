@@ -66,4 +66,4 @@ rm Vtb_variant_shared_memory__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/feasibility/stage_d/obj_c4_serial_base'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
 - Verilator: Built from 0.242 MB sources in 30 modules, into 0.263 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.158 s (elab=0.009, cvt=0.051, bld=0.078); cpu 0.079 s on 1 threads; alloced 38.664 MB
+- Verilator: Walltime 0.126 s (elab=0.007, cvt=0.038, bld=0.066); cpu 0.060 s on 1 threads; alloced 38.668 MB

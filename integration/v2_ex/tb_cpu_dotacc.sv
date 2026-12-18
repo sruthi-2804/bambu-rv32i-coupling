@@ -104,14 +104,30 @@ module tb_cpu_dotacc;
         end
     endtask
 
-    task automatic run(input int cycles);
+    // Run until the program has produced the DOTACC writebacks it should, then
+    // stop. A fixed cycle budget cannot serve variants whose latency differs by
+    // more than 3x: too short and the result is not ready, too long and the PC
+    // runs off the end of the 256-word instruction memory, wraps to zero and
+    // executes the program a second time, which shows up as extra launches.
+    //
+    // The timeout is the guard that keeps this a real test: if the expected
+    // writebacks never arrive the task returns anyway and the checks fail.
+    localparam int RUN_TIMEOUT = 2000;
+
+    task automatic run_until(input int want_commits);
+        int waited;
         reset = 1;
         launches = 0;
         commits  = 0;
         @(negedge clk);
         @(negedge clk);
         reset = 0;
-        repeat (cycles) @(posedge clk);
+        waited = 0;
+        while (commits < want_commits && waited < RUN_TIMEOUT) begin
+            @(posedge clk);
+            waited++;
+        end
+        repeat (8) @(posedge clk);          // let dependent instructions retire
     endtask
 
     task automatic check(input string name, input int got, input int want);
@@ -136,7 +152,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[1] = enc_addi(5'd2, 5'd0, 8);
         dut.imem_inst.memory[2] = NOP;
         dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("x10 = dot product", reg_of(10), 240);
         check("exactly one launch", launches, 1);
         check("exactly one writeback", commits, 1);
@@ -153,7 +169,7 @@ module tb_cpu_dotacc;
             dut.imem_inst.memory[1] = enc_addi(5'd2, 5'd0, n);
             dut.imem_inst.memory[2] = NOP;
             dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
-            run(140);
+            run_until(1);
             check($sformatf("n=%0d result", n), reg_of(10), expected_dot(n));
             check($sformatf("n=%0d writebacks", n), commits, 1);
             // A zero-length request must not start the accelerator at all.
@@ -173,7 +189,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[2] = enc_addi(5'd1, 5'd3, 4);   // rs1, forwarded
         dut.imem_inst.memory[3] = enc_addi(5'd2, 5'd4, 4);   // rs2, forwarded
         dut.imem_inst.memory[4] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("forwarded operands give 240", reg_of(10), 240);
         check("forwarding case launched once", launches, 1);
 
@@ -184,7 +200,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[1] = enc_lw  (5'd1, 5'd5, 0);   // rs1 from memory
         dut.imem_inst.memory[2] = enc_addi(5'd2, 5'd0, 8);
         dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("rs1 forwarded from a load", reg_of(10), 240);
 
         // ---- 4. store immediately before DOTACC ------------------------
@@ -198,7 +214,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[2] = enc_addi(5'd6, 5'd0, A_BASE);
         dut.imem_inst.memory[3] = enc_sw  (5'd6, 5'd1, 0);   // fix A pointer
         dut.imem_inst.memory[4] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("store before DOTACC is visible", reg_of(10), 240);
 
         // A store to an operand element, also immediately before.
@@ -210,7 +226,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[3] = enc_addi(5'd7, 5'd0, A_BASE);
         dut.imem_inst.memory[4] = enc_sw  (5'd6, 5'd7, 0);   // a[0] = 2
         dut.imem_inst.memory[5] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("store to a[0] before DOTACC visible", reg_of(10), 240);
 
         // ---- 5. dependent instruction immediately after DOTACC ---------
@@ -221,7 +237,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[2] = NOP;
         dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
         dut.imem_inst.memory[4] = enc_addi(5'd11, 5'd10, 1);  // reads rd
-        run(80);
+        run_until(1);
         check("DOTACC result still 240", reg_of(10), 240);
         check("dependent instruction saw it", reg_of(11), 241);
 
@@ -233,7 +249,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[2] = enc_addi(5'd3, 5'd0, 3);
         dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
         dut.imem_inst.memory[4] = enc_dotacc(5'd12, 5'd1, 5'd3);
-        run(140);
+        run_until(2);
         check("first DOTACC result", reg_of(10), 240);
         check("second DOTACC result", reg_of(12), expected_dot(3));
         check("two launches", launches, 2);
@@ -251,7 +267,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[4] = enc_dotacc(5'd13, 5'd1, 5'd2);  // flushed
         dut.imem_inst.memory[5] = enc_addi(5'd14, 5'd0, 99);      // flushed
         dut.imem_inst.memory[6] = enc_dotacc(5'd10, 5'd1, 5'd2);  // runs
-        run(100);
+        run_until(1);
         check("flushed DOTACC did not write", reg_of(13), 0);
         check("flushed ADDI did not write", reg_of(14), 0);
         check("DOTACC after branch target ran", reg_of(10), 240);
@@ -264,7 +280,7 @@ module tb_cpu_dotacc;
         dut.imem_inst.memory[1] = enc_addi(5'd2, 5'd0, 8);
         dut.imem_inst.memory[2] = enc_bne (5'd0, 5'd0, 13'd12);   // not taken
         dut.imem_inst.memory[3] = enc_dotacc(5'd10, 5'd1, 5'd2);
-        run(80);
+        run_until(1);
         check("DOTACC after untaken branch", reg_of(10), 240);
         check("one launch after untaken branch", launches, 1);
 

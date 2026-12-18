@@ -11,5 +11,5 @@ ok   range_error clear                    0
 PASS tb_variant_shared_memory n=7 result=224 cycles=28
 - /home/sruthia/bambu_rv32i/feasibility/stage_d/tb_variant_shared_memory.sv:225: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.040 2025-08-30
-- Verilator: $finish at 640ns; walltime 0.000 s; speed 1.516 ms/s
+- Verilator: $finish at 640ns; walltime 0.000 s; speed 1.338 ms/s
 - Verilator: cpu 0.000 s on 1 threads; alloced 30 MB

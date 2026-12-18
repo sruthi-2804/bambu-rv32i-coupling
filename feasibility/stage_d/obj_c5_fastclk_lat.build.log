@@ -62,4 +62,4 @@ rm Vtb_variant_latency__ALL.verilator_deplist.tmp
 make: Leaving directory '/home/sruthia/bambu_rv32i/feasibility/stage_d/obj_c5_fastclk_lat'
 - V e r i l a t i o n   R e p o r t: Verilator 5.040 2025-08-30 rev v5.040
 - Verilator: Built from 0.173 MB sources in 29 modules, into 0.271 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.170 s (elab=0.010, cvt=0.058, bld=0.079); cpu 0.091 s on 1 threads; alloced 38.656 MB
+- Verilator: Walltime 1.637 s (elab=0.007, cvt=0.044, bld=1.571); cpu 0.066 s on 1 threads; alloced 38.668 MB
