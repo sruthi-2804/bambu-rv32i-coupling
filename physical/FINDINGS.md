@@ -216,40 +216,129 @@ systemd-inhibit --what=sleep:idle:handle-lid-switch --why="ORFS" \
 | OpenROAD outputs | `~/OpenROAD-flow-scripts/flow/{logs,reports,results}/sky130hd/rv32i_dotacc_*/base/` |
 
 
-## 9. Result with the extension configurations
+## 9. Final result with the extension configurations
 
-c6_o0slow completed place-and-route under identical settings: 561,356 um^2,
-minimum period 8.79 ns, Fmax 113.71 MHz, WNS 0.00, TNS 0.00, zero setup and
-hold violations, zero DRC violations, logical equivalence passed, 85 antenna
-violations.
+Six distinct designs have measured post-route numbers. c4_serial and c8_ostight
+are excluded as duplicates, documented in section 10.
+
+| config | cell area um^2 | die um^2 | min period | Fmax | WNS | TNS | setup/hold | DRC | antenna net/pin | LEC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c1_base | 590,748 | 1,723,720 | 8.82 ns | 113.40 | 0.00 | 0.00 | 0/0 | **0** | 123 / 170 | pass |
+| c2_o0 | 560,210 | 1,653,670 | 8.76 ns | 114.19 | 0.00 | 0.00 | 0/0 | **0** | 65 / 85 | pass |
+| c3_nochain | 600,297 | 1,733,630 | 8.67 ns | 115.28 | 0.00 | 0.00 | 0/0 | **0** | 154 / 210 | pass |
+| c5_fastclk | 585,963 | 1,711,780 | 8.82 ns | 113.33 | 0.00 | 0.00 | 0/0 | **0** | 100 / 150 | pass |
+| c6_o0slow | 561,356 | 1,655,820 | 8.79 ns | 113.71 | 0.00 | 0.00 | 0/0 | **0** | 56 / 85 | pass |
+| c7_o0tight | 563,547 | 1,646,680 | 9.19 ns | 108.78 | 0.00 | 0.00 | 0/0 | **0** | 78 / 116 | pass |
+
+Integrated latency, cycles times measured period:
+
+| config | n=1 | n=8 | n=16 |
+|---|---|---|---|
+| c1_base | 123.48 | 273.42 | 467.46 |
+| c2_o0 | 105.12 | 411.72 | 762.12 |
+| c3_nochain | 225.42 | 424.83 | 684.93 |
+| c5_fastclk | 149.94 | 361.62 | 643.86 |
+| c6_o0slow | 202.17 | 632.88 | 1125.12 |
+| c7_o0tight | 266.51 | 1102.80 | 2058.56 |
 
 | n | fastest | slowest | ratio | 2x |
 |---|---|---|---|---|
-| 1 | c2_o0, 105.1 ns | c3_nochain, 225.4 ns | 2.144x | met |
-| 8 | c1_base, 273.4 ns | c6_o0slow, 632.9 ns | **2.315x** | **met** |
-| 16 | c1_base, 467.5 ns | c6_o0slow, 1125.1 ns | **2.407x** | **met** |
+| 1 | c2_o0, 105.12 ns | c7_o0tight, 266.51 ns | **2.535x** | met |
+| 8 | c1_base, 273.42 ns | c7_o0tight, 1102.80 ns | **4.033x** | met |
+| 16 | c1_base, 467.46 ns | c7_o0tight, 2058.56 ns | **4.404x** | met |
 
-Five distinct configurations have measured post-route numbers: c1_base, c2_o0,
-c3_nochain, c5_fastclk and c6_o0slow. The requirement asks for at least four,
-so it is satisfied at every element count measured, including the meaningful
-n=8 and n=16 workloads.
+Six distinct configurations against a requirement of four, and the spread
+exceeds 2x at every element count including the meaningful n=8 and n=16.
 
-Nothing about the architecture changed to achieve this. The kernel, the CPU,
-the memory, the adapter, the single 32-bit channel and the one-cycle read
-contract are all as verified in Stages A to D, and no delays were inserted.
-What changed is the HLS configuration space being explored: c1-c5 varied
-options that the single channel had already neutralised, which is why
-c4_serial came out bit-identical to c1_base. c6 stacks -O0 with disabled
-chaining and serialised accesses, where the scheduler has enough separate
-operations for the options to compose instead of overlapping.
+c7_o0tight is the one configuration whose clock period moved materially, 9.19 ns
+against the 8.67 to 8.82 ns the others share. Its 2 ns HLS target produced a
+deeper accelerator datapath, enough that the accelerator rather than the
+CPU-adapter-memory path became critical. So it is slower on both axes, cycles
+and frequency, and both contribute to its latency.
 
-The earlier analysis in section 3 still holds and is what made this
-predictable: the clock period is nearly constant across configurations because
-the critical path belongs to the CPU, adapter and memory rather than to the
-accelerator, so the nanosecond ratio tracks the cycle ratio. The spread was
-therefore obtained by separating cycle counts, which is the only lever the
-architecture leaves open.
+Nothing architectural changed. Kernel, CPU, memory, adapter, single 32-bit
+channel and the one-cycle read contract are as verified in Stages A to D, and
+no delays were inserted. The spread came from separating cycle counts, which
+section 3 identified as the only lever the architecture leaves open.
 
-c7_o0tight, at 224 cycles against c6's 128, is still in place-and-route and
-will widen the spread further. c8_ostight is excluded: its RTL is byte-identical
-to c7's once comments are stripped.
+## 10. Duplicate configurations
+
+Two of the eight configurations are not independent evidence.
+
+**c4_serial duplicates c1_base.** `--serialize-memory-accesses` at -O2 changed
+nothing: identical cycle counts at every element count, and identical area,
+period and Fmax to the digit after place-and-route. The single channel had
+already serialised the accesses.
+
+**c8_ostight duplicates c7_o0tight.** The generated files differ by six lines,
+all header comments holding a timestamp, the AppImage mount path and the
+recorded command. With comments stripped both hash to
+`3b03c4a11ac8e5a4cc43e7ea0352ad41` and diff reports no difference, so -O0 and
+-Os emit the same netlist once the other options are fixed. It was therefore
+not implemented; `results.csv` marks it `skipped_duplicate` rather than
+incomplete, since a run would reproduce c7's numbers rather than add evidence.
+
+Both are kept in the dataset with a `duplicate_of` column so the distinction
+between eight configurations and six distinct designs stays visible.
+
+## 11. Signoff status: closure and DRC are clean, antenna is not
+
+These are separate results and are reported separately.
+
+**Timing closure: achieved** for all six. WNS 0.00 with positive worst slack,
+TNS 0.00, zero setup and zero hold violations, read from `6_finish.rpt`.
+
+**Routing DRC: clean** for all six. `5_route_drc.rpt` is empty, zero bytes.
+
+**Logical equivalence: passed** for all six, "No difference was found", covering
+placement, routing, resizing and buffering against the post-synthesis netlist.
+It is not an RTL-to-netlist proof; synthesis is trusted rather than formally
+verified, and the RTL-level evidence is the Stage A to C simulation results.
+
+**Antenna signoff: not achieved.** 56 to 154 violating nets and 85 to 210
+violating pins remain, every one a met1 side-area ratio violation where the
+limit is 400 and measured partial area ratios run 465 to 590. Diodes were
+inserted by the global-route repair, which ran normally; what is skipped is the
+post-detailed-route repair, because OpenROAD crashes in it:
+
+```
+drt::gcNet::~gcNet() -> FlexGCWorker::Impl::~Impl() -> FlexDRWorker::~FlexDRWorker()
+-> drt::FlexDR::searchRepair()
+```
+
+The crash destroyed a routed database once and cost a full re-run. The untested
+remedy is raising `MIN_ROUTING_LAYER` to met2; it was not attempted because it
+changes area and timing and would invalidate the comparison unless every
+configuration were re-run.
+
+A design that is timing-closed and DRC-clean but not antenna-clean is not
+tapeout-ready. The two must not be collapsed into one statement.
+
+## 12. Reproducibility
+
+```sh
+# accelerator generation, needs Bambu by hand
+cd ~/bambu_rv32i/feasibility/stage_d && ./generate_configs.sh <config>
+./verify_variants.sh <config>          # interface, 7 element counts, latency sweep
+
+# functional verification
+cd ~/bambu_rv32i/feasibility/shared_memory && ./run_tests.sh        # Stage A, 8 checks
+cd ~/bambu_rv32i/integration/cpu && ./run_step7_regressions.sh      # V1, 3 testbenches
+cd ~/bambu_rv32i/integration/v2_ex && ./run_tests.sh                # Stage B, 9 suites
+./run_stage_c.sh --random                                           # Stage C, 15 suites
+./run_stage_d.sh                                                    # cycle measurement
+
+# physical implementation
+cd ~/bambu_rv32i/physical/orfs && ./install.sh <config>
+cd ~/OpenROAD-flow-scripts && systemd-inhibit --what=sleep:idle:handle-lid-switch \
+  --why=ORFS sudo docker run --rm -u 1000:1000 \
+  -v $HOME/OpenROAD-flow-scripts/flow:/OpenROAD-flow-scripts/flow \
+  -w /OpenROAD-flow-scripts/flow openroad/orfs:latest \
+  bash -c 'make DESIGN_CONFIG=./designs/sky130hd/rv32i_dotacc_<config>/config.mk'
+
+# dataset
+cd ~/bambu_rv32i/physical && ./collect_results.sh > results.csv
+```
+
+Evidence paths are in section 8. Per-configuration archived reports are under
+`physical/orfs/results_*/` and `physical/orfs/run2_util30_routed/`.

@@ -35,24 +35,35 @@ cycles_for() {   # cycles_for <variant> <n>
     awk -v v="$1" -v n="$2" '$1==v && $2==n {print $4}' "$CYCLES" 2>/dev/null
 }
 
-echo "config,hls_options,n,cpu_integrated_cycles,cell_area_um2,min_period_ns,fmax_mhz,integrated_latency_ns,wns_ns,tns_ns,setup_violations,hold_violations,drc_violations,antenna_violations,lec,status"
+# duplicate_of records configurations whose generated RTL is identical to
+# another's, so their numbers are not independent evidence.
+declare -A DUPLICATE_OF=( [c4_serial]=c1_base [c8_ostight]=c7_o0tight )
+
+echo "config,hls_options,n,cpu_integrated_cycles,cell_area_um2,die_area_um2,min_period_ns,fmax_mhz,integrated_latency_ns,wns_ns,tns_ns,setup_violations,hold_violations,drc_violations,antenna_nets,antenna_pins,lec,duplicate_of,status"
 
 for v in c1_base c2_o0 c3_nochain c4_serial c5_fastclk c6_o0slow c7_o0tight c8_ostight; do
     L=$FLOW/logs/sky130hd/rv32i_dotacc_$v/base
     R=$FLOW/reports/sky130hd/rv32i_dotacc_$v/base
     opts=${HLS_OPTS[$v]}
 
+    dup=${DUPLICATE_OF[$v]:-}
     if [ ! -f "$L/6_report.json" ]; then
+        # c8_ostight is not missing, it was deliberately not implemented: its
+        # RTL is byte-identical to c7_o0tight once comments are stripped, so a
+        # run would reproduce c7's numbers rather than add evidence.
+        st=incomplete
+        [ -n "$dup" ] && st="skipped_duplicate"
         for n in 1 8 16; do
-            echo "$v,\"$opts\",$n,$(cycles_for "$v" "$n"),,,,,,,,,,,,incomplete"
+            echo "$v,\"$opts\",$n,$(cycles_for "$v" "$n"),,,,,,,,,,,,,,$dup,$st"
         done
         continue
     fi
 
-    read -r area fmax tns_s setup_v hold_v <<<"$(python3 - "$L/6_report.json" <<'PY'
+    read -r area die fmax tns_s setup_v hold_v <<<"$(python3 - "$L/6_report.json" <<'PY'
 import json,sys
 d=json.load(open(sys.argv[1]))
 print(d.get('finish__design__instance__area',''),
+      d.get('finish__design__die__area',''),
       d.get('finish__timing__fmax__clock:core_clock',''),
       d.get('finish__timing__setup__tns',''),
       d.get('finish__timing__drv__setup_violation_count',''),
@@ -79,7 +90,10 @@ PY
     fi
 
     drc=$([ -s "$R/5_route_drc.rpt" ] && grep -c . "$R/5_route_drc.rpt" || echo 0)
-    ant=$(grep -ci "VIOLATED" "$R/drt_antennas.log" 2>/dev/null || echo 0)
+    # Antenna signoff is reported as both counts: violating nets and the
+    # violating pins on them. Kept separate from DRC, which is clean.
+    ant_net=$(grep -cE "^Net:" "$R/drt_antennas.log" 2>/dev/null || echo 0)
+    ant_pin=$(grep -ci "VIOLATED" "$R/drt_antennas.log" 2>/dev/null || echo 0)
     lec=$(grep -qc "No difference was found" "$L/6_final_lec.log" 2>/dev/null \
           && echo pass || echo unknown)
 
@@ -90,6 +104,6 @@ PY
         lat=""
         [ -n "$cyc" ] && [ -n "$period" ] && \
             lat=$(echo "scale=1; $cyc * $period" | bc)
-        echo "$v,\"$opts\",$n,$cyc,$area,$period,$fmax_mhz,$lat,$wns,$tns_s,$setup_v,$hold_v,$drc,$ant,$lec,complete"
+        echo "$v,\"$opts\",$n,$cyc,$area,$die,$period,$fmax_mhz,$lat,$wns,$tns_s,$setup_v,$hold_v,$drc,$ant_net,$ant_pin,$lec,$dup,complete"
     done
 done
